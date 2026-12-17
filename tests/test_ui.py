@@ -68,6 +68,22 @@ class NavigationTests(unittest.TestCase):
                 self.assertEqual(app.session_state.page, "chat")
                 self.assertEqual(app.session_state.context[0], page)
 
+    def test_follow_up_preserves_chat_until_cleared(self):
+        app = self.app("chat")
+        app.chat_input[0].set_value("Tell me about crops").run()
+        history = list(app.session_state.history)
+        app.button(key="nav_crop").click().run()
+        app.get("file_uploader")[0].upload("sample.png", photo(), "image/png").run()
+        next(b for b in app.button if b.label == "Check image").click().run()
+        next(b for b in app.button if b.label.startswith("Discuss")).click().run()
+        self.assertEqual(app.session_state.history, history)
+        app.chat_input[0].set_value("Explain the result").run()
+        self.assertIn("Very dark", app.session_state.history[-1][1])
+        next(b for b in app.button if b.label == "Clear chat").click().run()
+        self.assertNotIn("context", app.session_state)
+        self.assertFalse(app.session_state.history)
+        self.assertFalse(app.exception)
+
     def test_source_change_discards_result(self):
         app = self.app("crop")
         app.get("file_uploader")[0].upload("sample.png", photo(), "image/png").run()

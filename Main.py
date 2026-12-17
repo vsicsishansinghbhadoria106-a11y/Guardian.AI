@@ -24,7 +24,7 @@ def clear_chat():
 
 
 def discuss(key, report):
-    clear_chat()
+    # Starting a follow-up must not discard the user's earlier questions.
     st.session_state.context = (key, report)
     navigate("chat")
 
