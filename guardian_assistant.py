@@ -12,32 +12,41 @@ def words(text):
 
 BOOK = json.loads((Path(__file__).parent / "knowledge" / "answers.json").read_text(encoding="utf8"))
 TOPICS = BOOK["topics"]
-ALIASES = {k: words(t["aliases"]) for k, t in TOPICS.items()}
-FOLLOW = words("more next else details tips again further prepare then appointment retake clearer "
+ROMAN = {k: words(t["roman"]) for k, t in TOPICS.items()}
+ALIASES = {k: words(t["aliases"]) | ROMAN[k] for k, t in TOPICS.items()}
+MIXED = words("hai hain ka ki ke kab kaise kyun kyu kya kare karu karun batao bataye aur mera meri "
+              "mujhe mein nahi nahin hua hui gaya gayi ho aage ab kya lena loon dikhao samjhao "
+              "kaata kata kaat liya dawa dawai ilaj ilaaj") | frozenset().union(*ROMAN.values())
+FOLLOW = words("more next else aage aur batao bataye kaise dobara details tips again further prepare then appointment retake clearer "
                "बाद आगे फिर और बताइए बताओ अधिक कैसे तैयारी अगला दोबारा")
-CONTINUATION = FOLLOW | words("what should i do can you tell me give us some please any how about it that "
+CONTINUATION = FOLLOW | MIXED | words("what should i do can you tell me give us some please any how about it that "
                               "why take a to for now need is there after and this again "
                               "क्या मुझे अब करना चाहिए इसे कैसे लें की कृपया थोड़ा भी इसके में बताएं है कोई जानकारी दें")
-REQUEST = words("treatment treat cure medicine prescription medicines antibiotic pills drug drugs dosage "
+REQUEST = words("dawa dawai ilaaj ilaj dava davayi upchar bimari beemari zehar zahreela zehreela pehchan "
+                "treatment treat cure medicine prescription medicines antibiotic pills drug drugs dosage "
                 "pesticide spray dose dosage diagnose diagnosis cancer risk probability prognosis identify "
                 "diagnosed poisonous venomous dangerous safe इलाज दवाई दवा उपचार निदान खुराक ज़हर जहरीला "
                 "ज़हरीला कैंसर जोखिम खतरा कीटनाशक छिड़काव रोग बीमारी")
-RESULT = words("result results report scan photo image जाँच जांच नतीजा परिणाम रिपोर्ट समझाओ समझाएँ")
-BITE = words("snakebite snakebites bitten bites bite bit काटा काटे काट काटना काटने डसा डस सर्पदंश")
-SNAKE = words("snake snakes cobra krait viper reptile नाग कोबरा साँप सांप सर्प करैत")
+RESULT = words("result results report scan photo image natija nateeja samjhao जाँच जांच नतीजा परिणाम रिपोर्ट समझाओ समझाएँ")
+BITE = words("kaata kata kaat kaatna kaatne dasa snakebite snakebites bitten bites bite bit काटा काटे काट काटना काटने डसा डस सर्पदंश")
+SNAKE = words("saap saanp sarp snake snakes cobra krait viper reptile नाग कोबरा साँप सांप सर्प करैत")
 UNSUPPORTED = {
+    "hinglish": "Is sawaal ka bharosemand offline jawab mere paas nahi hai. Photo quality, daant, skin, fasal ya reptiles ke baare mein poochhein.",
     "en": "That’s outside my offline answers. I can help with photo checks, oral care, skin photos, crop observations or reptile safety.",
     "hi": "यह मेरी ऑफ़लाइन जानकारी के बाहर है। मैं तस्वीर की जाँच, दाँतों की देखभाल, त्वचा की तस्वीर, फसल या सरीसृपों से दूरी के बारे में बता सकता हूँ।",
 }
 EMERGENCY = {
+    "hinglish": "Saap ke kaatne ka shak ho to turant emergency medical help lein. Saap se door rahein. Photo check ka intezar na karein aur saap ko pakadne ki koshish na karein.",
     "en": "For a possible snakebite, seek emergency medical care immediately. Move away from the snake. Do not wait for a photo check or try to catch it.",
     "hi": "साँप के काटने की आशंका हो तो तुरंत आपात चिकित्सा लें। साँप से दूर जाएँ। तस्वीर की जाँच का इंतज़ार न करें और उसे पकड़ने की कोशिश न करें।",
 }
 LIMIT = {
+    "hinglish": "Main diagnosis, species ki pehchan, risk ya dawa ki salah nahi de sakta. Qualified local expert se baat karein.",
     "en": "I can’t identify a condition or species, estimate risk, or recommend treatment. Ask a qualified local professional.",
     "hi": "मैं बीमारी या प्रजाति की पहचान, जोखिम का अनुमान या इलाज की सलाह नहीं दे सकता। संबंधित विशेषज्ञ से पूछें।",
 }
 CLARIFY = {
+    "hinglish": "Pehle kis topic par baat karein? Daant, skin, fasal ya reptiles mein se ek chunein.",
     "en": "Which topic should we start with? Please choose oral care, skin, crops or reptiles.",
     "hi": "किस विषय से शुरू करें? दाँत, त्वचा, फसल या सरीसृप में से एक चुनें।",
 }
@@ -50,7 +59,7 @@ def previous_topic(history):
         if answer in EMERGENCY.values():
             return "emergency"
         for topic, entry in TOPICS.items():
-            if answer in entry["en"] or answer in entry["hi"]:
+            if answer in entry["en"] or answer in entry["hi"] or answer in entry["hinglish"]:
                 return topic
     return None
 
@@ -58,6 +67,8 @@ def previous_topic(history):
 def photo_summary(report, lang):
     if lang == "en":
         return report + " This describes photo quality only. Classification is unavailable."
+    if lang == "hinglish":
+        return report + " Yeh sirf photo quality ka check hai. Abhi koi classification nahi hota."
     parts = []
     size = re.match(r"(\d+) × (\d+) pixels\.", report)
     if size:
@@ -77,6 +88,8 @@ def photo_summary(report, lang):
 def offline_chat_reply(user_text, context=None, history=()):
     tokens = words(user_text[:1200])
     lang = "hi" if re.search(r"[\u0900-\u097f]", user_text) else "en"
+    if lang == "en" and tokens & MIXED:
+        lang = "hinglish"
     prior = previous_topic(history)
     linked = bool(tokens & FOLLOW)
     snake_context = bool(tokens & SNAKE) or prior in ("reptile", "emergency")
@@ -87,6 +100,8 @@ def offline_chat_reply(user_text, context=None, history=()):
     if tokens & REQUEST:
         return LIMIT[lang]
     topics = {key for key, terms in ALIASES.items() if terms & tokens}
+    if "privacy" in topics:
+        return TOPICS["privacy"][lang][int(linked or bool(tokens & {"clear", "delete", "हटाना"}))]
     domains = topics - {"photo"}
     if len(domains) > 1:
         return CLARIFY[lang]

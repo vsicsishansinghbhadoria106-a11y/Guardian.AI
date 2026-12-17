@@ -3,7 +3,7 @@
   "checked": "2026-12-17",
   "topics": {
     "oral": {
-      "aliases": "oral mouth tooth teeth gums gum brushing brush dental dentist मुँह मुंह दाँत दांत दाँतों दांतों मसूड़े मसूड़ों ब्रश दंत",
+      "aliases": "oral mouth tooth teeth gums gum brushing brush dental dentist मुँह मुंह दाँत दांत दाँतों दांतों मसूड़े मसूड़ों ब्रश दंत toothpaste toothache",
       "source": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
       "en": [
         "For everyday oral care, brush twice a day with fluoride toothpaste. A dentist can assess any changes in your teeth or gums.",
@@ -12,6 +12,11 @@
       "hi": [
         "रोज़ सुबह और रात को फ़्लोराइड वाले टूथपेस्ट से ब्रश करें। दाँत या मसूड़ों में बदलाव हो तो दंत चिकित्सक से जाँच करवाएँ।",
         "दंत चिकित्सक को बताएँ कि बदलाव कब शुरू हुआ और तब से क्या बदला है। वे सामने से जाँच कर सकते हैं।"
+      ],
+      "roman": "daant dant daanton daanto masooda masude masudon masoodon muh munh",
+      "hinglish": [
+        "Roz do baar fluoride toothpaste se brush karein. Daant ya masoodon mein badlav ho to dentist ko dikhayein.",
+        "Dentist ko batayein ki badlav kab shuru hua aur tab se kya badla. Sirf photo se wajah pata nahi chalti."
       ]
     },
     "skin": {
@@ -24,6 +29,11 @@
       "hi": [
         "त्वचा में बदलाव कब शुरू हुआ और अब कैसा दिखता है, यह लिख लें। त्वचा विशेषज्ञ से जाँच करवाएँ। मैं साफ़ तस्वीर लेने का तरीका बता सकता हूँ।",
         "दिन की समान रोशनी में फ़िल्टर बंद रखें। एक तस्वीर में प्रभावित जगह का स्थान दिखाएँ और दूसरी पास से साफ़ लें। पहचान बताने वाली चीज़ें तस्वीर से बाहर रखें।"
+      ],
+      "roman": "twacha tvacha khujli daane dana chakatte",
+      "hinglish": [
+        "Skin par badlav kab shuru hua aur ab kaisa dikhta hai, note karein. Dermatologist se check karayein.",
+        "Din ki ek jaisi roshni mein filters band rakhein. Ek photo jagah dikhane ke liye aur ek paas se focus mein lein. Pehchan ki details frame se bahar rakhein."
       ]
     },
     "crop": {
@@ -36,6 +46,11 @@
       "hi": [
         "समस्या कब दिखी, कौन सी पत्तियाँ बदलीं और कितने पौधे प्रभावित हैं, यह लिख लें। स्थानीय कृषि विशेषज्ञ को ये बातें बताएँ।",
         "पूरे पौधे की तस्वीर लें और प्रभावित पत्ती के दोनों तरफ़ की साफ़ तस्वीरें पास से लें। हो सके तो पास के स्वस्थ पौधे की तस्वीर भी लें।"
+      ],
+      "roman": "fasal faslon kheti khet patta patte patton patti pattiyan pattiyon paudha paudhe paudhon tamatar tamataron",
+      "hinglish": [
+        "Fasal mein badlav kab aaya, kaun se patte badle aur kitne paudhon par asar hua, note karein. Local krishi expert ko ye details dikhayein.",
+        "Poore paudhe ki ek photo aur patte ki dono taraf ki clear photos lein. Ho sake to paas ke ek aise paudhe ki bhi photo lein jis par ye badlav nahi hai."
       ]
     },
     "reptile": {
@@ -48,6 +63,11 @@
       "hi": [
         "दूरी बनाए रखें और जीव को न छुएँ। तस्वीर से खतरे का पता नहीं चल सकता। साँप के काटने की आशंका हो तो तुरंत आपात चिकित्सा लें।",
         "दूर रहें और स्थानीय वन्यजीव विशेषज्ञ से संपर्क करें। तस्वीर के लिए पास न जाएँ और पकड़ने की कोशिश न करें। साँप के काटने की आशंका हो तो तुरंत आपात चिकित्सा लें।"
+      ],
+      "roman": "saap saanp sarp chipkali chhipkali",
+      "hinglish": [
+        "Door rahein aur jaanwar ko na chhuyein. Photo se safety confirm nahi hoti. Saap ke kaatne ka shak ho to turant emergency medical help lein.",
+        "Wildlife expert se contact karein. Photo ke liye paas na jaayein aur pakadne ki koshish na karein. Bite ka shak ho to turant emergency medical help lein."
       ]
     },
     "photo": {
@@ -60,6 +80,28 @@
       "hi": [
         "स्थानीय जाँच में तस्वीर का आकार, चमक और कंट्रास्ट देखा जाता है। चारों मॉडलों का सत्यापन बाकी है। इससे बीमारी या प्रजाति की पहचान नहीं होती।",
         "समान रोशनी में बिना चमक या धुंधलेपन के तस्वीर लें। छोटी भुजा 224 पिक्सेल से कम है तो बड़ी तस्वीर लें। केवल तस्वीर के गुण जाँचे जाते हैं।"
+      ],
+      "roman": "tasveer tasvir roshni dhundhli dhundhla natija nateeja andhera",
+      "hinglish": [
+        "Local photo check resolution, brightness aur contrast dekhta hai. Chaaron classifiers ka validation baaki hai.",
+        "Ek jaisi roshni mein clear photo lein. Glare se bachein. Chhoti side 224 pixels se kam ho to badi photo try karein."
+      ]
+    },
+    "privacy": {
+      "aliases": "privacy private saved save store stored storage sent uploaded गोपनीयता सेव संग्रहित",
+      "roman": "gopniyata",
+      "source": "Main.py",
+      "en": [
+        "The app processes photos on this computer. It shares only the text of an image check with chat. Keep personal details out of photos.",
+        "Clear chat removes this conversation and its photo-check context from this session. It does not remove files on your device."
+      ],
+      "hi": [
+        "तस्वीर की जाँच इसी कंप्यूटर पर होती है। चैट में सिर्फ़ जाँच का लिखा हुआ सार जाता है। निजी जानकारी तस्वीर से बाहर रखें।",
+        "Clear chat से इस सत्र की बातचीत और जाँच का सार हटता है। आपके डिवाइस की फ़ाइलें बनी रहती हैं।"
+      ],
+      "hinglish": [
+        "Photo isi computer par check hoti hai. Chat mein sirf check ka text aata hai. Private details frame se bahar rakhein.",
+        "Clear chat se is session ki baatcheet aur check ka text hat jata hai. Device ki original file nahi mitati."
       ]
     }
   }
