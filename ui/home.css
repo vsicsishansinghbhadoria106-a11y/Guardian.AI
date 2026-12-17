@@ -1,0 +1,161 @@
+:host { display:block; }
+* { box-sizing:border-box }
+.home,.intro {
+  --night:#07111F; --teal:#063B40; --green:#10B981; --gold:#D4AF37; --white:#F8FAFC;
+  --pale:#edce78; --muted:#afc1d2; --line:#ffffff1c;
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--white); background:var(--night);
+}
+p,h1,h2,button { margin:0 }
+button,a {
+  font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0; text-decoration:none;
+  transition:color .2s,background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+button:focus-visible,a:focus-visible { outline:3px solid var(--pale); outline-offset:4px }
+button:active { transform:scale(.98) }
+button,a { -webkit-tap-highlight-color:transparent }
+.wrap { width:min(86%,1290px); margin:auto }
+header,footer { background:#07121f; position:relative }
+header { border-bottom:1px solid var(--line) }
+.bar,.bottom,nav,.brand,.buttons,.offline,.sectiontitle,.action,.state,.skip,.buttons button {
+  display:flex; align-items:center
+}
+.bar,.bottom,.action { justify-content:space-between }
+.bar { height:80px }
+.brand { font-size:24px; letter-spacing:-1.1px; font-weight:650; gap:10px }
+.brand svg { width:34px }
+b { font-weight:inherit; color:var(--gold) }
+nav { gap:clamp(22px,3.1vw,52px); font-size:14px; font-weight:500; color:#c0cfdd }
+nav button { position:relative; padding:10px 0 }
+nav button:hover,nav a:hover,nav .current { color:var(--pale) }
+nav .current:after { content:""; position:absolute; height:2px; left:12%; right:12%; bottom:1px; background:var(--gold) }
+.offline { font-size:13px; color:#82e6c3; gap:9px; border:1px solid #26ba913b; background:#0c292b; padding:7px 14px; border-radius:25px }
+.offline:before,.state:before { content:""; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 9px #10b98170 }
+.hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line); background:radial-gradient(ellipse 52% 100% at 74% 53%,#063B40 0%,#08212e 43%,#07111F 93%) }
+.split { position:relative; display:grid; grid-template-columns:51% 49%; align-items:center; padding-block:clamp(32px,3.1vw,54px) }
+.dust,.waves { position:absolute; pointer-events:none; inset:0; width:100%; height:100% }
+.waves { left:3%; width:101%; animation:drift 16s ease-in-out infinite alternate }
+.dust i { width:2px; height:2px; position:absolute; border-radius:50%; background:#f5d688; box-shadow:0 0 5px #ffdb74 }
+.dust i:nth-child(odd) { background:#57ffe3; box-shadow:0 0 6px #00f3da }
+.dust i:nth-child(4n) { width:3px; height:3px }
+.copy { position:relative; z-index:1; animation:rise .55s both }
+.sanskrit { display:flex; align-items:center; gap:14px; color:var(--pale); font:500 clamp(19px,1.6vw,26px)/1.6 "Nirmala UI","Mangal",sans-serif }
+.sanskrit:before,.sanskrit:after { content:""; height:1px; width:43px; background:linear-gradient(to right,transparent,var(--gold)) }
+.sanskrit:after { transform:rotate(180deg) }
+h1 { font-size:clamp(66px,6.9vw,108px); font-weight:650; line-height:1.13; letter-spacing:-.065em; margin:8px 0 13px }
+h1 b { color:#e1bc58 }
+.copy h2 { font-size:clamp(24px,2.25vw,36px); font-weight:500; letter-spacing:-.035em; line-height:1.3 }
+.copy p { margin:18px 0 30px; max-width:490px; width:97%; color:var(--muted); font-size:clamp(16px,1.32vw,20px); line-height:1.68; text-wrap:pretty }
+.buttons { gap:14px }
+.buttons button { border-radius:10px; gap:11px; height:52px; padding:0 23px; justify-content:center; font-size:15px; font-weight:600 }
+.primary { background:#e4c167; color:#07111f; box-shadow:0 4px 22px #d4af3714 }
+.primary:hover { background:#f1d787; transform:translateY(-2px) }
+.secondary { border:1px solid #526270; background:#091724 }
+.secondary:hover { border-color:var(--pale); color:var(--pale); transform:translateY(-2px) }
+.arrow { width:17px; height:2px; background:currentColor; position:relative; display:inline-block; transition:transform .2s }
+.arrow:after { content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:2px solid; border-right:2px solid; transform:rotate(45deg) }
+button:hover .arrow { transform:translateX(3px) }
+.graphic { position:relative; display:grid; justify-items:center; margin-block:-14px 0; animation:rise .65s both }
+.instrument { width:min(100%,39vw,585px); display:block; overflow:visible }
+.bearing { transform-origin:300px 260px; animation:orbit 150s linear infinite }
+.glints { animation:glow 4s ease infinite alternate }
+.cycle { margin-top:8px; display:grid; place-items:center; color:#95edd4; font-size:15px; font-weight:500; letter-spacing:.02em }
+.caption { grid-area:1/1; opacity:0; display:flex; gap:9px; align-items:center; animation:rotateText 15s calc(var(--index)*3s) infinite }
+.caption svg { width:23px; height:23px }
+.modules { outline:0; padding:clamp(36px,3.6vw,63px) 0 68px }
+.sectiontitle { gap:24px; margin-bottom:26px }
+.sectiontitle h2,dialog h2 { font-size:clamp(26px,2.1vw,34px); letter-spacing:-.04em; line-height:1.3; font-weight:600 }
+.sectiontitle span { flex:1; height:1px; background:linear-gradient(90deg,#d4af3770,#819daf22 32%) }
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.3vw,20px) }
+.oral { --accent:#62d7dc }
+.skin { --accent:#ffb08e }
+.crop { --accent:#54deb0 }
+.reptile { --accent:#ebc16d }
+.chat { --accent:#acb0ff }
+.tile {
+  display:flex; flex-direction:column; align-items:flex-start; text-align:left; background:#0e1e2e;
+  border:1px solid #233546; border-radius:17px; padding:clamp(16px,1.5vw,24px);
+}
+.tile:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--accent) 65%,transparent); box-shadow:0 14px 24px #0003; background:#112539 }
+.glyph { display:grid; place-items:center; color:var(--accent); background:color-mix(in srgb,var(--accent) 11%,transparent); width:53px; height:53px; border-radius:15px; margin-bottom:20px }
+.tile strong { font-size:clamp(18px,1.36vw,22px); letter-spacing:-.025em; line-height:1.28; font-weight:600; min-height:2.56em; text-wrap:balance }
+.desc { font-size:14px; color:var(--muted); margin:10px 0 18px; flex:1 }
+.state { gap:6px; font-size:12px; color:#e3c98a; line-height:1.3 }
+.state:before { flex:none; width:6px; height:6px; box-shadow:none; background:currentColor }
+.chat .state { color:#79e2c0 }
+.action { margin-top:19px; padding-top:16px; width:100%; border-top:1px solid var(--line); color:var(--accent); font-size:14px; font-weight:600 }
+footer { border-top:1px solid var(--line) }
+.bottom { padding:36px 0 }
+.bottom .brand { font-size:20px }
+.bottom .brand svg { width:26px }
+.bottom small { letter-spacing:0; border-left:1px solid #37505b; padding-left:12px; color:var(--pale); font-weight:400 }
+.bottom p { font-size:14px; color:var(--muted); margin:10px 0 0 }
+dialog { background:#102438; color:var(--white); padding:34px; width:min(90%,480px); border:1px solid #325055; border-radius:20px; animation:rise .24s ease }
+dialog::backdrop { background:#020914cc }
+dialog p { color:#ccdae2; margin-top:20px }
+dialog form { float:right }
+dialog button { font-size:26px; line-height:1; padding:4px 9px }
+.intro:not([hidden]) {
+  position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  animation:exit 2.65s both; background:radial-gradient(circle at center,#0a2630,#07111F 50%);
+}
+.intro .dust { animation:appear 1s both }
+.intro svg { width:105px; margin-bottom:18px }
+.intro svg path:first-child { stroke-width:2; stroke-dasharray:230; animation:trace 1.05s .08s both }
+.intro svg :not(:first-child) { animation:appear .6s .74s both }
+.intro strong { font-size:clamp(36px,5vw,68px); line-height:1.2; animation:word .85s .86s both; white-space:nowrap }
+.intro span { margin-top:13px; font-size:22px; color:var(--pale); animation:rise .5s 1.3s both }
+.skip { position:absolute; bottom:6%; right:6%; gap:14px; padding:14px; color:#c3d2de; font-size:14px }
+@keyframes trace { from { stroke-dashoffset:230 } to { stroke-dashoffset:0 } }
+@keyframes exit { 0%,80% { opacity:1 } 100% { opacity:0;visibility:hidden } }
+@keyframes appear { from { opacity:0 } to { opacity:1 } }
+@keyframes word { from { opacity:0;letter-spacing:.11em } to { opacity:1;letter-spacing:-.05em } }
+@keyframes rise { from { opacity:0;transform:translateY(10px) } to { opacity:1;transform:none } }
+@keyframes drift { to { transform:translate(-2%,3%) } }
+@keyframes glow { to { opacity:.35 } }
+@keyframes orbit { to { transform:rotate(360deg) } }
+@keyframes rotateText { 0%,20%,100% { opacity:0;transform:translateY(6px) } 2%,18% { opacity:1;transform:none } }
+@media(max-width:1190px) {
+  .wrap { width:91% }
+  .cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .tile strong { min-height:0 }
+  .split { padding-block:46px }
+}
+@media(max-width:950px) {
+  .buttons button { padding-inline:15px; font-size:14px }
+  .bar nav { gap:18px }
+  .brand { font-size:21px }
+  .bottom { flex-wrap:wrap; gap:20px }
+}
+@media(max-width:790px) {
+  .wrap { width:89% }
+  .bar { height:68px }
+  .bar nav { display:none }
+  .offline { padding:5px 10px; font-size:12px }
+  .split { grid-template-columns:1fr; text-align:center; padding:46px 0 34px; gap:30px }
+  .hero { background:radial-gradient(ellipse at 50% 75%,var(--teal),var(--night) 56%) }
+  .sanskrit,.buttons { justify-content:center }
+  .copy p { margin:14px auto 22px }
+  .instrument { width:min(86vw,380px) }
+  .graphic { margin:0 }
+  .waves { top:50%; left:-55%; width:200%; height:50% }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .modules { padding-block:34px }
+  h1 { font-size:clamp(46px,12.8vw,72px) }
+}
+@media(max-width:530px) {
+  .cards { grid-template-columns:1fr }
+  .tile { padding:20px; display:grid; grid-template-columns:48px 1fr; gap:6px 14px }
+  .glyph { width:48px; height:48px; grid-row:1/3; margin:0 }
+  .desc { margin:0 }
+  .action,.state { grid-column:1/-1; margin-top:10px }
+  .buttons { gap:9px }
+  .buttons button { padding:0 12px; font-size:13px; gap:7px; height:46px }
+  .copy h2 { font-size:22px }
+  .bottom nav { gap:16px; font-size:13px; flex-wrap:wrap }
+}
+@media(max-width:365px) { .buttons { flex-direction:column } .buttons button { width:100% } .brand { font-size:18px } }
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { animation:none!important; transition:none!important; transform:none!important }
+  .caption:first-child { opacity:1 }
+  .intro { display:none!important }
+}

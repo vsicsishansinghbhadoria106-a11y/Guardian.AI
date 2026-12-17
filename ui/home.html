@@ -1,0 +1,59 @@
+<div class="home">
+  <header>
+    <div class="wrap bar">
+      <button class="brand" data-scroll="top" aria-label="Guardian.AI home">{{mark}}<span>Guardian<b>.AI</b></span></button>
+      <nav aria-label="Main">
+        <button class="current" data-scroll="top">Home</button>
+        <button data-scroll="modules">Modules</button>
+        <button data-info="0">How It Works</button>
+        <button data-info="1">About</button>
+      </nav>
+      <span class="offline">Offline mode</span>
+    </div>
+  </header>
+  <section class="hero">
+    <svg class="waves" viewBox="0 0 1440 540" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade"><stop stop-color="#10B981" stop-opacity="0"/><stop offset=".35" stop-color="#10B981" stop-opacity=".24"/><stop offset=".8" stop-color="#3af5d6" stop-opacity=".55"/><stop offset="1" stop-color="#39cebd" stop-opacity=".35"/></linearGradient></defs>
+      <g class="strands" fill="none" stroke="url(#fade)" stroke-width=".85"></g>
+    </svg>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="wrap split">
+      <div class="copy">
+        <div class="sanskrit" lang="sa">ज्ञानेन रक्षणम्</div>
+        <h1>Guardian<b>.AI</b></h1>
+        <h2>Intelligence That Protects.</h2>
+        <p>Explore AI-powered screening and educational insights across human health, agriculture and wildlife.</p>
+        <div class="buttons">
+          <button class="primary" data-scroll="modules">Explore Guardian <i class="arrow"></i></button>
+          <button class="secondary" data-info="0"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M8 6l6 4-6 4z"/></svg>How It Works</button>
+        </div>
+      </div>
+      <div class="graphic">
+        {{instrument}}
+        <div class="cycle" aria-hidden="true">{{captions}}</div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap modules" id="modules" tabindex="-1">
+    <div class="sectiontitle"><h2>Explore modules</h2><span></span></div>
+    <div class="cards">{{cards}}</div>
+  </section>
+  <footer>
+    <div class="wrap bottom">
+      <div><div class="brand">{{mark}}<span>Guardian<b>.AI</b></span><small lang="sa">ज्ञानेन रक्षणम्</small></div>
+      <p>Designed with purpose. Built for protection.</p></div>
+      <nav aria-label="Footer">
+        <button data-info="1">About</button><button data-info="2">Privacy</button>
+        <button data-info="3">Disclaimer</button><a href="{{repo}}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </footer>
+  {{dialogs}}
+</div>
+<div class="intro" hidden>
+  <div class="dust" aria-hidden="true"></div>
+  {{mark}}
+  <strong>Guardian<b>.AI</b></strong>
+  <span lang="sa">ज्ञानेन रक्षणम्</span>
+  <button class="skip">Skip intro <i class="arrow"></i></button>
+</div>
