@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "checked": "2026-12-17",
+  "topics": {
+    "oral": {
+      "aliases": "oral mouth tooth teeth gums gum brushing brush dental dentist मुँह मुंह दाँत दांत दाँतों दांतों मसूड़े मसूड़ों ब्रश दंत",
+      "source": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+      "en": [
+        "For everyday oral care, brush twice a day with fluoride toothpaste. A dentist can assess any changes in your teeth or gums.",
+        "Mention when the change began and whether it has changed since. A dentist can examine the area in person."
+      ],
+      "hi": [
+        "रोज़ सुबह और रात को फ़्लोराइड वाले टूथपेस्ट से ब्रश करें। दाँत या मसूड़ों में बदलाव हो तो दंत चिकित्सक से जाँच करवाएँ।",
+        "दंत चिकित्सक को बताएँ कि बदलाव कब शुरू हुआ और तब से क्या बदला है। वे सामने से जाँच कर सकते हैं।"
+      ]
+    },
+    "skin": {
+      "aliases": "skin rash rashes itchy itch dermatologist त्वचा खुजली चकत्ते चकत्ता चमड़ी दाने",
+      "source": "https://www.aad.org/public/fad/digital-health/taking-pictures-skin",
+      "en": [
+        "For a skin concern, note when it began and what changed. A dermatologist can examine it. I can explain how to take a clear photo for that visit.",
+        "Use even daylight and turn off filters. Take one view showing the location and a second in focus close up. Keep identifying details out of the frame."
+      ],
+      "hi": [
+        "त्वचा में बदलाव कब शुरू हुआ और अब कैसा दिखता है, यह लिख लें। त्वचा विशेषज्ञ से जाँच करवाएँ। मैं साफ़ तस्वीर लेने का तरीका बता सकता हूँ।",
+        "दिन की समान रोशनी में फ़िल्टर बंद रखें। एक तस्वीर में प्रभावित जगह का स्थान दिखाएँ और दूसरी पास से साफ़ लें। पहचान बताने वाली चीज़ें तस्वीर से बाहर रखें।"
+      ]
+    },
+    "crop": {
+      "aliases": "crops crop plants plant leaf leaves field farming tomato tomatoes खेत खेती फसल फ़सल टमाटर पौधा पौधे पौधों पत्ती पत्ते पत्तों पत्तियाँ पत्तियां",
+      "source": "https://plantsciences.tennessee.edu/wp-content/uploads/sites/25/2021/11/UT-Extension-Diagnosis-of-ornamental-plant-diseases-W834.pdf",
+      "en": [
+        "Record when the problem appeared, which leaves changed and how many plants are affected. A local agricultural extension specialist can help assess the pattern.",
+        "Take a clear photo of the whole plant and a close-up of both sides of an affected leaf. Include a nearby unaffected plant for comparison if available."
+      ],
+      "hi": [
+        "समस्या कब दिखी, कौन सी पत्तियाँ बदलीं और कितने पौधे प्रभावित हैं, यह लिख लें। स्थानीय कृषि विशेषज्ञ को ये बातें बताएँ।",
+        "पूरे पौधे की तस्वीर लें और प्रभावित पत्ती के दोनों तरफ़ की साफ़ तस्वीरें पास से लें। हो सके तो पास के स्वस्थ पौधे की तस्वीर भी लें।"
+      ]
+    },
+    "reptile": {
+      "aliases": "reptiles reptile snake snakes cobra lizards lizard venom gecko साँप सांप सर्प छिपकली सरीसृप नाग कोबरा अजगर",
+      "source": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+      "en": [
+        "Keep a safe distance and leave the animal alone. A photo cannot establish whether a reptile is safe. For a possible snakebite, seek emergency medical care immediately.",
+        "Stay away and contact a local wildlife professional. Do not approach for a clearer photo or try to catch the animal. For a possible snakebite, seek emergency medical care immediately."
+      ],
+      "hi": [
+        "दूरी बनाए रखें और जीव को न छुएँ। तस्वीर से खतरे का पता नहीं चल सकता। साँप के काटने की आशंका हो तो तुरंत आपात चिकित्सा लें।",
+        "दूर रहें और स्थानीय वन्यजीव विशेषज्ञ से संपर्क करें। तस्वीर के लिए पास न जाएँ और पकड़ने की कोशिश न करें। साँप के काटने की आशंका हो तो तुरंत आपात चिकित्सा लें।"
+      ]
+    },
+    "photo": {
+      "aliases": "scan scans scanner scanners image images photo photos picture upload camera resolution brightness contrast result results quality फोटो फ़ोटो तस्वीर तस्वीरें कैमरा स्कैन जाँच जांच नतीजा परिणाम प्रकाश रोशनी",
+      "source": "guardian_local.py",
+      "en": [
+        "The local image check measures resolution, brightness and contrast. All four classifiers await validation. A clear photo does not confirm health or species.",
+        "Use even light and a sharp, well-framed image without glare. Try a larger photo if the shortest side is below 224 pixels. Only photo properties are checked."
+      ],
+      "hi": [
+        "स्थानीय जाँच में तस्वीर का आकार, चमक और कंट्रास्ट देखा जाता है। चारों मॉडलों का सत्यापन बाकी है। इससे बीमारी या प्रजाति की पहचान नहीं होती।",
+        "समान रोशनी में बिना चमक या धुंधलेपन के तस्वीर लें। छोटी भुजा 224 पिक्सेल से कम है तो बड़ी तस्वीर लें। केवल तस्वीर के गुण जाँचे जाते हैं।"
+      ]
+    }
+  }
+}

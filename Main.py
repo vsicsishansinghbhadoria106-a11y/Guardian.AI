@@ -134,7 +134,7 @@ def chatbot():
         typing = st.empty()
         typing.html('<div class="typing" role="status">Guardian.AI <i></i><i></i><i></i></div>')
         try:
-            answer = offline_chat_reply(prompt, context)
+            answer = offline_chat_reply(prompt, context, history=history[-2:-1])
             history.append(("assistant", answer))
         finally:
             typing.empty()

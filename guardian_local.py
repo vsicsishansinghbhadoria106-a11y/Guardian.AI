@@ -1,6 +1,8 @@
 """Local-only photo properties and educational replies, independent of model weights."""
 from PIL import Image, ImageOps, ImageStat
 
+from guardian_assistant import offline_chat_reply as offline_chat_reply
+
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
@@ -36,27 +38,3 @@ def image_check(image, size):
     if len(notes) == 1:
         notes.append("No obvious issues with size, overall brightness or contrast.")
     return " ".join(notes)
-
-
-def offline_chat_reply(user_text, context=None):
-    """Use the prototype's keyword approach with a clear out-of-scope response."""
-    text = user_text.casefold()
-    if context and any(word in text for word in ("result", "photo", "image", "scan", "check")):
-        return context[1] + " This check only describes the photo. Classification is unavailable."
-    if any(word in text for word in ("image", "check", "photo", "scan")):
-        return ("Choose a scanner and upload a photo or use the camera. Check image measures resolution, "
-                "brightness and contrast. The identification models are awaiting validation.")
-    if any(word in text for word in ("snake", "reptile", "bite", "venom")):
-        return ("Keep your distance. A photo cannot establish that a reptile is safe. "
-                "For identification, contact a local wildlife expert. For a suspected snakebite, seek emergency medical care immediately.")
-    if any(word in text for word in ("crop", "plant", "leaf", "leaves", "field", "farm")):
-        return ("Record which leaves are affected and how the pattern changes over time. "
-                "A close-up and a photo of the whole plant can help a local agricultural expert assess the issue.")
-    if any(word in text for word in ("itch", "rash", "skin", "bump", "spot")):
-        return ("For skin changes, note when they began, their location and any changes in appearance. "
-                "A dermatologist can evaluate them. Guardian.AI cannot diagnose a skin condition.")
-    if any(word in text for word in ("tooth", "teeth", "gum", "mouth", "oral")):
-        return ("A dentist can examine tooth or gum changes that a photo alone may miss. "
-                "For your appointment, note when the change began and whether it has changed over time.")
-    return ("That’s outside my offline answers. Try asking about photo quality, oral health, "
-            "skin, crop observations or reptiles.")
