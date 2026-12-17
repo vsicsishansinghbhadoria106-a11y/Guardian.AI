@@ -25,12 +25,14 @@ GROUPS = {
     "buildings": {"Building", "House", "Tower", "Skyscraper"},
     "ornamental": {"Flower", "Rose", "Sunflower"},
 }
+EXTRA = {"screenshots": {"Screenshot"}, "artificial": {"Illustration", "Cartoon"},
+         "other_crops": {"Cucumber", "Pumpkin", "Potato", "Carrot", "Cabbage", "Broccoli"}}
 ROLES = ["train"] * 18 + ["validation"] * 4 + ["calibration"] * 4 + ["unrelated"] * 12
 DENY = {"Man", "Woman", "Person", "Human face", "Boy", "Girl", "Child", "Human body", "Tomato"}
 CC = "https://creativecommons.org/licenses/by/2.0/"
 
 
-def candidates(folder):
+def candidates(folder, extra=False):
     for key, (suffix, checksum) in FILES.items():
         cached(folder / key, PREFIX + suffix, 30_000_000, checksum)
     names = {}
@@ -52,12 +54,15 @@ def candidates(folder):
             hits = positive[ident]
             if hits & DENY:
                 continue
-            for category, accepted in GROUPS.items():
+            for category, accepted in {**GROUPS, **EXTRA}.items():
                 if hits & accepted:
                     options[category].append((ident, r))
     seen = set()
     chosen = []
-    for category in GROUPS:
+    for category in {**GROUPS, **EXTRA}:
+        if category in EXTRA and not extra:
+            continue
+        roles = ["unrelated"] * 12 if category in EXTRA else ROLES
         count = 0
         for ident, r in sorted(options[category], key=lambda pair: sha(("guardian/"+pair[0]).encode())):
             owner = r["AuthorProfileURL"].rstrip("/").casefold()
@@ -66,11 +71,11 @@ def candidates(folder):
                 continue
             seen.add(group)
             chosen.append(dict(id=ident, author=r["Author"], attribution=r["OriginalLandingURL"],
-                               license=CC, group="oi:"+group, category=category, split=ROLES[count]))
+                               license=CC, group="oi:"+group, category=category, split=roles[count]))
             count += 1
-            if count == len(ROLES):
+            if count == len(roles):
                 break
-        if count != len(ROLES):
+        if count != len(roles):
             raise ValueError(f"Insufficient independent {category} photographers ({count})")
     return chosen
 
@@ -86,7 +91,7 @@ def check_inventory(rows):
 
 def acquire(folder=ROOT/"openimages"):
     folder = Path(folder)
-    rows = candidates(folder)
+    rows = candidates(folder, extra=True)
     def download(r):
         name = r["id"] + ".jpg"
         path = folder / name
@@ -106,7 +111,11 @@ def acquire(folder=ROOT/"openimages"):
             saved.append(row)
             if len(saved) % 25 == 0:
                 print("Credited photos", len(saved), flush=True)
-    check_inventory(saved)
+    check_inventory(saved[:len(GROUPS)*len(ROLES)])
+    if (sha("".join(r["sha256"] for r in saved).encode()) !=
+            "2168128e74b12df8f1ba1af60887f4ef342ed858e3a379491d13357fe8128af4"
+            or len(set(r["group"] for r in saved)) != 302):
+        raise ValueError("Negative set changed")
     dump(folder / "credits.json", saved)
     print(Counter(r["split"] for r in saved), sha("".join(r["sha256"] for r in saved).encode()))
     print("Excluded", Counter(r["category"] for r in saved if r.get("excluded")))
