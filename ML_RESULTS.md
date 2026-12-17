@@ -2,6 +2,8 @@
 
 17 December 2026 · Research only · All app classifiers remain disabled
 
+The [field follow-up](FIELD_RESULTS.md) preserves these baseline runs and reports separate development cohorts, gate comparisons, fine-tuning, calibration checks and the unseen-species study. Earlier PlantDoc and wildlife probes now count as development evidence.
+
 **The main finding is the gap between controlled and field-style photos.** On the full crop run, 907 of 942 PlantVillage images were classified correctly. On a separate 48-image PlantDoc stress probe, the model missed every generic tomato leaf in the provisional healthy group. Even after rejection, 17 of 29 accepted answers were wrong. The probe is small and has imperfect labels. These results do not support field use.
 
 ## Protocol and decision

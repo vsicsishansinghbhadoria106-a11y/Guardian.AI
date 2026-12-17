@@ -23,8 +23,26 @@ Verified the branding branch before fast-forwarding develop to 9923c76. Pushed d
 
 ### Verification
 
-The latest complete local suite passed 33 tests, with zero skips. It covers real CPU graph execution, input and label contracts, file tampering, calibration, rejection, split leakage, interrupted optimizer recovery, generated notebook correspondence, clinical data handling, wildlife rights, conversation context and scanner navigation. Local research dependencies passed pip check. Verified all five retained crop and wildlife research exports. A changed test partition is rejected.
+The offline-ml baseline suite passed 33 tests, with zero skips. It covers real CPU graph execution, input and label contracts, file tampering, calibration, rejection, split leakage, interrupted optimizer recovery, generated notebook correspondence, clinical data handling, wildlife rights, conversation context and scanner navigation. Local research dependencies passed pip check. Verified all five retained crop and wildlife research exports. A changed test partition is rejected.
 
 Earlier runs exposed missing local dependencies, a Python path leak in the notebook preflight, incomplete wildlife observer coverage and a source photo outside the pixel limit. Added isolated dependencies, cleaned subprocess paths, pooled eligible wildlife negatives and counted excluded oversized images. Reran affected checks. TensorFlow emitted upstream deprecation messages and a warning about using default pretrained weights at 160 px. Real Colab GPU/reconnect behavior, physical camera capture, a clean offline installation, independent expert validation and full-app memory remain unverified.
 
-Next, follow the [roadmap](ROADMAP.md) to improve crop domain rejection and obtain fresh permitted field data. Keep all releases closed and work on focused development branches.
+## Field reliability · codex/field-reliability
+
+This branch continues b6e6d31. The application interface, original notebook, original models, private backup, empty release registry, main and develop are preserved. External AI remains disabled.
+
+- Checked source rights and expanded [dataset research](DATASET_RESEARCH.md). Reconstructing 1,098 development examples reproduced the cohort hash. Held 29 relatedness-screened OLID I photos separately without scoring. The negative suite includes 118 credited photos and 24 deliberately degraded probes. PlantDoc and wildlife photos that influenced development remain development data.
+- Compared three frozen encoders and ran six real MobileNetV3Small progressive epochs locally. Benchmarked confidence, coverage, gate rejection and per-class errors. The new gate rejects too many valid photos. See [results](FIELD_RESULTS.md). No release decision.
+- Rechecked a clean download of 96 licensed Indian observations, put one gecko species outside training and measured 2/11 false accepts and 10/14 false rejects. The exercise establishes no safety information.
+- Added [four reproducible notebooks](ML_GUIDE.md), embedded dependencies and closed-by-default independent testing. Validated their format, parsed executable cells and ran report plots against local measurements. The public oral and skin pilots reproduce earlier benchmarks. No new disease study. Hosted Colab GPU and Drive recovery are still untested.
+- Added offline multilingual privacy, capability, contextual follow-up and bite routing tests. Storage questions no longer imply deletion. The assistant does not determine which animal caused an unspecified bite.
+
+### Verification and remaining work
+
+The full suite passed 56 tests with no failures or skips. The local dependency check passed. Both the cached-image and normalization input guards have regression coverage. The first EfficientNetB0 ONNX export failed the single-input check. Two disconnected normalization constants remained declared as graph inputs. The export step now removes only unused captures with the expected names, types and shapes. It rejects connected or unrecognized inputs. A fresh export passed numerical checks and completed CPU evaluation. EfficientNetB0 led frozen validation, but produced 14 correct field answers among 40 accepted versus MobileNetV3Small's 14 among 29. Median latency on two CPU threads was 83.63 versus 26.37 ms. Keep the smaller model as reference. The original baseline remains unchanged.
+
+The pinned [field notebook](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/4b0de5e0333453009aa9bb4f51780238c0c2759f/notebooks/Guardian_AI_Crop_Field.ipynb) includes this fix. GitHub and local blob hashes matched.
+
+The wildlife job initially deferred because of memory pressure. Running after the crop job completed resolved it. A local comparison command with an unresolved folder argument was corrected and rerun using a separate output. Some Mendeley records were readable, but file access returned HTTP 403. No restricted source was used. No paid service, public deployment or main merge.
+
+Next, pursue a permitted new field calibration and validation source with plant and farm groups. Keep independent test data separate. The free Colab comparison can proceed without opening the reserve. Follow the [roadmap](ROADMAP.md).

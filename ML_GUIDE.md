@@ -10,15 +10,59 @@ A future code review must approve an exact semantic version and SHA-256 of manif
 
 Images are EXIF-oriented and converted to RGB, stretched with Pillow bilinear resampling, and presented as [1,H,W,3] float32 values in 0–255. The encoder owns scaling. A single CPU session is cached. One output is a finite float32 [1,N] logits tensor. Ordered UTF-8 labels end in a trained __unknown__ class. Use temperature-scaled softmax, reject that class, ties, low scores and narrow margins. The experimental 0.75 and 0.15 thresholds are operating points for measurement only. A single negative class cannot solve open-world recognition. The serving path also withholds small, dark, bright and low-contrast photos. Research metrics below the release gate measure the model decision rule alone, not these retake checks.
 
-## Training
+## Original training protocol
 
 1. Use the crop notebook or run `python -m training.data data/plantvillage` for verified preparation. Keep data/plantvillage/README.md and [dataset notes](DATASET_RESEARCH.md) with the research. A changed checksum stops preparation. A failed transfer can be restarted by repeating the command.
-2. The comparison trains the classification head on frozen ImageNet features for MobileNetV3Small, EfficientNetB0 and EfficientNetV2B0. No fine-tuning or invented pretrained accuracy. Use the same split and 160 px inputs, train-only horizontal reflection for leaves and inverse-frequency weighting. Compute normalization from training features only and fold it into the Dense layer. Rank by validation macro F1, choosing the smallest within 0.01 of the maximum. The laptop pilot caps examples per class at 64 training, 20 validation, 20 calibration and 32 test. The notebook defaults to all retained images.
+2. The comparison trains the classification head on frozen ImageNet features for MobileNetV3Small, EfficientNetB0 and EfficientNetV2B0. This original comparison uses frozen encoders throughout. Use the same split and 160 px inputs, train-only horizontal reflection for leaves and inverse-frequency weighting. Compute normalization from training features only and fold it into the Dense layer. Rank by validation macro F1, choosing the smallest within 0.01 of the maximum. The laptop pilot caps examples per class at 64 training, 20 validation, 20 calibration and 32 test. The notebook defaults to all retained images.
 3. Feature chunks and atomic head snapshots retain Adam moments, step, best weights, epoch, patience, learning rate and score history. Each epoch has a deterministic shuffle. Resume the same run by keeping the checkpoint root, code and environment unchanged. Changed split, arguments, trainer or recorded library versions produce a different directory. No claim of bitwise equivalence across GPU types.
 4. Fit temperature on the calibration partition, compare Keras and FP32 logits and export fixed-shape ONNX. Use only training data to calibrate INT8 convolution and dense operators. Repeat testing for each precision, including the external sample when available. Quantization can lose accuracy or speed. Never select acceptance thresholds or retrain on the locked test.
 5. Each candidate contains manifest.json, labels.json, model.onnx and evaluation.json. The FP32 folder also contains reference.keras. Artifacts stay in the private run. Check license conditions before any distribution. Benchmark each candidate in a fresh process with `python -m guardian_ml.benchmark PATH_TO_BUNDLE PATH_TO_TEST_IMAGE --threads 1` and then 2. Use only your own trusted exports. Includes decode, resize, inference and decision, 30 warm runs. Cold timing starts after package imports. Memory is sampled every 20 ms, not a guaranteed high-water mark. Measure app overhead separately.
 
-## Run the crop notebook
+## Field study on Google Colab
+
+Use the [field notebook in Colab](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/4b0de5e0333453009aa9bb4f51780238c0c2759f/notebooks/Guardian_AI_Crop_Field.ipynb) or open [the embedded local copy](notebooks/Guardian_AI_Crop_Field.ipynb) via File → Upload notebook. This is a new study. Keep existing checkpoints, the original crop notebook and its outputs. [Dataset inventory](DATASET_RESEARCH.md) · [Measured development results](FIELD_RESULTS.md)
+
+### Plan for a free runtime
+
+- Data downloads are approximately 0.7 GB on a clean runtime, with an extra 0.18 GB only for the independent test. Budget roughly 45 MB for the three ImageNet weight files and 2–5 GB of downloads for a GPU environment. Allow at least 15 GB of temporary disk and 2 GB of free private Drive space. Keep attribution with any permitted use. No personal images or API keys.
+- Estimate 45–180 minutes for a first free GPU run including setup, 302 separate photo requests, deduplication, training and CPU export checks. This planning range is unmeasured. Reconnects, rate limits and quota vary. A CPU run deliberately limits itself to the frozen MobileNetV3Small experiment. [Colab resource availability](https://research.google.com/colaboratory/faq.html) is variable. If there is no free accelerator, use CPU or retry another time. Never buy units or enable billing.
+- Choose Runtime → Change runtime type → Python 3 and a free T4 GPU if offered. Use Python 3.11–3.13 and standard RAM. Set USE_DRIVE, ALL_BACKBONES and FINE_TUNE to true. Leave OPEN_LOCK false. Review the code before authorizing the optional Drive mount. Only use your own private checkpoint folder.
+- Run all cells. Confirm TensorFlow sees a GPU for the full run. The isolated environment uses [pip targeting another Python](https://pip.pypa.io/en/stable/topics/python-option/). The input summary must show 480 train, 108 validation, 108 calibration, 128 controlled, 36 development, 96 external and 142 unrelated. A changed checksum or group allocation stops execution. Never bypass a source access error.
+- Save location is MyDrive/Guardian.AI/field-study/staged or frozen, with an experiment ID under it. Checkpoints include feature blocks, head optimizer state, best weights, validation curves and progressive Keras epochs with optimizer state. An epoch interrupted mid-write restarts from the last complete history entry. Dependencies and raw files are reconstructed on a fresh runtime. Rerun all cells with identical settings to resume. Changed code, environment or data may create a new run. USE_DRIVE false is ephemeral.
+- Inspect the validation table, curves, per-class metrics, reliability statistics, confusion matrices, separate category errors, parity and CPU timings. Retain private model.onnx, labels.json, manifest.json and evaluation.json together. Nothing is copied to the app. Never publish a reference Keras model, embeddings, photos or Drive data. The hosted GPU path and actual Drive disconnect still need a live run.
+- **Leave the independent test closed.** The last cell is a separate one-time research facility. Record the model hash, thresholds, acceptance criteria and reviewer decision before opening. Its marker and receipt detect a repeat in the same Drive root. They cannot prevent a new session from selecting another directory. A failed start requires review, never delete the marker. OLID I cannot measure blight sensitivity.
+
+### Local reproduction
+
+Use a separate environment with the pinned training dependencies below. The following starts the new study from public data, without opening the reserve. Run from the repository root. Switch progressive tuning off for a quick frozen-only replay. The laptop comparison used the same fitting and export functions directly under .local/field, with only MobileNetV3Small progressively tuned. Local NumPy version and line endings can change run identifiers.
+
+```python
+from pathlib import Path
+from training.field_protocol import prepare, train, choose, export_selection
+from training.fit import BACKBONES
+
+manifest = prepare()
+runs = [train(manifest, Path("runs/field"), name, progressive=True) for name in BACKBONES]
+decision = choose(manifest, runs)
+bundles = export_selection(manifest, decision)
+print(manifest, decision, bundles)
+```
+
+Run one encoder per process for lower peak memory, as the notebook does. The comparison ranks mixed heads by validation macro F1 before temperature fitting, with a 0.01 tolerance that favors smaller encoders and then frozen weights. Do not mix completed and incomplete progressive runs or compare different partitions. Per architecture, a feature block holds at most 96 source photos. The configured batch size is 12. Keras applications own rescaling. Training uses original and augmented views, weighted heads, a decaying learning rate and early stopping. Fine-tuning uses new seeded views, depth 12 then 32, rates 0.00003 then 0.000008, frozen batch normalization and a weighted auxiliary domain loss. The two small heads share one encoder and one seven-logit output. The field schema is incompatible with the app release format.
+
+Use `python -m training.field_benchmark MANIFEST_DIR BUNDLE_DIR --threads 1` and repeat with 2. Use a fresh process for each. Only verified local artifacts are suitable. For a previously saved full baseline, `python -m training.field_reference MANIFEST_DIR ORIGINAL_FP32_DIR MIXED_DIR NEW_OUTPUT_JSON` keeps its own temperature, then compares the same frozen model with a separate mixed domain gate. The output must be new. Candidate hashes verify integrity relative to local manifests. They do not authenticate files supplied by strangers.
+
+### Other standalone research notebooks
+
+- [Oral camera views](notebooks/Guardian_AI_Oral_Views.ipynb) uses the permitted SMART-OM normal subset only, up to 0.46 GB of ranges, one view per participant, a separate camp and non-target views. It does not classify oral disease.
+- [Skin](notebooks/Guardian_AI_Skin.ipynb) uses a 484 MB PAD shard, the first image per patient in that shard, source fold 0 held out and two study labels plus other. The sample cannot establish performance by skin tone or on Indian users.
+- [Reptiles](notebooks/Guardian_AI_Reptile.ipynb) rechecks 96 Indian occurrences and approximately 14 MB of licensed images, reserves one entire gecko species and stores credits locally. Allow time for serial metadata requests. Any changed photo, licence or taxon can halt the run. Reproduce locally with `from training.gbif_study import run` then `run(Path("data/gbif-frozen-96"), Path("runs/wild-shift"))`.
+
+For these smaller pilots, allow 15–90 minutes including installation, several GB of temporary disk and a free CPU runtime. This is an estimate. All code is embedded. No Drive mount. The two public clinical benchmarks discard temporary source images and models on normal completion. Only use an environment explicitly permitted to process the public benchmark. Prefer local execution when uncertain. Do not upload medical records or user scans. Destroy temporary runtimes after use. Health pilots deliberately restart after runtime loss. No clinical or wildlife output is approved for use.
+
+Regenerate the four notebooks with `python -m training.build_field_notebooks`. The original generator remains separate.
+
+## Run the original crop notebook
 
 1. Open [Guardian_AI_Crop.ipynb in Colab](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/codex/offline-ml/notebooks/Guardian_AI_Crop.ipynb). If GitHub access is restricted, use [Colab](https://colab.research.google.com/) and choose File → Upload notebook, then select [the local notebook](notebooks/Guardian_AI_Crop.ipynb). The source is embedded.
 2. Use a standard Python 3.11–3.13 runtime. Select a free GPU if offered, otherwise CPU. Do not purchase units, enable billing or provide a model API key. [Free resource availability varies](https://research.google.com/colaboratory/faq.html).

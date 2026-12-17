@@ -2,28 +2,28 @@
 
 Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 17 December
 
-[Measured results](ML_RESULTS.md) · [Dataset research](DATASET_RESEARCH.md) · [Training guide](ML_GUIDE.md) · [Status](PROGRESS.md)
+[Field results](FIELD_RESULTS.md) · [Original results](ML_RESULTS.md) · [Dataset research](DATASET_RESEARCH.md) · [Training guide](ML_GUIDE.md) · [Status](PROGRESS.md)
 
 The approved offline architecture is in development. The branding milestone is integrated into develop. Keep the interface frozen until the owner explicitly authorizes visual work. Dates below are review checkpoints. Start work when its dependencies are ready.
 
 ## Current baseline
 
-- Five modules available. Four scanners check photos only. No approved classifiers, remote providers or risk estimates. Bilingual retrieval and text-only photo follow-up run locally.
+- Five modules available. Four scanners check photos only. No approved classifiers, remote providers or risk estimates. English, Hindi and Hinglish retrieval and text-only photo follow-up run locally.
 - Verified manifest contract, CPU graph checks, trained reject label, temperature calibration, held-out evaluation, candidate verification and benchmarks. No candidate earns release automatically.
-- Controlled crop performance did not carry over to the independent source. The baseline accepted 81/96 unrelated photos. A second gate suppressed these errors but accepted just one supported field example. The measured full crop FP32 model remains a research baseline. Skin and wildlife coverage is inadequate. Oral work tests only the camera view.
+- The original PlantDoc and wildlife probes informed development. Current tests use mixed-source training, a separate quality screen, an optional domain classifier and a new 142-input rejection set. The mixed MobileNetV3Small gate rejects 69 of 72 supported Waykule examples. Rejecting every unrelated input does not justify release at that coverage. Skin and wildlife coverage remain inadequate. Oral work tests only camera view.
 
-## Through 20 December · address the largest failure
+## Through 20 December · field validation first
 
-1. Prioritize a separate crop domain check. Assemble new permitted negatives including people-free scenes, household objects, screens, unrelated crops, damaged leaves, soil and mixed plant views. Keep training sources separate from all current probes. Document every media licence and upload no identifying material.
-2. Obtain expert-reviewed tomato field photos with farm, session, plant, device and region groups. Confirm the rights and parent-image mapping of the proposed Indian and South Asian sources before use. Reserve one untouched location plus unrelated categories. Resolve class definitions, including true healthy vs an unlabeled leaf, before evaluation.
-3. Freeze acceptable per-class recall, coverage, false acceptance and latency criteria with the intended reviewers before opening a new holdout. Use grouped validation to compare a dedicated domain model and feature-based rejection. Keep an explicit unknown output. Track both error and abstention. Do not tune on PlantDoc or the wildlife sample.
+1. Pursue the Sikkim and Maharashtra leads from the [source ledger](DATASET_RESEARCH.md). Resolve rights, review quality, versions, farm and parent-image IDs. Request access only through the appropriate rights holder. Never work around a restriction. Keep unresolved data out of automated downloads.
+2. Separate field validation, calibration and a fresh expert-reviewed Indian test by farm, plant, capture session and region. Include different phones, lighting, viewing angles and early versus advanced signs. Document healthy controls and ambiguous labels. Add intact unsupported crops and lookalikes from separate sources. Keep the label set small.
+3. Agree on per-class recall, coverage, false acceptance, calibration and latency criteria before one-time evaluation. Keep the 29-image OLID I reserve closed. It can only assess a subset of endpoints. Preserve PlantDoc, Waykule, wildlife and all current negative probes as development evidence.
 
 ## Through 24 December · training and assistant quality
 
-- Reproduce the full three-backbone comparison on a free runtime if available. Compare 160 and 224 px and unweighted vs weighted heads. Try limited fine tuning only with independent field validation. Stress-test a real runtime disconnect. Recheck split hashes and consistency of all export outputs.
+- Run the [field notebook](notebooks/Guardian_AI_Crop_Field.ipynb) on a free GPU if available. Complete all three progressive runs, reproduce the validation-only selection, exercise a real Drive disconnect and recheck FP32 parity. Frozen encoders and six MobileNetV3Small tuning epochs have already run locally. Prefer testing new calibration and source shifts to expanding the class inventory.
 - For oral research, test genuinely unrelated inputs and broaden the framing study. Disease tasks require de-identified grouped, clinically reviewed endpoints and an independent cohort. For skin, resolve representation, diagnosis verification, device and subgroup coverage before expanding scope. Keep unsupported conditions separate from any interpretation as benign.
 - For reptiles, seek larger attributable samples, independent locations, expert-reviewed confusing species and unseen taxa. Never assess venom, handling safety or emergency risk from a prediction.
-- Review Hindi and English entries with fluent domain reviewers. Test unsupported requests, emergency escalation, context deletion, mixed languages and phrasing beyond the current word lists. Keep the assistant local with explicit scope limits.
+- Review Hindi, Hinglish and English entries with fluent domain reviewers. Test unsupported requests, emergency escalation, context deletion, mixed languages and phrasing beyond the current word lists. Keep the assistant local with explicit scope limits.
 
 ## Through 28 December · integration and verification
 

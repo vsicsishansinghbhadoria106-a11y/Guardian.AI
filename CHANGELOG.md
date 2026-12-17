@@ -2,6 +2,13 @@
 
 ## Unreleased · 17 December 2026
 
+### Field reliability
+
+- Added provenance-checked field and negative sources, duplicate screening across rotations and reflections, separate calibration and a locked partial independent reserve.
+- Compared frozen mixed-source encoders, progressive fine-tuning and optional domain routing. Added condition and domain calibration, abstention metrics, uncertainty intervals, export verification, CPU benchmarks and [development results](FIELD_RESULTS.md).
+- Added standalone notebooks for field crops, oral camera views, skin research and Indian reptile species. Preserved the original crop notebook and the disabled release registry.
+- Expanded offline context, privacy and capability answers in English, Hindi and Hinglish. Clarified bite handling. The interface remains unchanged.
+
 ### Offline ML and local assistance
 
 - Integrated verified branding into develop. Preserved the interface and wired one previous reply into the local assistant.

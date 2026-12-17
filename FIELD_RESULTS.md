@@ -1,0 +1,206 @@
+# Guardian.AI · Field reliability results
+
+17 December 2026 · Private CPU research · All four classifier releases remain disabled
+
+**Rejection improved, but field predictions remain unreliable.** The frozen mixed MobileNetV3Small reduced false accepts on unrelated inputs from 92/142 to 3/142. On the 96-photo Waykule comparison the share of correct accepted answers rose from 27.2% to 48.3%, while the number of correct answers fell from 22 to 14. It rejected 46 of 72 supported photos. A second head rejected all 142 unrelated inputs but rejected 69 of 72 supported field photos. A zero count on this small benchmark gives an upper 95% bound of 2.6% even under an independent binomial model. Keep the gate experimental.
+
+[Data rights and counts](DATASET_RESEARCH.md) · [Training and recovery](ML_GUIDE.md) · [Original results](ML_RESULTS.md) · [Research notebook](notebooks/Guardian_AI_Crop_Field.ipynb)
+
+## What was measured
+
+- The original FP32 run (16facb39d9b4ba37b2e2) used the full retained PlantVillage training data. Here we keep its graph and temperature intact, apply the same research quality screen as the new heads and optionally pair it with a separate domain classifier. The original and new training sizes differ. Treat this as a practical reference. The matched augmentation and encoder controls below address a different question.
+- The PV control uses 256 controlled photos. Mixed training adds 98 Sri Lankan field originals after grouping and 126 photographer-separated negatives, for 480 photos. New frozen heads have two training views per source. Use the same augmentation settings, weighting rule, stopping protocol, image size and seed. The control selects on 80 PV validation photos. Mixed and domain select on those 80 plus 28 Open Images photos. For each new head fit temperature on the same separate 108-image calibration partition. Validation and calibration lack positive field images. The control temperature of 4.786 makes it reject every example at these fixed thresholds. This is a failed control, never an achievement.
+- The tuned run starts from the mixed and domain heads, trains six epochs and selects epoch three on validation. Validation macro F1 rises from 0.894 to 0.915. Waykule macro F1 after rejection falls from 0.270 to 0.169. On 36 PlantDoc examples, the frozen and tuned heads each get only four accepted answers right. No training recipe has established reliable field generalization. Calibration also transfers poorly. On Waykule the frozen mixed condition head's ECE rises from 0.204 to 0.271 after temperature scaling.
+- All paths check decode, minimum side 96, 160 px grayscale mean 35–225, contrast ≥10 and Laplacian variance ≥12. These are research heuristics. The application checks are unchanged. The flat rule rejects an unsupported top label, confidence below 0.75 or a top-two margin below 0.15. The additional gate requires plant probability ≥0.70 and conditional tomato probability ≥0.75. It uses a second three-way classifier over tomato, other plant and other. The two new heads share one pass. The original reference plus gate requires two passes. These operating points have no release status.
+- The 1,098 development rows are split 480/108/108/128/36/96/142 for training, validation, calibration, controlled, PlantDoc, Waykule and unrelated inputs. Membership and image checks are reproducible. The separate 29-image Bangladesh reserve was deduplicated and frozen without scoring. It contains no blight examples. PlantDoc no longer uses generic leaves as verified healthy targets.
+- Development SHA-256 `04ef4c466213e1fd9ff7486b4f49f5835e92ca77dabc2dd66901615b849bf791`. Reserved SHA-256 `80d5db9d30ed49edd1f97eae8c01f61d88707d4584eaa6812c460d57bce006ef`. MobileNetV3Small run `ec1ca9809c3ae1eb8610`. The image data and results stay outside Git.
+
+## Frozen encoder comparison
+
+Three frozen encoders, identical training and selection partitions, ImageNet weights and 160 px input. Time is cumulative CPU feature extraction for train and validation, excluding setup. The domain score is a different three-class task. The PV score uses just the PV validation subset. Compare architectures within each column.
+
+| Encoder | Encoder parameters | Extraction, s | PV F1 | Mixed F1 | Domain F1 | Mixed best epoch | Run |
+|---|---:|---:|---:|---:|---:|---:|---|
+| MobileNetV3Small | 939,120 | 163.80 | 0.8603 | 0.8939 | 0.9429 | 11 | ec1ca9809c3ae1eb8610 |
+| EfficientNetB0 | 4,049,571 | 192.01 | 0.9115 | 0.9158 | 0.9843 | 9 | 9edb000db20bdc9efba7 |
+| EfficientNetV2B0 | 5,919,312 | 216.13 | 0.9003 | 0.8564 | 0.9362 | 6 | 1752a1621b729daca101 |
+
+EfficientNetB0 led the mixed frozen heads by 0.022 validation macro F1 over MobileNetV3Small. It was selected for an additional export using the same 0.01 tolerance for smaller encoders. Only MobileNetV3Small was fine-tuned locally. Comparing its tuned score with the two frozen alternatives cannot decide the three-way fine-tuning experiment. The separate notebook supports the full three-encoder fine-tuning comparison on a free GPU.
+
+On Waykule, the frozen EfficientNetB0 mixed model answered 40/96 with 14 correct and rejected 40/72 supported photos. It accepted 8/24 unsupported field inputs and 0/142 unrelated inputs. Adding the gate left 3 correct answers among 15 accepted, with 60/72 supported photos withheld, 3/24 false accepts on the field subset and 0/142 on unrelated inputs. Its field macro F1 was 0.251 before adding the gate. Retain the smaller MobileNetV3Small FP32 reference for repeatable laptop comparisons. Neither encoder is ready for app use.
+
+## Decision comparison
+
+Original, PV control, Mixed and Tuned use MobileNetV3Small. B0 uses the mixed EfficientNetB0 graph. All metrics below derive from CPU ONNX predictions. Coverage divides all accepted inputs by all inputs. Accepted accuracy includes every unsupported input answered in error. False acceptance uses unsupported inputs as its denominator. False rejection uses all supported photos, including those that fail quality. Recall counts rejected positives as misses. Macro F1 averages supported classes with reference examples. E, L and H denote early blight, late blight and publisher-labelled healthy. A dash means an undefined ratio. The local JSON contains numerator, denominator and 95% Wilson interval for each rate. Intervals in the tables are descriptive. Unknown plant, farm and photographer correlations can make the intervals optimistic.
+
+### External field photos · Waykule
+
+| Run | Coverage | Correct when accepted [95% CI] | False accepts | False rejects | Recall E / L / H | Macro F1 |
+|---|---:|---|---:|---:|---|---:|
+| Original | 81/96 (84.4%) | 22/81 (27.2%) [18.7–37.7%] | 20/24 (83.3%) | 11/72 (15.3%) | 0.875 / 0.042 / 0.000 | 0.167 |
+| Original + gate | 8/96 (8.3%) | 4/8 (50.0%) [21.5–78.5%] | 2/24 (8.3%) | 66/72 (91.7%) | 0.167 / 0.000 / 0.000 | 0.083 |
+| PV control | 0/96 (0.0%) | — | 0/24 (0.0%) | 72/72 (100.0%) | 0.000 / 0.000 / 0.000 | 0.000 |
+| Mixed | 29/96 (30.2%) | 14/29 (48.3%) [31.4–65.6%] | 3/24 (12.5%) | 46/72 (63.9%) | 0.125 / 0.167 / 0.292 | 0.270 |
+| Mixed + gate | 3/96 (3.1%) | 2/3 (66.7%) [20.8–93.9%] | 0/24 (0.0%) | 69/72 (95.8%) | 0.042 / 0.000 / 0.042 | 0.052 |
+| Tuned | 22/96 (22.9%) | 8/22 (36.4%) [19.7–57.0%] | 3/24 (12.5%) | 53/72 (73.6%) | 0.125 / 0.042 / 0.167 | 0.169 |
+| Tuned + gate | 3/96 (3.1%) | 1/3 (33.3%) [6.1–79.2%] | 0/24 (0.0%) | 69/72 (95.8%) | 0.042 / 0.000 / 0.000 | 0.027 |
+| B0 | 40/96 (41.7%) | 14/40 (35.0%) [22.1–50.5%] | 8/24 (33.3%) | 40/72 (55.6%) | 0.083 / 0.208 / 0.292 | 0.251 |
+| B0 + gate | 15/96 (15.6%) | 3/15 (20.0%) [7.0–45.2%] | 3/24 (12.5%) | 60/72 (83.3%) | 0.000 / 0.042 / 0.083 | 0.072 |
+
+### PlantDoc development photos
+
+| Run | Coverage | Correct when accepted [95% CI] | False accepts | False rejects | Recall E / L / H | Macro F1 |
+|---|---:|---|---:|---:|---|---:|
+| Original | 23/36 (63.9%) | 12/23 (52.2%) [33.0–70.8%] | 6/12 (50.0%) | 7/24 (29.2%) | 0.833 / 0.167 / — | 0.446 |
+| Original + gate | 13/36 (36.1%) | 6/13 (46.2%) [23.2–70.9%] | 6/12 (50.0%) | 17/24 (70.8%) | 0.417 / 0.083 / — | 0.285 |
+| PV control | 0/36 (0.0%) | — | 0/12 (0.0%) | 24/24 (100.0%) | 0.000 / 0.000 / — | 0.000 |
+| Mixed | 12/36 (33.3%) | 4/12 (33.3%) [13.8–60.9%] | 2/12 (16.7%) | 14/24 (58.3%) | 0.083 / 0.250 / — | 0.243 |
+| Mixed + gate | 7/36 (19.4%) | 2/7 (28.6%) [8.2–64.1%] | 2/12 (16.7%) | 19/24 (79.2%) | 0.000 / 0.167 / — | 0.125 |
+| Tuned | 10/36 (27.8%) | 4/10 (40.0%) [16.8–68.7%] | 2/12 (16.7%) | 16/24 (66.7%) | 0.083 / 0.250 / — | 0.253 |
+| Tuned + gate | 9/36 (25.0%) | 3/9 (33.3%) [12.1–64.6%] | 2/12 (16.7%) | 17/24 (70.8%) | 0.000 / 0.250 / — | 0.176 |
+| B0 | 18/36 (50.0%) | 7/18 (38.9%) [20.3–61.4%] | 5/12 (41.7%) | 11/24 (45.8%) | 0.083 / 0.500 / — | 0.375 |
+| B0 + gate | 15/36 (41.7%) | 6/15 (40.0%) [19.8–64.3%] | 4/12 (33.3%) | 13/24 (54.2%) | 0.083 / 0.417 / — | 0.337 |
+
+### Controlled photos · PlantVillage
+
+| Run | Coverage | Correct when accepted [95% CI] | False accepts | False rejects | Recall E / L / H | Macro F1 |
+|---|---:|---|---:|---:|---|---:|
+| Original | 83/128 (64.8%) | 82/83 (98.8%) [93.5–99.8%] | 0/32 (0.0%) | 13/96 (13.5%) | 0.750 / 0.875 / 0.938 | 0.914 |
+| Original + gate | 77/128 (60.2%) | 77/77 (100.0%) [95.2–100.0%] | 0/32 (0.0%) | 19/96 (19.8%) | 0.656 / 0.813 / 0.938 | 0.886 |
+| PV control | 0/128 (0.0%) | — | 0/32 (0.0%) | 96/96 (100.0%) | 0.000 / 0.000 / 0.000 | 0.000 |
+| Mixed | 69/128 (53.9%) | 64/69 (92.8%) [84.1–96.9%] | 1/32 (3.1%) | 28/96 (29.2%) | 0.406 / 0.656 / 0.938 | 0.756 |
+| Mixed + gate | 64/128 (50.0%) | 61/64 (95.3%) [87.1–98.4%] | 0/32 (0.0%) | 32/96 (33.3%) | 0.406 / 0.594 / 0.906 | 0.744 |
+| Tuned | 70/128 (54.7%) | 65/70 (92.9%) [84.3–96.9%] | 1/32 (3.1%) | 27/96 (28.1%) | 0.406 / 0.688 / 0.938 | 0.764 |
+| Tuned + gate | 67/128 (52.3%) | 64/67 (95.5%) [87.6–98.5%] | 0/32 (0.0%) | 29/96 (30.2%) | 0.406 / 0.656 / 0.938 | 0.765 |
+| B0 | 74/128 (57.8%) | 73/74 (98.6%) [92.7–99.8%] | 1/32 (3.1%) | 23/96 (24.0%) | 0.563 / 0.750 / 0.969 | 0.849 |
+| B0 + gate | 71/128 (55.5%) | 70/71 (98.6%) [92.4–99.8%] | 1/32 (3.1%) | 26/96 (27.1%) | 0.563 / 0.750 / 0.875 | 0.832 |
+
+### Unrelated and damaged photos
+
+| Run | False accepts [95% CI] | Rejected |
+|---|---|---:|
+| Original | 92/142 (64.8%) [56.6–72.2%] | 50 |
+| Original + gate | 0/142 (0.0%) [0.0–2.6%] | 142 |
+| PV control | 0/142 (0.0%) [0.0–2.6%] | 142 |
+| Mixed | 3/142 (2.1%) [0.7–6.0%] | 139 |
+| Mixed + gate | 0/142 (0.0%) [0.0–2.6%] | 142 |
+| Tuned | 1/142 (0.7%) [0.1–3.9%] | 141 |
+| Tuned + gate | 0/142 (0.0%) [0.0–2.6%] | 142 |
+| B0 | 0/142 (0.0%) [0.0–2.6%] | 142 |
+| B0 + gate | 0/142 (0.0%) [0.0–2.6%] | 142 |
+
+#### False accepts by negative category
+
+| Category | n | Original | Mixed | Tuned | B0 |
+|---|---:|---:|---:|---:|---:|
+| buildings | 12 | 11 | 0 | 0 | 0 |
+| ornamental | 12 | 4 | 0 | 0 | 0 |
+| household | 12 | 11 | 0 | 0 | 0 |
+| artificial | 11 | 7 | 0 | 0 | 0 |
+| other crops | 12 | 8 | 1 | 1 | 0 |
+| vehicles | 12 | 11 | 0 | 0 | 0 |
+| devices | 12 | 11 | 0 | 0 | 0 |
+| screenshots | 12 | 10 | 0 | 0 | 0 |
+| landscapes | 11 | 9 | 1 | 0 | 0 |
+| animals | 12 | 10 | 1 | 0 | 0 |
+| blurred | 12 | 0 | 0 | 0 | 0 |
+| corrupt | 12 | 0 | 0 | 0 | 0 |
+
+The PV control and the three MobileNetV3Small gated policies accept zero negatives in these categories. The category table compares flat rules. Every method receives the same quality check. Of 142 inputs, 28 fail before inference. The errors on intact images matter even with perfect detection of the deliberately damaged cases.
+
+## Calibration after transfer
+
+The table uses the full four-way condition distribution on every quality-passing input before abstention. ECE uses ten equal-width bins. NLL uses natural logs. Brier is the sum of squared class errors averaged over photos. Lower is better for each. A domain gate changes which items are accepted without changing a given head’s calibration scores.
+
+| Source | Head | n | ECE before → after | NLL before → after | Brier before → after |
+|---|---|---:|---:|---:|---:|
+| PV | Original | 128 | 0.046 → 0.024 | 0.145 → 0.128 | 0.075 → 0.070 |
+| PV | PV control | 128 | 0.113 → 0.467 | 0.479 → 1.005 | 0.249 → 0.536 |
+| PV | Mixed | 128 | 0.076 → 0.069 | 0.523 → 0.520 | 0.284 → 0.284 |
+| PV | Tuned | 128 | 0.057 → 0.053 | 0.438 → 0.431 | 0.234 → 0.229 |
+| PV | B0 | 128 | 0.094 → 0.053 | 0.349 → 0.322 | 0.174 → 0.164 |
+| PlantDoc | Original | 36 | 0.329 → 0.378 | 2.621 → 3.340 | 0.753 → 0.780 |
+| PlantDoc | PV control | 36 | 0.199 → 0.138 | 1.366 → 1.268 | 0.736 → 0.693 |
+| PlantDoc | Mixed | 36 | 0.328 → 0.377 | 1.885 → 2.204 | 0.893 → 0.960 |
+| PlantDoc | Tuned | 36 | 0.337 → 0.394 | 1.925 → 2.212 | 0.901 → 0.959 |
+| PlantDoc | B0 | 36 | 0.359 → 0.458 | 1.886 → 2.211 | 0.904 → 0.961 |
+| Waykule | Original | 96 | 0.637 → 0.663 | 4.607 → 6.011 | 1.324 → 1.362 |
+| Waykule | PV control | 96 | 0.387 → 0.106 | 2.461 → 1.407 | 1.019 → 0.760 |
+| Waykule | Mixed | 96 | 0.204 → 0.271 | 1.708 → 1.978 | 0.825 → 0.872 |
+| Waykule | Tuned | 96 | 0.320 → 0.380 | 1.890 → 2.183 | 0.887 → 0.938 |
+| Waykule | B0 | 96 | 0.369 → 0.392 | 1.937 → 2.243 | 0.947 → 1.007 |
+| Negatives | Original | 114 | 0.803 → 0.824 | 12.353 → 15.480 | 1.651 → 1.678 |
+| Negatives | PV control | 114 | 0.681 → 0.356 | 6.442 → 2.138 | 1.516 → 1.043 |
+| Negatives | Mixed | 114 | 0.053 → 0.044 | 0.285 → 0.278 | 0.147 → 0.142 |
+| Negatives | Tuned | 114 | 0.052 → 0.033 | 0.172 → 0.163 | 0.087 → 0.083 |
+| Negatives | B0 | 114 | 0.087 → 0.069 | 0.156 → 0.123 | 0.063 → 0.053 |
+
+## External confusion and per-class performance
+
+Each row gives counts predicted as early, late, healthy and withheld, in that order. Precision, recall and F1 follow for the three supported classes. A missing prediction denominator has no defined precision. The last row counts unsupported photos. Rejection may reflect a quality issue, a domain check, a trained unknown output or low confidence.
+
+| Head | Reference | E, L, H, withheld | Precision | Recall | F1 |
+|---|---|---|---:|---:|---:|
+| Original | Early | 21, 1, 0, 2 | 0.296 | 0.875 | 0.442 |
+| Original | Late | 22, 1, 0, 1 | 0.100 | 0.042 | 0.059 |
+| Original | Healthy | 11, 5, 0, 8 | — | 0.000 | 0.000 |
+| Original | Other | 17, 3, 0, 4 | — | — | — |
+| Original + gate | Early | 4, 0, 0, 20 | 0.500 | 0.167 | 0.250 |
+| Original + gate | Late | 1, 0, 0, 23 | — | 0.000 | 0.000 |
+| Original + gate | Healthy | 1, 0, 0, 23 | — | 0.000 | 0.000 |
+| Original + gate | Other | 2, 0, 0, 22 | — | — | — |
+| Mixed | Early | 3, 4, 3, 14 | 0.600 | 0.125 | 0.207 |
+| Mixed | Late | 1, 4, 3, 16 | 0.400 | 0.167 | 0.235 |
+| Mixed | Healthy | 0, 1, 7, 16 | 0.500 | 0.292 | 0.368 |
+| Mixed | Other | 1, 1, 1, 21 | — | — | — |
+| Mixed + gate | Early | 1, 0, 1, 22 | 1.000 | 0.042 | 0.080 |
+| Mixed + gate | Late | 0, 0, 0, 24 | — | 0.000 | 0.000 |
+| Mixed + gate | Healthy | 0, 0, 1, 23 | 0.500 | 0.042 | 0.077 |
+| Mixed + gate | Other | 0, 0, 0, 24 | — | — | — |
+| Tuned | Early | 3, 4, 2, 15 | 0.600 | 0.125 | 0.207 |
+| Tuned | Late | 1, 1, 3, 19 | 0.143 | 0.042 | 0.065 |
+| Tuned | Healthy | 0, 1, 4, 19 | 0.400 | 0.167 | 0.235 |
+| Tuned | Other | 1, 1, 1, 21 | — | — | — |
+| Tuned + gate | Early | 1, 0, 2, 21 | 1.000 | 0.042 | 0.080 |
+| Tuned + gate | Late | 0, 0, 0, 24 | — | 0.000 | 0.000 |
+| Tuned + gate | Healthy | 0, 0, 0, 24 | 0.000 | 0.000 | 0.000 |
+| Tuned + gate | Other | 0, 0, 0, 24 | — | — | — |
+| B0 | Early | 2, 7, 1, 14 | 0.143 | 0.083 | 0.105 |
+| B0 | Late | 6, 5, 2, 11 | 0.385 | 0.208 | 0.270 |
+| B0 | Healthy | 1, 1, 7, 15 | 0.538 | 0.292 | 0.378 |
+| B0 | Other | 5, 0, 3, 16 | — | — | — |
+| B0 + gate | Early | 0, 4, 0, 20 | 0.000 | 0.000 | 0.000 |
+| B0 + gate | Late | 3, 1, 0, 20 | 0.167 | 0.042 | 0.067 |
+| B0 + gate | Healthy | 1, 1, 2, 20 | 0.667 | 0.083 | 0.148 |
+| B0 + gate | Other | 2, 0, 1, 21 | — | — | — |
+
+## CPU deployment costs
+
+Windows laptop CPU, single-image ONNX Runtime 1.23.2. Each fresh process measures bundle verification, load and first inference, followed by 30 warm calls across the external photos. Each call includes the input hash, decode, preprocessing, quality check, both heads and decision. Peak RSS samples the entire Python process at 20 ms intervals. Timing and page residency vary with load. These measurements exclude imports, Streamlit and any network transfer.
+
+| Graph | Bytes | Threads | Load + first, ms | Median, ms | p95, ms | Peak RSS, MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| MobileNetV3Small mixed | 3768963 | 1 | 1871.57 | 30.13 | 41.70 | 70.94 |
+| MobileNetV3Small mixed | 3768963 | 2 | 455.60 | 26.37 | 30.00 | 71.86 |
+| MobileNetV3Small tuned | 3789024 | 1 | 510.65 | 27.91 | 31.64 | 71.86 |
+| MobileNetV3Small tuned | 3789024 | 2 | 448.12 | 34.99 | 55.76 | 72.27 |
+| EfficientNetB0 mixed | 16094198 | 1 | 1408.63 | 140.28 | 191.41 | 103.01 |
+| EfficientNetB0 mixed | 16094198 | 2 | 941.15 | 83.63 | 99.79 | 103.58 |
+
+Parity checks on 12 calibration images per export passed. Maximum absolute logit differences between Keras and FP32 ONNX were 0.00001192 for the control, 0.00001502 for mixed 0.00002289 for tuned and 0.00001025 for EfficientNetB0. The seven-logit research contract cannot be loaded through the release registry. This checks implementation agreement only.
+
+## Unseen species development test
+
+Run `158740c140978cadcda5` · split `d2d79aa8950220cc4412afa8ee7389298029fbcb2450de52ec20d84d49925d82`. A clean acquisition rechecked all 96 public occurrence records, photo licenses and image digests and reproduced the cached split. One named recorder group per example. Train / validation / calibration / development test 49/11/11/25. Preserve the underlying local attribution ledger. The 11 *Hemidactylus frenatus* examples were excluded from this fit. *Calotes versicolor* supplied the negative training class. All observations were seen in earlier development.
+
+| True species | Raw predictions | After rejection | Target recall after rejection |
+|---|---|---|---:|
+| Psammophilus dorsalis | 3, 2, 2 | 1, 0, 6 | 1/7 |
+| Eutropis carinata | 0, 6, 1 | 0, 3, 4 | 3/7 |
+| Hemidactylus frenatus | 2, 7, 2 | 0, 2, 9 | Unsupported |
+
+Prediction columns are the two trained targets in row order and other or withheld. Raw accuracy 11/25, raw three-class macro F1 0.432, selective three-class macro F1 0.450. Accepted 6/25 with 4/6 correct, false acceptance 2/11 and false rejection 10/14. Temperature 0.219. Calibration negative log likelihood fell from 1.017 to 0.913 on the calibration partition. No region was independently reserved. This study supports neither broad species identification nor any safety claim.
+
+## Next decision
+
+Acquire a separately reviewed field validation and calibration source with clear plant IDs before choosing another operating point. Reserve a different farm and region for both blights, healthy controls and unsupported stresses. Preserve the original FP32 result for comparison. No tuning on this report can turn these same photos into an independent test. The health notebooks reproduce the existing [oral view and skin pilots](ML_RESULTS.md). No new disease model or patient result was generated.

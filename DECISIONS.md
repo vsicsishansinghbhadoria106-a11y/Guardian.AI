@@ -13,3 +13,10 @@
 **Source selection** · Limit oral research to camera views. Use published PAD-UFES-20 categories for an image-only benchmark under the publisher's research conditions. Keep only aggregate clinical study results. Separately sample Indian lizards with individual photo permission and one image per recorder. Site, geography, expert review and deployment rights remain open. See [dataset decisions](DATASET_RESEARCH.md).
 
 **Git** · After regression checks, fast-forward develop to 9923c76 and keep subsequent work on codex/offline-ml. Preserve the original, private backup and main. No public deployment.
+
+## Field reliability · 17 December 2026
+
+- Continue on codex/field-reliability from the pushed offline-ml baseline. Preserve the original notebook, the application UI, private backup, releases and previous run directories.
+- Prioritize source diversity and comparable rejection tests over class expansion. The mixed recipe is a development experiment. Retain MobileNetV3Small FP32 as the laptop reference. A second domain head can share features to avoid a second encoder pass. Its current gate rejects too many valid field photos. Neither higher validation F1 nor zero unrelated accepts is sufficient.
+- Freeze training, validation, calibration, controlled development, external development and unrelated probes separately. Generic PlantDoc leaves have no confirmed healthy status. Keep OLID I unscored, with its limited scope documented. Require a new truly independent cohort for blight. No private data, raw photos, observer details or checkpoints in Git.
+- Use ephemeral public view and skin pilots with patient grouping. The reptile study separates an entire background species, and earlier observer groups remain development evidence. Defer clinical and safety conclusions. Keep offline assistance bounded to reviewed content and a single supplied prior reply.
