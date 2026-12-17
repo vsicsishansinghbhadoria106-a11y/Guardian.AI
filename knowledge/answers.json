@@ -103,6 +103,23 @@
         "Photo isi computer par check hoti hai. Chat mein sirf check ka text aata hai. Private details frame se bahar rakhein.",
         "Clear chat se is session ki baatcheet aur check ka text hat jata hai. Device ki original file nahi mitati."
       ]
+    },
+    "offline": {
+      "aliases": "offline internet cloud quota इंटरनेट ऑफलाइन ऑफ़लाइन क्लाउड",
+      "roman": "",
+      "source": "PROJECT_CONTEXT.md",
+      "en": [
+        "Photo checks and educational answers run locally without an internet connection. All four classifiers are disabled while validation is pending.",
+        "There is no cloud fallback or API quota. A photo check reports image properties only. An unsupported question can remain unanswered."
+      ],
+      "hi": [
+        "तस्वीर की जाँच और शैक्षिक जवाब बिना इंटरनेट के इसी कंप्यूटर पर चलते हैं। जाँच पूरी होने तक चारों वर्गीकरण मॉडल बंद हैं।",
+        "ऐप किसी क्लाउड सेवा या एपीआई कोटे का उपयोग नहीं करता। जाँच सिर्फ़ तस्वीर की गुणवत्ता बताती है। कुछ सवालों का जवाब उपलब्ध नहीं है।"
+      ],
+      "hinglish": [
+        "Photo check aur jaankari isi computer par bina internet ke milti hai. Validation poora hone tak chaaron classifiers band hain.",
+        "Cloud service ya API quota ki zaroorat nahi hai. Check sirf photo ki quality batata hai. Kuch sawaalon ka jawab uplabdh nahi hai."
+      ]
     }
   }
 }
