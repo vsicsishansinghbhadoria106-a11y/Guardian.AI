@@ -1,5 +1,9 @@
 # Guardian.AI demonstration plan · proposed for review
 
+## 17 December · branding branch status
+
+Implemented the Streamlit redesign, local-only default, privacy exclusions, image property checks and educational chat. Classification is withheld. Photo hints are provisional. The items below describe the original plan, including completed portions. Remaining targets include reviewed bilingual content, model manifests, evaluation and clean offline packaging.
+
 ## 17–19 December · protect the baseline
 
 1. After review, reconcile the existing Main.py changes by hand on a branch from develop. Add secret, environment, upload and dataset exclusions first. Preserve branding, upload, camera and module navigation. Update README claims when behavior changes.

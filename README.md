@@ -1,98 +1,49 @@
 # Guardian.AI
-### ज्ञानेन रक्षणम् — *"Protection Through Knowledge"*
 
-Guardian.AI is an AI-powered multi-domain screening platform built with **Streamlit**, combining custom-trained TensorFlow models with **Google Gemini** for image validation, condition detection, and natural-language health/agriculture reports.
+**ज्ञानेन रक्षणम्** · Protection Through Knowledge
 
----
+Intelligence That Protects.
 
-## Features
+Guardian.AI is a local Streamlit preview for health, agriculture and wildlife education. It runs on CPU with no external API key. The landing page, original SVG artwork, animations, image checks and offline assistant work without an internet connection after installation.
 
-- **4 Screening Modules**
-  - 🦷 Oral Health Scanner
-  - 🩺 Skin Disease Scanner
-  - 🌾 Crop Disease Scanner
-  - 🐍 Reptile Scanner (species identification)
-- **💬 Guardian Chatbot** — ask follow-up questions about oral, skin, crop, or reptile topics
-- **Image-aware chat continuity** — carry a scanned image straight into the chatbot with one click to keep discussing the same result
-- **Single-call Gemini analysis** — validation, detection, and report generation combined into one API call per scan (quota-efficient)
-- **Offline fallback mode** — if Gemini is unavailable or quota-exhausted, the app automatically switches to local TensorFlow models with a built-in knowledge-base report generator, so the app keeps working without internet AI access
-- **Per-module adaptive confidence thresholds** — tuned per model based on class count (binary vs. 9-class vs. 44-class vs. 82-class)
-- **Domain-aware risk scoring** — healthy results score low risk, disease/condition results scale risk by confidence and severity
-- **Camera or file upload** — supports JPG, PNG, WEBP, BMP, TIFF, HEIC/HEIF
-- **Quota reset countdown** — displays the next Gemini quota reset time (Pacific Time) when temporarily disabled
+## What works
 
----
+| Module | Available in this branch |
+|---|---|
+| Oral Health Scanner | Upload or camera, photo quality checks |
+| Skin Disease Scanner | Upload or camera, photo quality checks |
+| Crop Disease Scanner | Upload or camera, photo quality checks |
+| Reptile Scanner | Upload or camera, photo quality checks |
+| Guardian Chatbot | Offline keyword replies and image-check follow-up |
 
-## Tech Stack
+**Classification is unavailable in all four scanners.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant gives fixed educational replies and cannot interpret an image. Seek qualified professional help for health or safety concerns.
 
-- **Frontend/App:** Streamlit
-- **ML Models:** TensorFlow / Keras (`.h5` models, per-module)
-- **AI Reasoning:** Google Gemini (`gemini-1.5-flash`)
-- **Image Handling:** Pillow, pillow-heif (HEIC support)
-- **Language:** Python
+## Run locally
 
----
+From the project root with Python 3.12 on Windows, use PowerShell.
 
-## Project Structure
-
-```
-Guardian.AI/
-├── Main.py                  # Streamlit application
-├── requirements.txt         # Python dependencies
-├── oral_model.h5             # Oral health classification model
-├── oral_labels.json
-├── skin_model.h5              # Skin condition classification model
-├── skin_labels.json
-├── crop_model.h5               # Crop disease classification model
-├── crop_labels.json
-├── reptile_model.h5             # Reptile species identification model
-├── reptile_labels.json
-└── .streamlit/
-    └── secrets.toml          # Gemini API key (NOT committed — see Setup)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run Main.py
 ```
 
----
+Open the local URL printed by Streamlit, normally [127.0.0.1:8501](http://127.0.0.1:8501). Installation requires internet or a suitable local wheel cache. The bundled configuration binds to loopback and turns off Streamlit usage statistics. No account, billing setup or API key is needed.
 
-## Setup & Installation
+Select **Explore Guardian** to choose a module. The introduction plays once per Streamlit session, includes Skip intro and respects reduced motion. A full browser refresh can start a new session. Camera capture requires browser permission. File upload remains available without it.
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI.git
-cd Guardian.AI
-```
+## Data handling
 
-### 2. Install dependencies
-```bash
-pip install -r requirements.txt
-```
+Use synthetic or non-sensitive demonstration images. The app processes uploads on the local Streamlit server, limits uploads to 12 MB and checks for a single frame and a maximum of 16 megapixels. It does not write scans to an application database or send them to a cloud model. Discuss shares the text of the photo check in the local conversation. Clear chat removes the session conversation and context. The GitHub link opens an external site.
 
-### 3. Add your Gemini API key
-Create a file at `.streamlit/secrets.toml` (this file is git-ignored and never uploaded):
-```toml
-GEMINI_API_KEY = "your-api-key-here"
-```
-Get a free key at [Google AI Studio](https://aistudio.google.com/).
+## Development
 
-> ⚠️ Never commit `secrets.toml` to GitHub — it contains your private API key.
+- `Main.py` handles Streamlit routing, camera, file selection and chat.
+- `ui/` contains local SVGs, the Streamlit landing component, CSS, navigation and motion.
+- `guardian_local.py` implements photo checks and fixed educational replies.
+- `python -m unittest discover -s tests -v` runs the synthetic tests.
+- [Project context](PROJECT_CONTEXT.md) · [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md) · [Changelog](CHANGELOG.md)
 
-### 4. Run the app
-```bash
-streamlit run Main.py
-```
+The short snakebite escalation message follows [WHO guidance](https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment). Content and classifiers still need domain review.
 
----
-
-## How It Works
-
-1. Select a scanner module from the sidebar, upload or capture an image.
-2. The app sends the image to Gemini in a single combined call: validates it belongs to the selected domain, detects the condition/species, computes a risk score, and writes a short report.
-3. If Gemini is unavailable (offline / quota exhausted), the app falls back to the local TensorFlow model for prediction and generates an offline report using a built-in condition knowledge base.
-4. Click **"💬 Discuss this in Chatbot"** on any result to continue the conversation about that specific image and finding.
-
----
-
-## Disclaimer
-
-Guardian.AI is an **AI-powered educational screening tool** and is **not a diagnostic or medical/agricultural authority**. All results should be verified by a qualified professional — a dentist, dermatologist, agricultural extension officer, or certified herpetologist as relevant to the module used.
-
----
+Designed with purpose. Built for protection.

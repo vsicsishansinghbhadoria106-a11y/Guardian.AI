@@ -1,5 +1,7 @@
 # Guardian.AI engineering audit · 17 December 2026
 
+This is a historical assessment of f3ab8d0 and the pre-redesign working file. For the current interface and runtime, see [Progress](PROGRESS.md).
+
 ## Scope and reproducibility
 
 GitHub main, origin/main and local main matched f3ab8d0. All 15 tracked files are accounted for. Main.py, README.md, requirements.txt, four HDF5 files, four JSON files, logo, icon, GIF and desktop.ini. No tracked tests, CI, environment lock, training code, data manifests, evaluation reports, ignore rules or standalone license. Verify redistribution rights for branding, weights and source before release. Keep originals intact.
