@@ -14,9 +14,9 @@ Guardian.AI is a local Streamlit preview for health, agriculture and wildlife ed
 | Skin Disease Scanner | Upload or camera, photo quality checks |
 | Crop Disease Scanner | Upload or camera, photo quality checks |
 | Reptile Scanner | Upload or camera, photo quality checks |
-| Guardian Chatbot | Offline keyword replies and image-check follow-up |
+| Guardian Chatbot | English and Hindi offline replies, topic follow-up and photo checks |
 
-**Classification is unavailable in all four scanners.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant gives fixed educational replies and cannot interpret an image. Seek qualified professional help for health or safety concerns.
+**Classification is unavailable in all four scanners.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant retrieves short educational answers from a local knowledge base. It cannot interpret images. Seek qualified professional help for health or safety concerns.
 
 ## Run locally
 
@@ -40,8 +40,10 @@ Use synthetic or non-sensitive demonstration images. The app processes uploads o
 
 - `Main.py` handles Streamlit routing, camera, file selection and chat.
 - `ui/` contains local SVGs, the Streamlit landing component, CSS, navigation and motion.
-- `guardian_local.py` implements photo checks and fixed educational replies.
-- `python -m unittest discover -s tests -v` runs the synthetic tests.
+- `guardian_local.py` implements photo checks. `guardian_assistant.py` retrieves English and Hindi entries from [the local knowledge base](knowledge/answers.json). One prior reply is available for follow-up. Unsupported queries can be declined. This is a limited rule-based system.
+- [ML guide](ML_GUIDE.md) · [Source and licence review](DATASET_RESEARCH.md) · [Measured results and limitations](ML_RESULTS.md) · [Standalone crop notebook](notebooks/Guardian_AI_Crop.ipynb)
+- `guardian_ml/` contains the closed release registry and CPU evaluation tools. `training/` contains separate research programs. No research run enables app inference.
+- `python -m unittest discover -s tests -v` runs synthetic tests. Include requirements-ml.txt, onnx and nbformat for full runtime and notebook coverage.
 - [Project context](PROJECT_CONTEXT.md) · [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md) · [Changelog](CHANGELOG.md)
 
 The short snakebite escalation message follows [WHO guidance](https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment). Content and classifiers still need domain review.

@@ -18,6 +18,38 @@ Images are EXIF-oriented and converted to RGB, stretched with Pillow bilinear re
 4. Fit temperature on the calibration partition, compare Keras and FP32 logits and export fixed-shape ONNX. Use only training data to calibrate INT8 convolution and dense operators. Repeat testing for each precision, including the external sample when available. Quantization can lose accuracy or speed. Never select acceptance thresholds or retrain on the locked test.
 5. Each candidate contains manifest.json, labels.json, model.onnx and evaluation.json. The FP32 folder also contains reference.keras. Artifacts stay in the private run. Check license conditions before any distribution. Benchmark each candidate in a fresh process with `python -m guardian_ml.benchmark PATH_TO_BUNDLE PATH_TO_TEST_IMAGE --threads 1` and then 2. Use only your own trusted exports. Includes decode, resize, inference and decision, 30 warm runs. Cold timing starts after package imports. Memory is sampled every 20 ms, not a guaranteed high-water mark. Measure app overhead separately.
 
+## Run the crop notebook
+
+1. Open [Guardian_AI_Crop.ipynb in Colab](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/codex/offline-ml/notebooks/Guardian_AI_Crop.ipynb). If GitHub access is restricted, use [Colab](https://colab.research.google.com/) and choose File → Upload notebook, then select [the local notebook](notebooks/Guardian_AI_Crop.ipynb). The source is embedded.
+2. Use a standard Python 3.11–3.13 runtime. Select a free GPU if offered, otherwise CPU. Do not purchase units, enable billing or provide a model API key. [Free resource availability varies](https://research.google.com/colaboratory/faq.html).
+3. Keep SIZE 160, COMPACT false, EXTERNAL true and USE_DRIVE true for the full comparison and recovery. Choose Runtime → Run all. Review the notebook and authorize the personal Drive mount only if comfortable with the access. The target is MyDrive/Guardian.AI/crop. USE_DRIVE false runs in temporary storage and cannot survive runtime deletion. Keep outputs private.
+4. After disconnection, reconnect and rerun all cells with unchanged settings. Data and the Python environment can be recreated in the temporary runtime. The matching experiment directory restores feature chunks, head training and validation results. An interrupted export can be recomputed. Check both precision folders for evaluation and manifest files, the confusion tables and CPU reports. Do not put patient photos or app uploads in Colab.
+
+The [isolated environment setup](https://pip.pypa.io/en/stable/topics/python-option/) uses the notebook interpreter's pip to target a separate Python environment. Local testing covered the notebook structure, embedded code, dependency metadata and equivalent training steps. No hosted Colab execution or actual GPU reconnect is claimed.
+
+## Reproduce the laptop studies
+
+Use separate environments for training and the preview. Activate a Python 3.12 training environment, use `python -m pip install -r training/requirements.txt`, then `python -m pip check`. The optional skin study adds PyArrow in training/requirements-pad.txt. Internet is needed to acquire public sources, dependencies and first-use ImageNet weights. The preview itself has no training path. Confirm current rights before new uses.
+
+```powershell
+python -m training.data data/plantvillage
+python -m training.laptop --crop
+python -m training.wildlife
+python -m training.laptop --wildlife
+```
+
+The crop runner first trains three compact backbones, then the selected backbone on the full split. Existing checkpoints can be reused. New runs can have different IDs. The wildlife inventory is a live query. Keep data/wildlife/attribution.json and the private research files for exact replay. The observed laptop studies used [the versions in the results report](ML_RESULTS.md). The registry remains separate.
+
+Use your own full crop directory in place of RUN. The verification command works on compact, full and reptile study directories. The additional experiment uses the FP32 export and its matching cached training features. It requires a compatible final ONNX Gemm operation and the local wildlife and PlantDoc samples. The diagnostics compare coverage on supported photos with errors on unrelated inputs.
+
+```powershell
+python -m training.laptop --verify .local/full/RUN
+python -m training.laptop --probe .local/full/RUN
+python -m training.domain_study .local/full/RUN
+```
+
+Use `python -m training.oral_views` for the public SMART-OM camera-view study and `python -m training.clinical_bench` for the public PAD benchmark. Both are opt-in research programs with fixed sources. They require several GB of temporary disk space. They keep only an aggregate JSON under .local/oral or .local/skin on normal completion, including experiment parameters, counts, hashes, validation and test metrics. Temporary local photos, features, checkpoints and study models are discarded on exit. A power loss may leave temporary data. Treat .local as private. Neither program accepts app uploads or supplies a diagnosis.
+
 ## Other domains
 
 Use `python -m training.reviewed data/DOMAIN/research.json` with an authorized local dataset. Required fields are domain, dataset (revision included), license, rights_reference, group_unit, reviewed_for_research, labels, and records. Each record has path relative to the manifest, label, pseudonymous group and pool (train, test or external). Include several independently reviewed examples of unsupported inputs in each partition. Never assume a background label. Test and external data cannot enter the training pool. Reserve separate sites, observers or clinics upstream. Mixed-label clusters are quarantined conservatively. Audit exclusions before trusting results. The loader treats review fields as researcher declarations, never as release approvals.

@@ -6,4 +6,10 @@
 
 The goal is a credible offline educational demonstration by 31 December 2026 on a Windows 10 laptop with an AMD A4-7210, integrated R3 and 8 GB RAM. Preserve Oral Health Scanner, Skin Disease Scanner, Crop Disease Scanner, Reptile Species Identification and Guardian Chatbot. Future targets include Android and PC. Commercial rights require separate review.
 
-The branding branch uses Streamlit, local SVGs and lightweight CSS. It supports image checks and a keyword-based educational chat. All four classifiers await validation. Original training notebooks, data lineage and validation evidence remain unavailable. See the [historical audit](TECHNICAL_AUDIT.md), [current status](PROGRESS.md) and [roadmap](ROADMAP.md).
+The integrated develop branch uses Streamlit, local SVGs and lightweight CSS. It supports image checks and a keyword-based educational chat. The approved offline architecture is being developed on codex/offline-ml. It adds a closed model registry, research-only experiments and a structured English/Hindi assistant. The frontend is paused until explicitly authorized. Preserve the current layout and assets. All four classifiers await validation. Original training notebooks, data lineage and validation evidence remain unavailable. See the [historical audit](TECHNICAL_AUDIT.md), [current status](PROGRESS.md) and [roadmap](ROADMAP.md).
+
+## Research boundary
+
+The app has no provider calls or automatic download. Research programs fetch explicitly chosen public sources and weights only when run. The local classifier registry has no approved releases. Synthetic tests and experimental benchmark scores cannot change it. Any future integration must share one local decision path both online and offline.
+
+The [dataset review](DATASET_RESEARCH.md), [training guide](ML_GUIDE.md) and [results](ML_RESULTS.md) describe provenance, leakage checks and the limits of the current work. The first crop experiment compares three frozen backbones. MobileNetV3Small FP32 is the current laptop research choice. Field performance prevents activation. Clinical data stays out of Colab. No disease labels are inferred by the app.

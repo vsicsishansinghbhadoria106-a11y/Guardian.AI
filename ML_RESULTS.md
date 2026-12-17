@@ -1,0 +1,139 @@
+# Guardian.AI · Laptop research results
+
+17 December 2026 · Research only · All app classifiers remain disabled
+
+**The main finding is the gap between controlled and field-style photos.** On the full crop run, 907 of 942 PlantVillage images were classified correctly. On a separate 48-image PlantDoc stress probe, the model missed every generic tomato leaf in the provisional healthy group. Even after rejection, 17 of 29 accepted answers were wrong. The probe is small and has imperfect labels. These results do not support field use.
+
+## Protocol and decision
+
+- [Dataset versions and exclusions](DATASET_RESEARCH.md) · [How to reproduce](ML_GUIDE.md). Windows CPU, Python 3.12.4, TensorFlow 2.20.0, Keras 3.14.1, NumPy 2.4.6, Pillow 12.2.0 and ONNX Runtime 1.23.2. The Colab notebook separately pins NumPy 2.2.6. Results below were measured locally.
+- Frozen ImageNet encoders at 160 × 160. Keras uses its default 224 px pretrained weights at this size. Weighted linear head with training-only normalization, seed 2026, validation early stopping and separate temperature calibration per export. Only crop uses horizontal reflection. The per-domain experiments below use MobileNetV3Small FP32. No fine tuning. No independent clinical or species review.
+- Selection used validation macro F1. Pick the smallest within 0.01 of the highest value. The compact crop experiment used 256 train, 80 validation, 80 calibration and 128 test images, run `f9db0524aee2af81bdaa`. Extraction time includes training and validation features. Timing varies with load.
+
+| Compact crop encoder | Parameters with head | Best epoch | Validation macro F1 | Extraction seconds |
+|---|---:|---:|---:|---:|
+| MobileNetV3Small | 941,428 | 7 | 0.89994 | 37.78 |
+| EfficientNetB0 | 4,054,695 | 7 | 0.87485 | 77.05 |
+| EfficientNetV2B0 | 5,924,436 | 8 | 0.89984 | 113.92 |
+
+The compact FP32 winner scored 112/128 correct, macro F1 0.872, and 17/48 on PlantDoc, macro F1 0.303. Only that backbone was scaled up on the laptop. The compact split is a subset of the full split, and both runs reused the same external probe. Treat them as related experiments. Use fresh data for subsequent independent validation. The notebook defaults to comparing all three on the larger split.
+
+## Precision and CPU cost
+
+| Full crop export | Model bytes | Source accuracy | Source macro F1 | External accuracy | External macro F1 |
+|---|---:|---:|---:|---:|---:|
+| FP32 | 3,762,471 | 96.28% | 0.960 | 41.67% | 0.336 |
+| Static INT8 | 1,268,644 | 67.62% | 0.596 | 37.50% | 0.250 |
+
+| Precision | Threads | Load + first, ms | Warm median, ms | Warm p95, ms | Sampled peak RSS, MiB |
+|---|---:|---:|---:|---:|---:|
+| FP32 | 1 | 305.18 | 19.27 | 25.42 | 127.44 |
+| FP32 | 2 | 310.12 | 18.90 | 24.31 | 120.61 |
+| INT8 | 1 | 637.20 | 29.31 | 31.77 | 63.64 |
+| INT8 | 2 | 561.33 | 22.68 | 24.60 | 127.42 |
+
+CPU batch one, 30 warm repeats of one image per combination. Includes decoding, resize and model decision, excludes Streamlit, package imports and network. RSS is whole-process memory sampled at intervals. Page residency and machine activity can move these numbers. Keep FP32 with one thread as the conservative research default. Two threads are slightly faster here. INT8 used fewer bytes but its accuracy loss and slower median rule it out for this candidate.
+
+## Reading the results
+
+Raw precision, recall, F1 and confusion rows include the trained other class. Each row lists counts in the table’s label order. A dash means no defined ratio. In the last column, the last count combines all abstentions, including low confidence and narrow margins. Experimental thresholds are 0.75 and 0.15. Results exclude the separate retake heuristics. Zero errors in a handful of accepted cases cannot establish safety. Calibration negative log likelihood is measured on the data used to fit temperature. The parity sample is one calibration image per class.
+
+## Tomato leaves
+
+Run 16facb39d9b4ba37b2e2 · split SHA-256 5f123dc34d3c8ca7d58ca062244ad2cfadbc9f6115abe10c27453cb012b5c6d0
+
+Train / validation / calibration / held out 2604/551/555/942. Best epoch 10, validation macro F1 0.944. Temperature 0.759, calibration negative log likelihood 0.149 → 0.139. Maximum absolute FP32 logit difference across 4 parity examples 1.4e-05.
+
+### Held-out examples
+
+Raw correct 907/942 (96.3%), macro F1 0.960. Known inputs accepted 561/611. False accepts on other inputs 1/331. Wrong among accepted 11/562.
+
+| True label | n | Precision | Recall | F1 | Raw row | After rejection |
+|---|---:|---:|---:|---:|---|---|
+| early_blight | 215 | 0.974 | 0.888 | 0.929 | 191, 13, 5, 6 | 168, 8, 2, 37 |
+| late_blight | 172 | 0.928 | 0.971 | 0.949 | 2, 167, 0, 3 | 0, 161, 0, 11 |
+| healthy | 224 | 0.970 | 0.996 | 0.982 | 0, 0, 223, 1 | 0, 0, 222, 2 |
+| other | 331 | 0.970 | 0.985 | 0.978 | 3, 0, 2, 326 | 0, 0, 1, 330 |
+
+### PlantDoc stress probe
+
+Raw correct 20/48 (41.7%), macro F1 0.336. Known inputs accepted 23/36. False accepts on other inputs 6/12. Wrong among accepted 17/29.
+
+| True label | n | Precision | Recall | F1 | Raw row | After rejection |
+|---|---:|---:|---:|---:|---|---|
+| early_blight | 12 | 0.387 | 1.000 | 0.558 | 12, 0, 0, 0 | 10, 0, 0, 2 |
+| late_blight | 12 | 1.000 | 0.250 | 0.400 | 6, 3, 0, 3 | 5, 2, 0, 5 |
+| healthy | 12 | — | 0.000 | 0.000 | 6, 0, 0, 6 | 6, 0, 0, 6 |
+| other | 12 | 0.357 | 0.417 | 0.385 | 7, 0, 0, 5 | 6, 0, 0, 6 |
+
+### Unrelated images and the cost of extra rejection
+
+The original FP32 confidence and margin rule accepted 81 of 96 wildlife photos. It assigned 69 early blight, six late blight and six healthy. Twelve other photos were uncertain and three were recognized as unsupported. A photo-quality check cannot replace a domain check.
+
+[Exploratory follow-up](training/domain_study.py) uses one normalized centroid for each supported class from training embeddings. Score each photo by its highest cosine similarity to a centroid. Set the lower fifth percentile cutoff using only the 344 supported calibration examples. This gave 0.79369. The feature comparison used the existing model's penultimate output in memory. No weights, bundle or app decisions changed. The study followed inspection of failures and reused the same test sources. It needs fresh independent confirmation.
+
+| Sample | Supported accepted before → after | Other falsely accepted before → after | Errors among all accepted before → after |
+|---|---|---|---|
+| PlantVillage | 561/611 → 528/611 | 1/331 → 1/331 | 11/562 → 11/529 |
+| PlantDoc | 23/36 → 1/36 | 6/12 → 0/12 | 17/29 → 0/1 |
+| Indian wildlife | No supported inputs | 81/96 → 0/96 | 81/81 → no answers |
+
+**Reject this gate for deployment.** It withheld 35 of 36 supported PlantDoc examples. It also removed 33 correct controlled decisions without removing a single controlled error. Collect diverse field examples, more realistic unrelated objects and an untouched site test before making a new decision.
+
+## Indian lizards
+
+Run 018bc911332409b1088f · split SHA-256 5c3e3dfe1155b2bf5731634b025c4b653af2efa1462d0c0d630263d2b9c30d26
+
+Train / validation / calibration / held out 51/12/12/21. Best epoch 4, validation macro F1 0.589. Temperature 0.380, calibration negative log likelihood 0.966 → 0.896. Maximum absolute FP32 logit difference across 3 parity examples 2.3e-06.
+
+### Held-out examples
+
+Raw correct 13/21 (61.9%), macro F1 0.629. Known inputs accepted 3/14. False accepts on other inputs 0/7. Wrong among accepted 0/3.
+
+| True label | n | Precision | Recall | F1 | Raw row | After rejection |
+|---|---:|---:|---:|---:|---|---|
+| Psammophilus dorsalis | 7 | 1.000 | 0.571 | 0.727 | 4, 2, 1 | 1, 0, 6 |
+| Eutropis carinata | 7 | 0.500 | 0.714 | 0.588 | 0, 5, 2 | 0, 2, 5 |
+| other | 7 | 0.571 | 0.571 | 0.571 | 0, 3, 4 | 0, 0, 7 |
+
+The 96 photos are observer-grouped, with two supported lizard species and two other lizard species. Only three of 14 supported views survived the decision rule. No geographic holdout, snakes or venom prediction.
+
+## Skin benchmark
+
+Run 13473dcb6059a80a5a7d · split SHA-256 b32c12afe09c984948c59138d986f058e8ccf223f0cfd9cfd2d44de1e347ba0f
+
+Train / validation / calibration / held out 151/32/32/54. Best epoch 5, validation macro F1 0.709. Temperature 0.832, calibration negative log likelihood 0.846 → 0.842. Maximum absolute FP32 logit difference across 3 parity examples 2.5e-06.
+
+### Held-out examples
+
+Raw correct 35/54 (64.8%), macro F1 0.652. Known inputs accepted 6/37. False accepts on other inputs 0/17. Wrong among accepted 1/6.
+
+| True label | n | Precision | Recall | F1 | Raw row | After rejection |
+|---|---:|---:|---:|---:|---|---|
+| ACK | 18 | 0.542 | 0.722 | 0.619 | 13, 2, 3 | 5, 0, 13 |
+| BCC | 19 | 0.688 | 0.579 | 0.629 | 8, 11, 0 | 1, 0, 18 |
+| other | 17 | 0.786 | 0.647 | 0.710 | 3, 3, 11 | 0, 0, 17 |
+
+The first shard of the Brazilian PAD-UFES-20 benchmark supplies a convenience sample of one image per person. ACK denotes actinic keratosis and BCC denotes basal cell carcinoma in the [source taxonomy](https://data.mendeley.com/datasets/zr7vgbcyr2/1). Other includes serious conditions. After rejection the model produced **zero correct BCC answers** across 19 reference cases. No clinical conclusions or Indian population claims are justified.
+
+## Oral camera views
+
+Run b126acd61cc1e005bb40 · split SHA-256 e48ca61a9482e7ed0bb26e4406f26a5f6aa1149478656f2d36900f3d353a4440
+
+Train / validation / calibration / held out 131/28/28/29. Best epoch 2, validation macro F1 0.930. Temperature 0.100, calibration negative log likelihood 0.655 → 0.121. Maximum absolute FP32 logit difference across 3 parity examples 3e-06.
+
+### Held-out examples
+
+Raw correct 27/29 (93.1%), macro F1 0.921. Known inputs accepted 20/21. False accepts on other inputs 0/8. Wrong among accepted 0/20.
+
+| True label | n | Precision | Recall | F1 | Raw row | After rejection |
+|---|---:|---:|---:|---:|---|---|
+| dorsal_tongue | 12 | 1.000 | 1.000 | 1.000 | 12, 0, 0 | 12, 0, 0 |
+| ventral_tongue | 9 | 0.889 | 0.889 | 0.889 | 0, 8, 1 | 0, 8, 1 |
+| other | 8 | 0.875 | 0.875 | 0.875 | 0, 1, 7 | 0, 0, 8 |
+
+Only unannotated normal mouth views from SMART-OM were used. The 29 test photos came from the World Vision camp. The comparison is between the upper and lower surfaces of the tongue and other views. It does not measure lesion detection. A small single-site test cannot establish robustness across cameras, ages or conditions. No patient-level outputs or model files from either health benchmark are retained.
+
+## Decision for the app
+
+Keep all four entries in the release registry empty. The preview continues to provide local photo checks and educational help. New research requires a separate data and evaluation plan, including unseen sources, real-world negatives, performance across relevant subgroups, provenance and independent domain review. See the [roadmap](ROADMAP.md).
