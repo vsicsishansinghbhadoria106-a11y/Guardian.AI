@@ -86,6 +86,39 @@ def head_weights(folder, recipe):
     return {k:np.concatenate([head[k], domain[k]], axis=-1) for k in ("kernel", "bias")}
 
 
+def finalize_graph(path):
+    """Remove only unreferenced Keras normalization captures left by constant folding."""
+    import onnx
+    import re
+
+    model = onnx.load(path, load_external_data=False)
+    graph = model.graph
+    ports = list(graph.input)
+    if len(ports) > 1:
+        # Reject nested graphs rather than overlooking captures of an outer input.
+        if any(a.type in (onnx.AttributeProto.GRAPH, onnx.AttributeProto.GRAPHS)
+               for node in graph.node for a in node.attribute):
+            raise ValueError("Unexpected subgraph in CNN")
+        used = {name for node in graph.node for name in node.input}
+        used.update(port.name for port in graph.output)
+        extras = [port for port in ports if port.name != "rgb"]
+        if len(extras) != len(ports)-1 or "rgb" not in used:
+            raise ValueError("Missing RGB image input")
+        for port in extras:
+            data = port.type.tensor_type
+            if (port.name in used or data.elem_type != onnx.TensorProto.FLOAT
+                    or [d.dim_value for d in data.shape.dim] != [1, 1, 1, 3]
+                    or not re.search(r"/normalization(?:_\d+)*/(?:Sub/y|Sqrt/x):0$", port.name)):
+                raise ValueError("Unexpected or connected auxiliary input")
+        for port in extras:
+            graph.input.remove(port)
+    onnx.checker.check_model(model)
+    if len(ports) > 1:
+        temp = path.with_suffix(".checked")
+        onnx.save(model, temp)
+        temp.replace(path)
+
+
 def export_candidate(manifest, folder, recipe, tuned=None):
     check_manifest(manifest)
     identity = read(folder / "configuration.json")
@@ -111,6 +144,7 @@ def export_candidate(manifest, folder, recipe, tuned=None):
         base = encoder(identity["backbone"], CONFIG)
         params = head_weights(folder, recipe)
     forward = write_float(base, params, SimpleNamespace(size=CONFIG.size, labels=LABELS+DOMAINS), artifact)
+    finalize_graph(artifact / "model.onnx")
     graph = (artifact / "model.onnx").read_bytes()
     dump(artifact / "labels.json", dict(condition=list(LABELS), domain=list(DOMAINS)))
     spec = dict(schema="guardian-crop-research-1", version="0.2.0", status="candidate",
