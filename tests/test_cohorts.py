@@ -1,7 +1,11 @@
 import io
 from pathlib import Path
 from types import SimpleNamespace
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from PIL import Image
+from training import field_sources
 import zipfile
 
 from training.cohorts import audit_roles
@@ -37,3 +41,22 @@ class Boundaries(unittest.TestCase):
                 audit_roles([dict(train, source=source)])
         with self.assertRaisesRegex(ValueError, "Related"):
             audit_roles([train, dict(train, split="calibration", sha256="b")])
+
+    def test_cache_checked_against_source(self):
+        image, archive = io.BytesIO(), io.BytesIO()
+        Image.new("RGB", (230, 230), "green").save(image, "JPEG")
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("leaf.jpg", image.getvalue())
+            info = z.infolist()[0]
+        raw = archive.getvalue()
+        with TemporaryDirectory() as folder, patch.object(field_sources, "ROOT", Path(folder)):
+            (Path(folder)/"slif").mkdir()
+            def prepare():
+                return field_sources.prepare("slif", [(info, "healthy", "one", "leaf")], "train", raw)
+            row, = prepare()
+            self.assertEqual(row, prepare()[0])
+            path = Path(row["path"])
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "derivative"):
+                prepare()
+            self.assertEqual(path.read_bytes(), b"changed")

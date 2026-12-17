@@ -82,21 +82,27 @@ def prepare(name, items, role, complete=None):
         for info, label, group, category in batch:
             data = member(raw, info.header_offset - start, info)
             target = root / (sha(data) + ".png")
-            if not target.exists():
-                with Image.open(io.BytesIO(data)) as im:
-                    # Original research sources only. App inputs retain their own 16 MP cap.
-                    if im.width * im.height > 40_000_000 or getattr(im, "is_animated", False):
-                        if role != "locked":
-                            raise ValueError("Unexpected original photo dimensions")
-                        exclusions.append(dict(digest=sha(data), reason="source_dimensions_or_frames"))
-                        continue
-                    im.draft("RGB", (768, 768))
-                    photo = ImageOps.exif_transpose(im).convert("RGB")
-                    photo.thumbnail((384, 384), Image.Resampling.LANCZOS)
-                    photo.info.clear()
-                    tmp = target.with_suffix(".part")
-                    photo.save(tmp, "PNG")
-                    tmp.replace(target)
+            with Image.open(io.BytesIO(data)) as im:
+                # Original research sources only. App inputs retain their own 16 MP cap.
+                if im.width * im.height > 40_000_000 or getattr(im, "is_animated", False):
+                    if role != "locked":
+                        raise ValueError("Unexpected original photo dimensions")
+                    exclusions.append(dict(digest=sha(data), reason="source_dimensions_or_frames"))
+                    continue
+                im.draft("RGB", (768, 768))
+                photo = ImageOps.exif_transpose(im).convert("RGB")
+                photo.thumbnail((384, 384), Image.Resampling.LANCZOS)
+                photo.info.clear()
+                buffer = io.BytesIO()
+                photo.save(buffer, "PNG")
+            pixels = buffer.getvalue()
+            if target.exists():
+                if target.read_bytes() != pixels:
+                    raise ValueError("Cached derivative differs from verified original")
+            else:
+                tmp = target.with_suffix(".part")
+                tmp.write_bytes(pixels)
+                tmp.replace(target)
             rows.append(dict(path=target.as_posix(), group=name+":"+group, category=category, label=label,
                              source=name, split=role, sha256=sha(target.read_bytes())))
         if complete is None and not path.exists():
