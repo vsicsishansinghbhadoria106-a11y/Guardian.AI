@@ -47,7 +47,9 @@ def asset(name):
 
 
 def icon(key):
-    return ('<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" '
+    colors = {"oral": "#62d7dc", "skin": "#ffb08e", "crop": "#54deb0", "reptile": "#ebc16d", "chat": "#acb0ff"}
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" '
+            f'fill="none" stroke="{colors[key]}" '
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             + MODULES[key][3] + '</svg>')
 
@@ -77,6 +79,9 @@ def home_markup():
             .replace("{{dialogs}}", dialogs).replace("{{repo}}", REPO))
 
 
-landing = st.components.v2.component(
-    "guardian_home", html=home_markup(), css=asset("home.css"), js=asset("home.js")
-)
+def landing(**kwargs):
+    # Registration belongs to the current Streamlit runtime, including AppTest.
+    render = st.components.v2.component(
+        "guardian_home", html=home_markup(), css=asset("home.css"), js=asset("home.js")
+    )
+    return render(**kwargs)

@@ -1,6 +1,3 @@
-streamlit
-Pillow
-tensorflow
-numpy
-google-generativeai
-pillow-heif
+streamlit==1.58.0
+Pillow==12.2.0
+pillow-heif==1.4.0

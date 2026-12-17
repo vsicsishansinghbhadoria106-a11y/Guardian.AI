@@ -49,8 +49,13 @@ export default function ({parentElement: root, data, setTriggerValue}) {
     button.onclick = () => find("#info-" + button.dataset.info).showModal();
   }
   for (const button of root.querySelectorAll("[data-open]")) {
-    button.onclick = () => setTriggerValue("open", button.dataset.open);
+    button.onclick = () => {
+      home.scrollIntoView({behavior:"instant"});
+      setTriggerValue("open", button.dataset.open);
+    };
   }
-  if (first && data.modules) requestAnimationFrame(() => find("#modules").scrollIntoView());
+  if (first) requestAnimationFrame(() => {
+    (data.modules ? find("#modules") : home).scrollIntoView({behavior:"instant"});
+  });
   return () => reduced.removeEventListener("change", onMotion);
 }
