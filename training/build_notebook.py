@@ -56,15 +56,18 @@ These cells write the reviewed training code to the temporary runtime. Do not re
 The temporary Python environment keeps the notebook kernel unchanged. The first installation can take several minutes and several GB. GPU packages are requested only if the runtime already exposes an NVIDIA GPU. The CPU path works without one.""", "markdown")
     add("""PY = BASE / 'env/bin/python'
 def run(*args):
-    subprocess.run([str(a) for a in args], check=True, cwd=BASE)
+    clean = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
+    subprocess.run([str(a) for a in args], check=True, cwd=BASE, env=clean)
 def script(source):
     run(PY, '-u', '-c', source)
 if not PY.exists():
-    run(sys.executable, '-m', 'venv', str(BASE / 'env'))
+    run(sys.executable, '-m', 'venv', '--without-pip', str(BASE / 'env'))
 gpu = shutil.which('nvidia-smi') is not None and subprocess.run(['nvidia-smi', '-L'],capture_output=True).returncode == 0
 packages = ['tensorflow[and-cuda]==2.20.0'] if gpu else []
-run(PY, '-m', 'pip', 'install', '--quiet', '-r', 'training/requirements.txt', *packages)
-run(PY, '-m', 'pip', 'check')
+# Colab may lack ensurepip. Use the kernel's pip with the isolated interpreter as target.
+pip = [sys.executable, '-m', 'pip', '--python', PY]
+run(*pip, 'install', '--quiet', '-r', 'training/requirements.txt', *packages)
+run(*pip, 'check')
 os.environ.update(OPENBLAS_NUM_THREADS='1', TF_DETERMINISTIC_OPS='1', TF_CPP_MIN_LOG_LEVEL='2')
 os.environ['GUARDIAN_RUNS'] = str(SAVE)
 os.environ['GUARDIAN_SIZE'] = str(SIZE)
@@ -78,6 +81,9 @@ Fetch about 138 MB of pinned source ranges and metadata. Preserve source test gr
     add("""run(PY, '-u', '-m', 'training.data', 'data/plantvillage')
 details = json.loads(Path('data/plantvillage/audit.json').read_text())
 assert sum(sum(row.values()) for row in details['counts'].values()) == 4652
+expected = '5f123dc34d3c8ca7d58ca062244ad2cfadbc9f6115abe10c27453cb012b5c6d0'
+if details['split_sha256'] != expected:
+    raise ValueError('The split differs from the pinned research partition. Review source and decoder versions.')
 print('Full split:', details['split_sha256'])""")
     add("""## Compare models on validation only
 
@@ -160,7 +166,8 @@ These CPU measurements describe the Colab host only. Repeat on the intended Wind
 for kind in ('fp32','int8'):
     for threads in (1, 2):
         raw = subprocess.check_output([str(PY), '-m', 'guardian_ml.benchmark', str(folder/kind),
-                                       str(example), '--threads', str(threads)], text=True)
+                                       str(example), '--threads', str(threads)], text=True,
+                                      env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME')})
         (folder/kind/f'colab_cpu_{threads}.json').write_text(raw)
         print(kind, raw)
 print('Private research artifacts:', folder)

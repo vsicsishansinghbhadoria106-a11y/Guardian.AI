@@ -19,7 +19,15 @@ class NotebookTests(unittest.TestCase):
                 cmd, text = text.split("\n", 1)
                 if cmd.endswith(".txt"):
                     continue
-            ast.parse(text)
+            tree = ast.parse(text)
+            # Parse embedded Python subprocess programs as well as the notebook cells.
+            for node in ast.walk(tree):
+                if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                        and node.func.id == "script" and node.args):
+                    program = node.args[0]
+                    if isinstance(program, ast.BinOp):
+                        program = program.right
+                    ast.parse(ast.literal_eval(program))
         try:
             import nbformat
         except ImportError:
