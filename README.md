@@ -1,5 +1,5 @@
 # Guardian.AI
-### ज्ञानेन रक्षणम् — *"Protection through Knowledge"*
+### ज्ञानेन रक्षणम् — *"Protection Through Knowledge"*
 
 Guardian.AI is an AI-powered multi-domain screening platform built with **Streamlit**, combining custom-trained TensorFlow models with **Google Gemini** for image validation, condition detection, and natural-language health/agriculture reports.
 
@@ -96,7 +96,3 @@ streamlit run Main.py
 Guardian.AI is an **AI-powered educational screening tool** and is **not a diagnostic or medical/agricultural authority**. All results should be verified by a qualified professional — a dentist, dermatologist, agricultural extension officer, or certified herpetologist as relevant to the module used.
 
 ---
-
-## Team
-
-**Team — The Boys**

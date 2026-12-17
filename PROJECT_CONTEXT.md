@@ -1,6 +1,6 @@
 # Guardian.AI
 
-ज्ञानेन रक्षणम् — Protection through Knowledge · Team The Boys
+ज्ञानेन रक्षणम् — Protection Through Knowledge
 
 [Repository](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI) · Original commit f3ab8d029b109806f0236d387425ea3afa1ec13c
 

@@ -1,0 +1,17 @@
+.streamlit/secrets.toml
+.env
+.env.*
+.local/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/
+datasets/
+uploads/
+checkpoints/
+*.log
+*.pem
+*.key
