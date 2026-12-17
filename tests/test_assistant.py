@@ -54,3 +54,17 @@ class AssistantTests(TestCase):
             self.assertIn(word, text)
         self.assertNotIn("150", reply("oral care", context))
         self.assertNotIn("150", reply("result"))
+
+    def test_followup_wiring_and_session_reset(self):
+        from pathlib import Path
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "Main.py"), default_timeout=30)
+        app.session_state.page = "chat"
+        app.run()
+        app.chat_input[0].set_value("tomato leaves").run()
+        app.chat_input[0].set_value("और बताओ").run()
+        self.assertEqual(app.session_state.history[-1][1], TOPICS["crop"]["hi"][1])
+        next(b for b in app.button if b.label == "Clear chat").click().run()
+        app.chat_input[0].set_value("more").run()
+        self.assertEqual(app.session_state.history[-1][1], UNSUPPORTED["en"])
+        self.assertFalse(app.exception)
