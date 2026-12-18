@@ -1,4 +1,4 @@
-# Progress · 17 December 2026
+# Progress · 18 December 2026
 
 ## Original audit
 
@@ -34,15 +34,21 @@ This branch continues b6e6d31. The application interface, original notebook, ori
 - Checked source rights and expanded [dataset research](DATASET_RESEARCH.md). Reconstructing 1,098 development examples reproduced the cohort hash. Held 29 relatedness-screened OLID I photos separately without scoring. The negative suite includes 118 credited photos and 24 deliberately degraded probes. PlantDoc and wildlife photos that influenced development remain development data.
 - Compared three frozen encoders and ran six real MobileNetV3Small progressive epochs locally. Benchmarked confidence, coverage, gate rejection and per-class errors. The new gate rejects too many valid photos. See [results](FIELD_RESULTS.md). No release decision.
 - Rechecked a clean download of 96 licensed Indian observations, put one gecko species outside training and measured 2/11 false accepts and 10/14 false rejects. The exercise establishes no safety information.
-- Added [four reproducible notebooks](ML_GUIDE.md), embedded dependencies and closed-by-default independent testing. Validated their format, parsed executable cells and ran report plots against local measurements. The public oral and skin pilots reproduce earlier benchmarks. No new disease study. Hosted Colab GPU and Drive recovery are still untested.
+- Added [four reproducible notebooks](ML_GUIDE.md), embedded dependencies and closed-by-default independent testing. Validated their format, parsed executable cells and ran report plots against local measurements. The public oral and skin pilots reproduce earlier benchmarks. No new disease study. At that point, hosted Colab GPU and Drive recovery were untested.
 - Added offline multilingual privacy, capability, contextual follow-up and bite routing tests. Storage questions no longer imply deletion. The assistant does not determine which animal caused an unspecified bite.
 
 ### Verification and remaining work
 
 The full suite passed 56 tests with no failures or skips. The local dependency check passed. Both the cached-image and normalization input guards have regression coverage. The first EfficientNetB0 ONNX export failed the single-input check. Two disconnected normalization constants remained declared as graph inputs. The export step now removes only unused captures with the expected names, types and shapes. It rejects connected or unrecognized inputs. A fresh export passed numerical checks and completed CPU evaluation. EfficientNetB0 led frozen validation, but produced 14 correct field answers among 40 accepted versus MobileNetV3Small's 14 among 29. Median latency on two CPU threads was 83.63 versus 26.37 ms. Keep the smaller model as reference. The original baseline remains unchanged.
 
-The pinned [field notebook](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/4b0de5e0333453009aa9bb4f51780238c0c2759f/notebooks/Guardian_AI_Crop_Field.ipynb) includes this fix. GitHub and local blob hashes matched.
+The earlier [field notebook](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/4b0de5e0333453009aa9bb4f51780238c0c2759f/notebooks/Guardian_AI_Crop_Field.ipynb) includes this fix. GitHub and local blob hashes matched.
 
 The wildlife job initially deferred because of memory pressure. Running after the crop job completed resolved it. A local comparison command with an unresolved folder argument was corrected and rerun using a separate output. Some Mendeley records were readable, but file access returned HTTP 403. No restricted source was used. No paid service, public deployment or main merge.
 
-Next, pursue a permitted new field calibration and validation source with plant and farm groups. Keep independent test data separate. The free Colab comparison can proceed without opening the reserve. Follow the [roadmap](ROADMAP.md).
+Next, pursue a permitted new field calibration and validation source with plant and farm groups. Keep independent test data separate. Follow the [roadmap](ROADMAP.md).
+
+## Notebook repairs · 18 December 2026
+
+- Verified a T4 session using the earlier notebook and a temporary ZIP64 workaround. It finished three-encoder selection, exported control and mixed FP32 candidates and reached the final locked message. The maximum absolute differences from Keras were below 0.000006 on 12 examples per export. No model was registered. No independent predictions were made.
+- Fixed absolute ZIP64 seeks and missing process output in the [pinned revision](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/29bed33b09c63de5af6bf4f7a303685b4261b884/notebooks/Guardian_AI_Crop_Field.ipynb). The archive and output regression tests failed before their respective fixes. All five cached indexes and 143 selected SLIF members passed local checks. The pinned GitHub notebook matched the tested local Git blob.
+- All 59 tests passed without skips. Dependency and notebook format checks passed. Keras and TensorFlow emitted deprecation warnings. The repaired benchmark cell captured both thread counts locally using an existing research export. Keep successful runs. A fresh hosted run of the repaired revision and real Drive reconnect remain unverified. See the [recovery instructions](ML_GUIDE.md#if-a-field-cell-stops).

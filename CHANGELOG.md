@@ -1,5 +1,10 @@
 # Guardian.AI changelog
 
+## Unreleased · 18 December 2026
+
+- Fixed ZIP64 directory reads for range downloads in the [field notebook](notebooks/Guardian_AI_Crop_Field.ipynb). Existing experiment folders, dataset checks and the original crop baseline are unchanged.
+- Fixed missing Colab output across the four research notebooks. Training messages, failures and benchmark reports now pass through the notebook kernel.
+
 ## Unreleased · 17 December 2026
 
 ### Field reliability

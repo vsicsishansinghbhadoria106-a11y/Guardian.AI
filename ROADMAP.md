@@ -1,6 +1,6 @@
 # Guardian.AI · Engineering roadmap
 
-Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 17 December
+Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 18 December
 
 [Field results](FIELD_RESULTS.md) · [Original results](ML_RESULTS.md) · [Dataset research](DATASET_RESEARCH.md) · [Training guide](ML_GUIDE.md) · [Status](PROGRESS.md)
 
@@ -20,7 +20,7 @@ The approved offline architecture is in development. The branding milestone is i
 
 ## Through 24 December · training and assistant quality
 
-- Run the [field notebook](notebooks/Guardian_AI_Crop_Field.ipynb) on a free GPU if available. Complete all three progressive runs, reproduce the validation-only selection, exercise a real Drive disconnect and recheck FP32 parity. Frozen encoders and six MobileNetV3Small tuning epochs have already run locally. Prefer testing new calibration and source shifts to expanding the class inventory.
+- The earlier T4 run with a temporary ZIP64 fix completed selection across three encoders and both FP32 exports. At the next free GPU session, check the [pinned notebook](ML_GUIDE.md#field-study-on-google-colab) after reconnecting to Drive. Verify matching checkpoint reuse, FP32 parity and visible CPU reports. Frozen encoders and six MobileNetV3Small tuning epochs have already run locally. Prefer testing new calibration and source shifts to expanding the class inventory.
 - For oral research, test genuinely unrelated inputs and broaden the framing study. Disease tasks require de-identified grouped, clinically reviewed endpoints and an independent cohort. For skin, resolve representation, diagnosis verification, device and subgroup coverage before expanding scope. Keep unsupported conditions separate from any interpretation as benign.
 - For reptiles, seek larger attributable samples, independent locations, expert-reviewed confusing species and unseen taxa. Never assess venom, handling safety or emergency risk from a prediction.
 - Review Hindi, Hinglish and English entries with fluent domain reviewers. Test unsupported requests, emergency escalation, context deletion, mixed languages and phrasing beyond the current word lists. Keep the assistant local with explicit scope limits.

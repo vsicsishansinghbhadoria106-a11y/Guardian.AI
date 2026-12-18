@@ -1,4 +1,4 @@
-# Decision log · 17 December 2026
+# Decision log · 18 December 2026
 
 **Established** · Preserve Guardian.AI, the original commit and all five modules. Budget ₹0. No legacy model has adequate provenance. No provider calls or major rewrite during audit. Branches backup/original-f3ab8d0 and develop start at f3ab8d0. Documentation is isolated on codex/initial-audit.
 
@@ -20,3 +20,8 @@
 - Prioritize source diversity and comparable rejection tests over class expansion. The mixed recipe is a development experiment. Retain MobileNetV3Small FP32 as the laptop reference. A second domain head can share features to avoid a second encoder pass. Its current gate rejects too many valid field photos. Neither higher validation F1 nor zero unrelated accepts is sufficient.
 - Freeze training, validation, calibration, controlled development, external development and unrelated probes separately. Generic PlantDoc leaves have no confirmed healthy status. Keep OLID I unscored, with its limited scope documented. Require a new truly independent cohort for blight. No private data, raw photos, observer details or checkpoints in Git.
 - Use ephemeral public view and skin pilots with patient grouping. The reptile study separates an entire background species, and earlier observer groups remain development evidence. Defer clinical and safety conclusions. Keep offline assistance bounded to reviewed content and a single supplied prior reply.
+
+## Colab archive and output handling · 18 December 2026
+
+- Read verified ZIP tails through the existing offset-aware window. [Python’s ZIP64 reader](https://github.com/python/cpython/blob/3.12/Lib/zipfile/__init__.py#L219-L266) can follow an absolute locator before listing members. Preserve the original address space during parsing and use the returned member offsets directly. Keep the same bounded downloads, checksums and CRC checks.
+- Forward combined child output through the kernel so Colab displays progress, exceptions and CPU measurements. Hide HTTP URLs in those lines and stop on nonzero exit. Never echo entire command arguments into a failure message. This change does not alter the study or the release criteria.

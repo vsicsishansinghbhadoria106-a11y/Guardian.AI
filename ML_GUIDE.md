@@ -20,7 +20,7 @@ Images are EXIF-oriented and converted to RGB, stretched with Pillow bilinear re
 
 ## Field study on Google Colab
 
-Use the [field notebook in Colab](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/4b0de5e0333453009aa9bb4f51780238c0c2759f/notebooks/Guardian_AI_Crop_Field.ipynb) or open [the embedded local copy](notebooks/Guardian_AI_Crop_Field.ipynb) via File → Upload notebook. This is a new study. Keep existing checkpoints, the original crop notebook and its outputs. [Dataset inventory](DATASET_RESEARCH.md) · [Measured development results](FIELD_RESULTS.md)
+Use the [field notebook in Colab](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/29bed33b09c63de5af6bf4f7a303685b4261b884/notebooks/Guardian_AI_Crop_Field.ipynb) or open [the embedded local copy](notebooks/Guardian_AI_Crop_Field.ipynb) via File → Upload notebook. This is a new study. Keep existing checkpoints, the original crop notebook and its outputs. [Dataset inventory](DATASET_RESEARCH.md) · [Measured development results](FIELD_RESULTS.md)
 
 ### Plan for a free runtime
 
@@ -29,8 +29,14 @@ Use the [field notebook in Colab](https://colab.research.google.com/github/vsics
 - Choose Runtime → Change runtime type → Python 3 and a free T4 GPU if offered. Use Python 3.11–3.13 and standard RAM. Set USE_DRIVE, ALL_BACKBONES and FINE_TUNE to true. Leave OPEN_LOCK false. Review the code before authorizing the optional Drive mount. Only use your own private checkpoint folder.
 - Run all cells. Confirm TensorFlow sees a GPU for the full run. The isolated environment uses [pip targeting another Python](https://pip.pypa.io/en/stable/topics/python-option/). The input summary must show 480 train, 108 validation, 108 calibration, 128 controlled, 36 development, 96 external and 142 unrelated. A changed checksum or group allocation stops execution. Never bypass a source access error.
 - Save location is MyDrive/Guardian.AI/field-study/staged or frozen, with an experiment ID under it. Checkpoints include feature blocks, head optimizer state, best weights, validation curves and progressive Keras epochs with optimizer state. An epoch interrupted mid-write restarts from the last complete history entry. Dependencies and raw files are reconstructed on a fresh runtime. Rerun all cells with identical settings to resume. Changed code, environment or data may create a new run. USE_DRIVE false is ephemeral.
-- Inspect the validation table, curves, per-class metrics, reliability statistics, confusion matrices, separate category errors, parity and CPU timings. Retain private model.onnx, labels.json, manifest.json and evaluation.json together. Nothing is copied to the app. Never publish a reference Keras model, embeddings, photos or Drive data. The hosted GPU path and actual Drive disconnect still need a live run.
+- Inspect the validation table, curves, per-class metrics, reliability statistics, confusion matrices, separate category errors, parity and CPU timings. Retain private model.onnx, labels.json, manifest.json and evaluation.json together. Nothing is copied to the app. Never publish a reference Keras model, embeddings, photos or Drive data. The earlier T4 session completed with a temporary ZIP64 workaround. The version linked above includes the fix. A full rerun of that revision after a real Drive disconnect remains unverified.
 - **Leave the independent test closed.** The last cell is a separate one-time research facility. Record the model hash, thresholds, acceptance criteria and reviewer decision before opening. Its marker and receipt detect a repeat in the same Drive root. They cannot prevent a new session from selecting another directory. A failed start requires review, never delete the marker. OLID I cannot measure blight sensitivity.
+
+### If a field cell stops
+
+- If the earlier session already printed both FP32 exports and the final locked message, keep those results. No retraining is needed for this fix. A blank CPU cell in the older notebook could mean Colab dropped the process output.
+- If preparation stopped while reading a ZIP64 directory, open the pinned revision above. Keep the same private Drive folder and training settings. Run all cells in order so the updated embedded modules are written before preparation. Leave out any temporary archive patch. Do not delete a cache or checkpoint to force a match.
+- The revised notebook displays the subprocess output before reporting a failure. Check the first error in that cell. Retry transient transfer failures with the same settings. Stop on access, integrity, membership or licence failures. Keep notebook output private. The CPU check prints one JSON report per thread count.
 
 ### Local reproduction
 
