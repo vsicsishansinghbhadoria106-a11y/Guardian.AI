@@ -204,3 +204,22 @@ Prediction columns are the two trained targets in row order and other or withhel
 ## Next decision
 
 Acquire a separately reviewed field validation and calibration source with clear plant IDs before choosing another operating point. Reserve a different farm and region for both blights, healthy controls and unsupported stresses. Preserve the original FP32 result for comparison. No tuning on this report can turn these same photos into an independent test. The health notebooks reproduce the existing [oral view and skin pilots](ML_RESULTS.md). No new disease model or patient result was generated.
+
+## T4 comparison · 18 December 2026
+
+The owner reported these Colab validation macro F1 values for the same compact field study. They are separate from the laptop runs. No replay of the training job was requested or performed.
+
+| Encoder | Frozen | Fine-tuned |
+|---|---:|---:|
+| MobileNetV3Small | 0.898161 | 0.903208 |
+| EfficientNetB0 | 0.915798 | 0.914371 |
+| EfficientNetV2B0 | 0.856355 | 0.881294 |
+
+Frozen EfficientNetB0 won on validation. Both FP32 exports passed numerical comparison in the observed session. No independent scoring. The saved mixed evaluation JSON in Drive agrees with the owner's external and unrelated results. The six validation scores above are user-provided. Full file integrity can be checked on an authorized local copy with `python -m training.t4_audit PATH_TO_STAGED`. This command reads summaries and verifies local graph, label and report hashes without running a model.
+
+| External policy | Correct / accepted | Coverage | Valid rejected | Unsupported accepted | Recall early / late / healthy | Supported macro F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat | 13/40 | 40/96 | 41/72 | 9/24 | 3/24 (12.5%) / 4/24 (16.67%) / 6/24 (25%) | 0.239340 |
+| Hierarchical | 1/13 | 13/96 | 62/72 | 3/24 | 0/24 / 1/24 / 0/24 | 0.022222 |
+
+The flat rule accepted 0/142 unrelated probes. On the 128 controlled examples it answered 72/73 accepted correctly. Validation used raw four-label predictions. The field metric covers three supported labels with abstentions counted as misses. Even on the same selective metric, controlled macro F1 was 0.842124 versus 0.239340 externally. The saved field matrix shows seven swaps in **each** direction between the two blights. A quality veto explains none of the 96 field cases. The plant gate stopped 36 and the crop gate another 35. Temperature scaling reduced controlled ECE10 from 0.07853 to 0.07219 but worsened external ECE10 from 0.33447 to 0.40975 and external NLL from 1.90130 to 2.25622. See [comparison checks](training/t4_audit.py). These are development observations with provisional source labels. They cannot establish causal background reliance or independent accuracy.
