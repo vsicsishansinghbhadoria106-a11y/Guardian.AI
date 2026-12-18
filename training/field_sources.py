@@ -11,6 +11,7 @@ from PIL import Image, ImageOps
 
 from guardian_ml.runtime import UNKNOWN
 from .fit import dump
+from .plantvillage import Window
 from .sources import ROOT, cached, fetch, sha
 
 KAGGLE = "https://api.kaggle.com/v1/datasets/download/"
@@ -33,11 +34,10 @@ def directory(name):
     url, size, length, checksum = ARCHIVES[name]
     path = ROOT / name / "central.idx"
     index = cached(path, url, length, checksum, (size-length, size-1, size))
-    with ZipFile(io.BytesIO(index)) as z:
-        infos = z.infolist()
-        for entry in infos:
-            entry.header_offset += size-length
-        return infos
+    # ZIP64 locators refer to the original archive, even before the member list is read.
+    # Window exposes those absolute offsets without allocating the missing archive prefix.
+    with ZipFile(Window(index, size - length)) as z:
+        return z.infolist()
 
 
 def member(raw, offset, entry):
