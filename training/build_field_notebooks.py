@@ -46,10 +46,22 @@ SETUP = """for p in (BASE/'guardian_ml', BASE/'training', SAVE):
     p.mkdir(exist_ok=True, parents=True)
 os.chdir(BASE)
 print('Run location', SAVE)"""
-ENV = """PY = BASE/'env/bin/python'
+ENV = r"""import re
+PY = BASE/'env/bin/python'
 def run(*args):
     env = {k:v for k,v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
-    subprocess.run([str(a) for a in args], check=True, cwd=BASE, env=env)
+    # Colab may discard a child process's inherited stdout and stderr.
+    with subprocess.Popen([str(a) for a in args], cwd=BASE, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace') as proc:
+        try:
+            for line in proc.stdout:
+                print(re.sub(r'https?://\S+', '[URL hidden]', line), end='', flush=True)
+            status = proc.wait()
+        except BaseException:
+            proc.kill()
+            raise
+    if status:
+        raise RuntimeError(f'Process exited with status {status}. Check the output above before retrying.')
 def script(source):
     run(PY, '-u', '-c', source)
 if not PY.exists():
@@ -111,6 +123,7 @@ if not (GPU and ALL_BACKBONES):
 os.environ['GUARDIAN_TUNE'] = str(int(GPU and FINE_TUNE))
 print('Encoders', models, 'Progressive tuning', bool(GPU and FINE_TUNE))
 for name in models:
+    print('Starting', name, flush=True)
     os.environ['GUARDIAN_ENCODER'] = name
     script('''import os
 from pathlib import Path

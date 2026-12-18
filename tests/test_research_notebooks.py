@@ -1,5 +1,12 @@
 import ast
+from contextlib import redirect_stdout
+from io import StringIO
 import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 from training.build_field_notebooks import TITLES, ROOT, build, files, output
 
@@ -29,6 +36,23 @@ class ResearchNotebooks(unittest.TestCase):
                         if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "script":
                             ast.parse(ast.literal_eval(node.args[0]))
                 self.assertEqual(embedded, files(key))
+
+    def test_colab_runner_forwards_output_and_stops_on_failure(self):
+        # Colab captures Python's stdout, but can drop inherited process streams.
+        cell = next("".join(c["source"]) for c in build("Crop_Field")["cells"]
+                    if "def run(*args):" in "".join(c["source"]))
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()) as log:
+            scope = dict(BASE=Path(tmp), os=os, subprocess=subprocess)
+            exec(cell.split("if not PY.exists():")[0], scope)
+            scope["PY"] = sys.executable
+            scope["script"]("import os; assert 'PYTHONPATH' not in os.environ; print('benchmark ready')")
+            self.assertIn("benchmark ready", log.getvalue())
+            with self.assertRaisesRegex(RuntimeError, "status 7") as failure:
+                scope["script"]("import sys; print('checksum failed https://example.invalid/?token=private', "
+                                "file=sys.stderr); sys.exit(7)")
+            self.assertIn("checksum failed", log.getvalue())
+            self.assertNotIn("private", log.getvalue() + str(failure.exception))
+            self.assertNotIn("sys.exit", str(failure.exception))
 
     def test_no_automatic_unlock_or_patient_drive_mount(self):
         for key in TITLES:
