@@ -15,7 +15,9 @@ from .wildlife import SOURCE, ALLOWED, eligible, download
 TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",
         "Ptyas mucosa", "Lycodon aulicus", "Python molurus", "Fowlea piscator",
         "Varanus bengalensis", "Chamaeleo zeylanicus", "Bungarus fasciatus",
-        "Calotes versicolor")
+        "Calotes versicolor", "Dendrelaphis tristis", "Amphiesma stolatum",
+        "Coelognathus helena", "Eryx johnii", "Oligodon arnensis", "Naja kaouthia",
+        "Ahaetulla oxyrhyncha", "Lycodon striatus")
 PRIOR = ("gbif-frozen-96", "wildlife", "reptiles-india")
 
 
@@ -46,14 +48,41 @@ def screen(row, taxon):
             or not re.fullmatch(r"\d+", str(row.get("key")))):
         return None
     item = eligible(row, taxon)
+    # The historical snapshot reader deliberately knows only original.jpg.
+    # GBIF also indexes original.jpeg on the very same licensed bucket.
+    if not item and row.get("species") == taxon and row.get("countryCode") == "IN":
+        author = row.get("recordedBy")
+        if not isinstance(author, str) or not author.strip():
+            return None
+        for media in row.get("media", []):
+            url = media.get("identifier") or ""
+            rights = (media.get("license") or "").replace("http://", "https://")
+            if (rights in ALLOWED and media.get("format") == "image/jpeg"
+                    and re.fullmatch(r"https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/original\.jpeg", url)):
+                item = dict(url=url, license=rights, taxon=taxon, author=media.get("creator") or author,
+                            gbif=str(row["key"]), group=token(author))
+                break
     if item:
         return dict(item, state=state, account=token(nick), species_key=row["speciesKey"],
                     record_license=record, uncertainty_m=uncertainty, country="IN",
-                    derivative="medium.jpg")
+                    derivative="medium"+Path(item["url"]).suffix)
+
+
+def medium(item):
+    if item["derivative"] == "medium.jpg":
+        return download(item)
+    url = item["url"]
+    if not re.fullmatch(r"https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/original\.jpeg", url):
+        raise ValueError("Unexpected media source")
+    try:
+        with urlopen(url.replace("original.jpeg", "medium.jpeg"), timeout=25) as f:
+            return f.read(2_000_001)
+    except OSError:
+        return b""
 
 
 def identities(item):
-    return {item["gbif"], item["url"], item["group"], token(item["author"]),
+    return {item["gbif"], item["url"].rsplit(".", 1)[0], item["group"], token(item["author"]),
             item.get("account", item["group"])}
 
 
@@ -81,7 +110,7 @@ def verify_snapshot(folder, seen, hashes):
         sha = item["sha"]
         if (not re.fullmatch("[0-9a-f]{64}", sha) or item["taxon"] not in TAXA
                 or item["record_license"] not in ALLOWED or item["license"] not in ALLOWED
-                or item["country"] != "IN" or item["derivative"] != "medium.jpg"
+                or item["country"] != "IN" or item["derivative"] not in ("medium.jpg", "medium.jpeg")
                 or identities(item) & seen):
             raise ValueError("Invalid wildlife snapshot or reused contributor")
         photo = (folder/(sha+".jpg")).read_bytes()
@@ -101,13 +130,15 @@ def verify_snapshot(folder, seen, hashes):
     return dict(count=len(records), bytes=size, species=totals, states=states, licenses=rights)
 
 
-def collect(folder, target=8, pages=3):
+def collect(folder, target=8, pages=3, taxa=TAXA):
     seen, hashes = previous(Path("data"))
     for prior in sorted(folder.parent.glob("*/attribution.json")):
         verify_snapshot(prior.parent, seen, hashes)
+    # Recheck the original as well as the QC rendition before admitting new copies.
+    from .india_wildlife_originals import compare, fetch_original
     folder.mkdir(parents=True, exist_ok=False)
     counts, kept, stats = Counter(), [], {}
-    for name in TAXA:
+    for name in taxa:
         flow = stats[name] = Counter()
         for offset in range(0, pages*200, 200):
             query = urlencode(dict(scientificName=name, country="IN", hasCoordinate="true",
@@ -130,7 +161,7 @@ def collect(folder, target=8, pages=3):
                 if seen & identities(item):
                     flow["identity_overlap"] += 1
                     continue
-                photo = download(item)
+                photo = medium(item)
                 if not photo or len(photo) > 2_000_000:
                     flow["unavailable"] += 1
                     continue
@@ -143,6 +174,14 @@ def collect(folder, target=8, pages=3):
                     flow["duplicate"] += 1
                     continue
                 item.update(sha=sha256(photo).hexdigest(), pixels=pixels, dhash=f"{dh:016x}")
+                try:
+                    original = fetch_original(item)
+                    original_sha = compare(original, item, hashes)
+                    item.update(original_sha=original_sha, original_size=len(original))
+                    del original
+                except (ValueError, OSError):
+                    flow["unverified_original"] += 1
+                    continue
                 (folder/(item["sha"]+".jpg")).write_bytes(photo)
                 kept.append(item)
                 hashes.append((pixels, dh))

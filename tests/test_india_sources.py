@@ -40,6 +40,19 @@ class IndiaSources(unittest.TestCase):
         row["media"][0]["license"] = "https://creativecommons.org/licenses/by-nc/4.0/"
         self.assertIsNone(screen(row, TAXA[0]))
 
+    def test_long_extension_uses_same_license_and_account_checks(self):
+        row = observation()
+        media = row["media"][0]
+        media.update(format="image/jpeg", identifier=media["identifier"].replace(".jpg", ".jpeg"))
+        item = screen(row, TAXA[0])
+        self.assertEqual(item["derivative"], "medium.jpeg")
+        self.assertEqual(item["url"], media["identifier"])
+        for k,v in (("countryCode","BR"), ("species",TAXA[1]), ("license", None)):
+            self.assertIsNone(screen({**row,k:v}, TAXA[0]))
+        for k,v in (("identifier", "http://example.com/original.jpeg"),
+                    ("license", "unknown"), ("format", "image/png")):
+            self.assertIsNone(screen(dict(row, media=[{**media,k:v}]), TAXA[0]))
+
     def test_private_snapshot_recheck(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
