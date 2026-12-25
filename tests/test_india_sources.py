@@ -1,0 +1,76 @@
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from PIL import Image
+
+from training.india_oral_audit import assess
+from training.india_wildlife import SOURCE, TAXA, screen, verify_snapshot, fingerprint
+
+
+def observation():
+    return dict(countryCode="IN", datasetKey=SOURCE, basisOfRecord="HUMAN_OBSERVATION",
+                occurrenceStatus="DETECTED", vitality="alive", taxonRank="SPECIES",
+                recordedBy="Test observer", speciesKey=1, acceptedTaxonKey=1, key=123,
+                species=TAXA[0], taxonomicStatus="ACCEPTED", stateProvince="Goa",
+                decimalLatitude=15.4, decimalLongitude=73.9, coordinateUncertaintyInMeters=50,
+                gadm=dict(level0=dict(gid="IND"), level1=dict(name="Goa")),
+                license="http://creativecommons.org/licenses/by/4.0/legalcode",
+                media=[dict(license="https://creativecommons.org/publicdomain/zero/1.0/",
+                    identifier="https://inaturalist-open-data.s3.amazonaws.com/photos/1/original.jpg")],
+                **{"http://unknown.org/captive_cultivated": "wild", "http://unknown.org/nick": "test"})
+
+
+class IndiaSources(unittest.TestCase):
+    def test_dual_licenses_spatial_and_taxon_filters(self):
+        row = observation()
+        item = screen(row, TAXA[0])
+        self.assertEqual(item["state"], "Goa")
+        self.assertNotIn("decimalLatitude", item)
+        for k, v in (("stateProvince", "Kerala"), ("countryCode", "NP"), ("license", None),
+                     ("vitality", "dead"), ("coordinateUncertaintyInMeters", 8000),
+                     ("acceptedTaxonKey", 2), ("taxonRank", "GENUS"), ("gadm", None),
+                     ("hasGeospatialIssues", True), ("http://unknown.org/nick", "")):
+            with self.subTest(key=k):
+                self.assertIsNone(screen({**row, k:v}, TAXA[0]))
+        row["media"][0]["license"] = "https://creativecommons.org/licenses/by-nc/4.0/"
+        self.assertIsNone(screen(row, TAXA[0]))
+
+    def test_private_snapshot_recheck(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bio = BytesIO()
+            Image.new("RGB", (48,48), (10,20,120)).save(bio, "JPEG")
+            rec = screen(observation(), TAXA[0])
+            pixels, dh = fingerprint(bio)
+            rec.update(sha=sha256(bio.getvalue()).hexdigest(), pixels=pixels, dhash=f"{dh:016x}")
+            (root/"attribution.json").write_text(json.dumps([rec]))
+            path = root/(rec["sha"]+".jpg")
+            path.write_bytes(bio.getvalue())
+            seen, hashes = set(), []
+            self.assertEqual(verify_snapshot(root, seen, hashes)["count"], 1)
+            for ids, values in ((seen, []), (set(), hashes)):
+                with self.assertRaises(ValueError):
+                    verify_snapshot(root, ids, values)
+            path.write_bytes(b"altered")
+            with self.assertRaises(ValueError):
+                verify_snapshot(root, set(), [])
+
+    def test_anatomy_linkage_and_directory_only_probe(self):
+        names = []
+        for n, category in enumerate(("01. Normal", "02. Variation from normal", "03. OPMD")):
+            for j in range(10):
+                for view in ("DT", "VT", "LB") if n == 0 else ("RB",):
+                    names.append(f"SMART-OM/{category}/01. Unannotated/ABCDE{10000+n*100+j}_R_{view}.JPG")
+        result = assess(names)
+        self.assertEqual(result["condition_codes"], 30)
+        self.assertEqual(result["shared_codes"], 10)
+        self.assertNotIn("ABCDE", json.dumps(result))
+        self.assertNotIn("test", result["development_views"])
+        self.assertEqual(result["validation_count"], 6)
+        self.assertEqual(result, assess(reversed(names)))
+        with self.assertRaises(ValueError):
+            assess(names+names)
