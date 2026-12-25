@@ -19,6 +19,7 @@ RECORD = "https://zenodo.org/api/records/25384150"
 NAME = "tomato_dataset_image_sensor_series_barak_valley.zip"
 SIZE = 735934737
 MD5 = "3a5accb96d6002eb803eb56c72f5107c"
+SHA256 = "129fed46b43870ca0b87d1a6bb3e3d568bd04f0898ffda5c7e0b6765417e28d2"
 TAIL = 750000
 INDEX_SHA = "52879a1776851443cf102e213f1a6bff59933f55b3752b5f533a21c34cf9476a"
 CSV = "Tomato_Sensor_data_3_day_series.csv"
@@ -118,9 +119,12 @@ def download(folder):
 def verify_archive(path):
     if path.stat().st_size != SIZE:
         raise ValueError("Incomplete archive")
+    publisher, local = hashlib.md5(), hashlib.sha256()
     with path.open("rb") as stream:
-        checksum = hashlib.file_digest(stream, "md5").hexdigest()
-    if checksum != MD5:
+        for block in iter(lambda: stream.read(1024*1024), b""):
+            publisher.update(block)
+            local.update(block)
+    if publisher.hexdigest() != MD5 or local.hexdigest() != SHA256:
         raise ValueError("Zenodo file digest mismatch")
     with path.open("rb") as stream:
         stream.seek(SIZE - TAIL)

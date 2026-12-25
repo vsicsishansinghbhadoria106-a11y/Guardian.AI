@@ -56,3 +56,41 @@ class ReserveTests(unittest.TestCase):
             reserve.verify_record(data)
         with self.assertRaises(ValueError):
             reserve.index_check(b"partial")
+
+    def test_archive_requires_both_digests(self):
+        from hashlib import md5, sha256
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        raw = b"small synthetic archive"
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"mock.zip"
+            path.write_bytes(raw)
+            with patch.multiple(reserve, SIZE=len(raw), TAIL=4, MD5=md5(raw).hexdigest(),
+                                SHA256=sha256(raw).hexdigest()), patch.object(reserve, "index_check") as parse:
+                reserve.verify_archive(path)
+                parse.assert_called_once_with(raw[-4:])
+                for field in ("MD5", "SHA256"):
+                    with patch.object(reserve, field, "different"), self.assertRaises(ValueError):
+                        reserve.verify_archive(path)
+                path.write_bytes(raw[:-1])
+                with self.assertRaises(ValueError):
+                    reserve.verify_archive(path)
+                self.assertEqual(parse.call_count,1)
+
+    def test_resume_keeps_partial_file_out_of_completed_inventory(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp, patch.object(reserve, "SIZE", 10), \
+                patch.object(reserve, "verify_record",return_value="test"), \
+                patch.object(reserve, "verify_archive",side_effect=ValueError("bad digest")), \
+                patch.object(reserve, "fetch",side_effect=[b"{}", b"456789"]) as get:
+            target = Path(tmp)/reserve.NAME
+            partial = target.with_suffix(".zip.partial")
+            partial.write_bytes(b"0123")
+            with self.assertRaisesRegex(ValueError,"bad digest"):
+                reserve.download(Path(tmp))
+            get.assert_called_with("test",6,(4,9,10))
+            self.assertFalse(target.exists())
+            self.assertEqual(partial.read_bytes(), b"0123456789")
