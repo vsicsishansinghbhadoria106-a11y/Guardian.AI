@@ -1,0 +1,86 @@
+{
+  "rinse": {
+    "topic": "oral",
+    "concepts": [
+      "rinse rinsing wash gargle कुल्ला kulla kullaah dhona",
+      "toothpaste fluoride brushing brush teeth tooth फ्लोराइड ब्रश टूथपेस्ट दांत दाँत daant dant paste"
+    ],
+    "roman": "kulla kullaah dhona",
+    "source": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
+    "en": [
+      "After brushing, spit out the extra toothpaste. Wait before rinsing with water.",
+      "Rinsing straight away washes off some fluoride. If you use mouthwash, choose another time of day."
+    ],
+    "hi": [
+      "ब्रश करने के बाद बचा पेस्ट थूक दें। तुरंत पानी से कुल्ला न करें।",
+      "तुरंत कुल्ला करने से कुछ फ़्लोराइड धुल जाता है। माउथवॉश इस्तेमाल करते हैं तो दिन में किसी दूसरे समय करें।"
+    ],
+    "hinglish": [
+      "Brush karne ke baad extra paste thook dein. Turant paani se kulla na karein.",
+      "Turant kulla karne se kuch fluoride dhul jaata hai. Mouthwash din mein kisi aur samay use karein."
+    ]
+  },
+  "change": {
+    "topic": "skin",
+    "concepts": [
+      "track tracking record monitor compare comparison changes changing dates log बदला बदलाव बदल बदलते तुलना तारीख badlav badla badal tarikh",
+      "skin spots spot rash patches mole rashes त्वचा दाग चकत्ता चकत्ते daag twacha khujli"
+    ],
+    "roman": "badlav badla badal tarikh daag",
+    "source": "https://www.aad.org/public/fad/digital-health/taking-pictures-skin",
+    "en": [
+      "For a dermatologist, note the date and what changed. Keep comparable photos in similar light and framing.",
+      "Include a wider view for location and a focused close-up. Keep identifying details out of the frame. Photos alone cannot confirm a condition."
+    ],
+    "hi": [
+      "त्वचा विशेषज्ञ के लिए तारीख और बदलाव लिखें। तुलना के लिए एक जैसी रोशनी और दूरी में तस्वीरें लें।",
+      "जगह दिखाने वाली एक तस्वीर और पास से एक साफ़ तस्वीर लें। पहचान की जानकारी बाहर रखें। सिर्फ़ तस्वीर से बीमारी की पुष्टि नहीं होती।"
+    ],
+    "hinglish": [
+      "Skin specialist ke liye date aur badlav likhein. Tulna ke liye ek jaisi roshni aur distance mein photos lein.",
+      "Ek photo mein jagah dikhayein aur ek clear close-up lein. Pehchan ki details hata dein. Sirf photo se diagnosis confirm nahi hota."
+    ]
+  },
+  "spread": {
+    "topic": "crop",
+    "concepts": [
+      "pattern spreading spread patchy rows patches distribution affected cluster many फैल फैलाव कितने कतार असर phail fail phailav kitne",
+      "crop crops field plants plant leaves leaf tomato farm पत्ते खेत फसल पौधे पौधों टमाटर patte fasal paudhe khet tamatar"
+    ],
+    "roman": "phail phailav kitne",
+    "source": "https://plantpath.wsu.edu/diagnostic-clinic/submit-a-sample/",
+    "en": [
+      "Record how many plants are affected and whether the changes cluster in one row, a patch or the whole field. Note when you first saw them.",
+      "For an extension specialist, take a wide view of the pattern, a whole plant and a close-up of an affected leaf. Keep nearby unaffected plants in the wider view."
+    ],
+    "hi": [
+      "लिखें कि कितने पौधों पर असर है और बदलाव एक कतार, एक हिस्से या पूरे खेत में है। पहली बार कब दिखा, यह भी लिखें।",
+      "कृषि विशेषज्ञ के लिए खेत का वह हिस्सा, पूरा पौधा और प्रभावित पत्ती की पास से तस्वीर लें। आसपास के सामान्य पौधे भी दिखाएँ।"
+    ],
+    "hinglish": [
+      "Kitne paudhe affected hain aur badlav ek row, ek hisse ya poore khet mein hai, note karein. Pehli baar kab dikha, woh bhi likhein.",
+      "Krishi expert ke liye area ki wide photo, poora paudha aur affected patte ka close-up lein. Paas ke unaffected paudhe bhi dikhayein."
+    ]
+  },
+  "distance": {
+    "topic": "reptile",
+    "concepts": [
+      "near nearer closer close catch hold touch handle handling approach पकड़ पकड़ना पास छू छूना pakad pakdu paas chhu",
+      "snake snakes reptile lizard gecko cobra krait साँप सांप छिपकली saap saanp chipkali"
+    ],
+    "roman": "pakad pakdu paas chhu",
+    "source": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+    "en": [
+      "Keep your distance. Do not move closer for a picture or try to handle the animal. A photo cannot establish safety.",
+      "Contact a local wildlife professional from a safe distance. If a bite is possible, seek emergency medical care immediately."
+    ],
+    "hi": [
+      "दूरी रखें। तस्वीर के लिए पास न जाएँ और जानवर को न पकड़ें। तस्वीर से सुरक्षा तय नहीं होती।",
+      "दूर रहकर स्थानीय वन्यजीव विशेषज्ञ से संपर्क करें। काटने की आशंका हो तो तुरंत आपात चिकित्सा लें।"
+    ],
+    "hinglish": [
+      "Door rahein. Photo ke liye paas na jaayein aur jaanwar ko pakadne ki koshish na karein. Photo se safety confirm nahi hoti.",
+      "Door se local wildlife expert se sampark karein. Kaatne ka shak ho to turant emergency medical help lein."
+    ]
+  }
+}

@@ -59,6 +59,34 @@ CLARIFY = {
 }
 
 
+LESSONS = json.loads((Path(__file__).parent/"knowledge"/"lessons.json").read_text(encoding="utf8"))
+CONCEPTS = {k:tuple(words(t) for t in entry["concepts"]) for k,entry in LESSONS.items()}
+MIXED |= frozenset().union(*(words(entry["roman"]) for entry in LESSONS.values()))
+UNRELATED = words("football cricket movie movies game gaming wallpaper python javascript programming code "
+                  "weather prices forecast stock stocks bitcoin phone repair filterscript recipe recipes "
+                  "मौसम क्रिकेट फिल्म गेम कोड शेयर रेसिपी mausam film")
+FOLLOW_DETAIL = words("why explain reason क्यों क्यूँ kyun kyu wajah")
+LINK_WORDS = words("it them that these this again after now do should i can may we please tell how to "
+                   "what about when is if so why water rinse track changes change पास क्या अब मैं इसे ये "
+                   "ऐसा इसके पानी फिर कैसे क्यों क्या kyu kyun main kaise ab kya paani karu karna hai")
+
+
+def lesson_reply(tokens, domains, prior, lang):
+    """Match an action plus an explicit subject, or a short reference to the previous topic."""
+    matches = []
+    for key, (action, subject) in CONCEPTS.items():
+        entry = LESSONS[key]
+        if domains and entry["topic"] not in domains:
+            continue
+        if tokens & action and (tokens & subject or (
+                entry["topic"] == prior and tokens <= (action | LINK_WORDS) and len(tokens) <= 9)):
+            matches.append(key)
+    if len(matches) > 1:
+        return CLARIFY[lang]
+    if matches:
+        return LESSONS[matches[0]][lang][0]
+
+
 def previous_topic(history):
     """Consult only the most recent answer, never user-supplied text or old scan results."""
     if history and history[-1][0] == "assistant":
@@ -67,7 +95,7 @@ def previous_topic(history):
             return "emergency"
         if answer in BITE_HELP.values():
             return "animal_bite"
-        for topic, entry in TOPICS.items():
+        for topic, entry in {**TOPICS, **LESSONS}.items():
             if answer in entry["en"] or answer in entry["hi"] or answer in entry["hinglish"]:
                 return topic
     return None
@@ -100,6 +128,9 @@ def offline_chat_reply(user_text, context=None, history=()):
     if lang == "en" and tokens & MIXED:
         lang = "hinglish"
     prior = previous_topic(history)
+    previous_lesson = LESSONS.get(prior)
+    if previous_lesson:
+        prior = previous_lesson["topic"]
     linked = bool(tokens & FOLLOW)
     # Explicit new information takes priority over an old topic or attached photo.
     snake_context = bool(tokens & SNAKE) or (prior in ("reptile", "emergency") and not tokens & OTHER_ANIMAL)
@@ -114,6 +145,8 @@ def offline_chat_reply(user_text, context=None, history=()):
         return (EMERGENCY if prior == "emergency" else BITE_HELP)[lang]
     if tokens & REQUEST:
         return LIMIT[lang]
+    if tokens & UNRELATED:
+        return UNSUPPORTED[lang]
     topics = {key for key, terms in ALIASES.items() if terms & tokens}
     if "privacy" in topics or (tokens & DELETE and tokens & {"chat", "history", "चैट", "बातचीत"}):
         return TOPICS["privacy"][lang][int(bool(tokens & DELETE))]
@@ -124,6 +157,12 @@ def offline_chat_reply(user_text, context=None, history=()):
         return CLARIFY[lang]
     if context and tokens & RESULT and (not domains or domains == {context[0]}):
         return photo_summary(context[1], lang)
+    if (previous_lesson and tokens & (FOLLOW | FOLLOW_DETAIL)
+            and tokens <= (CONTINUATION | LINK_WORDS | FOLLOW_DETAIL) and len(tokens) <= 10):
+        return previous_lesson[lang][1]
+    answer = lesson_reply(tokens, domains, prior, lang)
+    if answer:
+        return answer
     if domains:
         topic = next(iter(domains))
         detail = linked or ("photo" in topics and topic in ("crop", "skin"))
