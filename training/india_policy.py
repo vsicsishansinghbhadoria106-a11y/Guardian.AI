@@ -34,13 +34,21 @@ def check_source(domain, key, source):
     if DENY.search(re.sub("[^a-z0-9]", "", combined)):
         raise ValueError("Quarantined collection")
     expected = COMMON | ({"consent", "ethics"} if domain in CLINICAL else set())
+    if domain == "crop":
+        expected.add("setting")
+        if source.get("setting") not in ("field", "controlled"):
+            raise ValueError("Missing crop capture setting")
+    if domain == "oral":
+        expected.add("task")
+        if source.get("task") != "condition":
+            raise ValueError("Anatomical view study cannot supply condition labels")
     if (not _token(key) or key in OLD or set(source) != expected
             or not _token(source["collection"]) or source["collection"] in OLD
             or not isinstance(source["identifier"], str) or not source["identifier"].startswith("https://")
             or source["scope"] not in ("development", "locked")
             or source["originals"] is not True or source["research_permitted"] is not True
             or source["license"] not in ("CC-BY-4.0", "CC0-1.0", "written-research-permission")
-            or any(not _hex(source[h]) for h in expected - (COMMON - HASHES))):
+            or any(not _hex(source[h]) for h in HASHES | (expected & {"consent", "ethics"}))):
         raise ValueError("Missing source, permission or review evidence")
     states = source["states"]
     if (source["country"] != "IN" or not isinstance(states, list) or not states

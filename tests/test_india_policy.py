@@ -24,6 +24,10 @@ def fixture(domain="crop", root=None):
         src = sources[source] = dict(country="IN", scope=scope, states=[state], collection=source,
             identifier="https://example.invalid/"+source, originals=True,
             research_permitted=True, license="CC-BY-4.0", **{h: digest(h) for h in policy.HASHES})
+        if domain == "crop":
+            src.update(setting="field")
+        if domain == "oral":
+            src.update(task="condition")
         if domain in policy.CLINICAL:
             src.update(consent=digest(1), ethics=digest(2))
         for j, name in enumerate(labels if role != "locked" else [None]):
