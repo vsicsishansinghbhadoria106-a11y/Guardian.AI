@@ -194,3 +194,11 @@ In camp W, 8/11 variation images had OPMD as the highest-scoring category. Of th
 The six target species have three examples each. Before rejection the two lizards accounted for 6/6 correct and the four snakes for 4/12. Among the three rat snake photos there were zero matching top labels. The cobra group had one matching top label. Resolving the snake confusions and expanding the unseen-species set must precede any threshold discussion. The merged unsupported row cannot establish species-specific error rates. No handling or safety inference is supported.
 
 Skin Expanded remains on the existing pinned revision. Its aggregate checker can validate each label count against the patient-fold ceiling, account for exclusions, compare the two confusion matrices, and detect inconsistent coverage, rejection and uncertainty counts. Tests for this path use synthetic counts. No real expanded skin score is included.
+
+## India evidence review · 25 December 2026
+
+No new model was trained or scored. The earlier Brazilian skin aggregate has labels ACK, BCC and unknown. It cannot stand in for the five-output Skin Expanded run. No matching expanded aggregate was located. Do not infer clinical readiness.
+
+The pinned SMART-OM ZIP directory gave **289** condition and **229** anatomical framing participant codes before pixel QC. All 229 framing codes also appear in the condition selection and 22 chosen files coincide. The earlier 280 retained condition groups are a different, post-filter count. All 15 selected training OPMD examples and all three calibration OPMD examples before QC were left or right buccal views. In the publication, 113 of 125 OPMD photographs are buccal. A training-only majority label for each view matched 24/36 development validation labels, exactly the same as a single majority label. This check reveals sampling imbalance but cannot attribute the 25 withheld correct answers to camera angle or separate confidence and margin effects. No camp W outcome was used for this check. Obtain matched views and representative calibration across separate patients and sites.
+
+The [wildlife intake](INDIA_DATASET_RESEARCH.md) is separate from the 128-photo historical experiment. No new species result, new medical result, active model or independent test result is claimed.

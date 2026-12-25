@@ -40,3 +40,7 @@
 - Continue measuring supported recall and coverage alongside false acceptance. At the same 314-image budget, changing the negative source reduced unrelated acceptance but also reduced field coverage. Neither variant provides a replacement for the baseline. Border color distinguishes collections even after matching class frequencies. Prioritize independent development backgrounds and new capture groups.
 - Keep the original thresholds and raw predictions intact for the clinical and wildlife studies. Report which correct predictions were suppressed using aggregate counts. Removing uncertainty rejection indiscriminately would also expose wrong answers.
 - Respond to explicit language changes with the same locally authored answer and level of detail. Preserve the last-turn limit and emergency guidance. No arbitrary translation or new provider.
+
+## 25 December 2026 · India-only task data
+
+Require collection evidence for all future training, validation, calibration and locked inputs, including photographic unknowns. A public download, author address or species range alone is inadequate. Pin the complete reviewed private plan in code. No pins exist yet. Reserve separate states and collections in the new study design and retain older probes as historical evidence only. Keep both Assam releases quarantined. Use matched Indian field versus controlled training before another GPU experiment. Camera views and oral conditions share participants and require coordinated partitioning.

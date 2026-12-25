@@ -41,3 +41,9 @@
 
 - Documented the original checkpoints, environment, project agreement, proposed offline architecture and demonstration milestones.
 - Preserved the original history, model files and labels.
+
+## India-only research · 25 December 2026
+
+- Added strict India-specific dataset and group validation, protected metadata, matched tomato training arms, development-only calibration and rejection reports, and duplicate candidate checks.
+- Added source and licence inventory, Indian wildlife rights and original audits, SMART-OM cross-study participant and view analysis, and 16 regression tests.
+- Recorded the [India research roadmap](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md). The nine research notebooks and application are unchanged. No model was enabled.

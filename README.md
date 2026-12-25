@@ -52,3 +52,7 @@ Use synthetic or non-sensitive demonstration images. The app processes uploads o
 The short snakebite escalation message follows [WHO guidance](https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment). The general animal-bite response directs users to medical care following [WHO bite guidance](https://www.who.int/news-room/fact-sheets/detail/animal-bites). Content and classifiers still need domain review.
 
 Designed with purpose. Built for protection.
+
+## Current India research
+
+Work on the four classifiers is limited to verified Indian task data. [Source evidence](INDIA_DATASET_RESEARCH.md), [experimental design](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md) describe what is missing. Earlier notebooks remain available for reproducibility. No scanner currently returns a classification.

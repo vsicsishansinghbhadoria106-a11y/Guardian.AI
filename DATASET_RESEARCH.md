@@ -221,3 +221,7 @@ The exact check uses decoded RGB and dimensions. The perceptual check groups fra
 | [Oral OPMD review](https://doi.org/10.17632/fkyv2hgtjx.1) · CC BY 4.0 | Secondary analysis of six articles. The paper's totals do not establish access to independent patient photographs. Do not treat the pooled study count as trainable images. |
 
 File listing requests to Mendeley Data for Sikkim, Maharashtra and Sheikh et al. returned HTTP 403. The catalogue descriptions remain useful research leads. No access controls were bypassed and no files from those three sources were used.
+
+## India-only intake · 25 December 2026
+
+The active [India review](INDIA_DATASET_RESEARCH.md) and [machine-readable ledger](training/india_inventory.json) supersede the earlier source priorities. Preserve the international records above as historical context. Both Assam releases remain quarantined. No new Indian clinical or crop files were admitted. Each proposed role needs a reviewed private plan, including unrelated photographic inputs.

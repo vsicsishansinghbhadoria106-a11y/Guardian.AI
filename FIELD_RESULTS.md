@@ -274,3 +274,9 @@ Can a simple rule distinguish controlled and field photos without learning disea
 | PlantVillage vs PlantDoc development | 24 | 42/48 (87.50%) | 38/48 (79.17%) |
 
 These are **source identification** results. The last two rows reuse some of the same controlled photos. The two domains are matched within each tomato label. PlantDoc contributes no verified healthy cases. Strong source cues remain in both regions. The border may contain leaf tissue and the center may contain background. Camera, framing, cultivar and illumination also differ. This experiment cannot establish which cue a condition model uses. Before a new crop fit, obtain separate development photos of the same leaf under different backgrounds and hold out entire plant groups. Keep the Assam collection outside this work.
+
+## India-only design decision · 25 December 2026
+
+The owner-reported frozen EfficientNetB0 validation F1 of 0.915798 and external 0.239340 with 13/40 correct accepted and 41/72 supported rejected remain historical. Controlled and external scores need not use identical denominators. The source and negative experiments above support testing for dataset shortcuts and over-rejection. They do not isolate a causal effect of background, preprocessing or threshold. No new training or scoring was performed.
+
+[Matched-arm preparation](training/india_crop.py) now fixes training class counts and shared field negatives across controlled, field and mixed supported examples. It excludes locked rows, uses plant and near-copy families and checks field-only validation and calibration. Only synthetic fixtures have passed. No reviewed India plan exists. Both Barak Valley releases remain excluded. See the [protocol](INDIA_MODEL_ROADMAP.md) for the planned controls.

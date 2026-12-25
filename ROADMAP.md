@@ -47,3 +47,7 @@ Rehearse without internet on the laptop using authorized examples. Document limi
 1. Resolve the Assam acquisition dates, farm and capture identities and duplicate warnings before any evaluation. Keep both releases isolated as a single source. Seek additional reviewed development collections with different cameras and backgrounds. Khagan needs label and grouping checks. TriCrop-Field may add unsupported stresses.
 2. Compare field errors by camera and site only when the underlying identities support that comparison. Collect paired framing and background controls on new development data. Hold the operating policy fixed during comparisons.
 3. Review the running Skin Expanded experiment from its aggregate counts. Check the case mix at the two oral camps and the snake versus lizard errors before changing rejection or scheduling more training. Expand multilingual follow-up tests with reviewed paraphrases and explicit user intent.
+
+## Active sequence · India-only models
+
+[India model roadmap](INDIA_MODEL_ROADMAP.md) supersedes earlier training suggestions. First obtain tomato-only counts and group linkage from Sikkim and controlled-farm metadata from Maharashtra, then confirm distinct natural-scene sites. In parallel seek new reptile observers, audited clinical sites and patient overlap decisions. The next gate is data review. Do not start Colab, reopen a reserve or resume interface or assistant development.

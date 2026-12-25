@@ -25,3 +25,7 @@ The expanded India study rejected every supported reptile. The oral category mod
 ## Follow-up · 25 December 2026
 
 The [Assam archive](DATASET_RESEARCH.md#real-world-sources--25-december-follow-up) is quarantined. Both releases represent the same photo collection. The new [crop comparisons](FIELD_RESULTS.md) measure the effect of negative sources and how easily colors reveal a collection. Neither authorizes release. Use the [aggregate reviewer](training/decision_review.py) for Skin Expanded, oral category and India reptile reports. The owner is running the pinned Skin Expanded notebook independently. Wait for measured aggregates before recording performance. English, Hindi and Hinglish follow-ups can switch languages offline.
+
+## Current scope · India only
+
+New task-specific inputs must be verified Indian originals with permissions, capture evidence, reviewed labels and disjoint groups. This supersedes historical international experiment recommendations. Generic ImageNet provenance is separate. The four models take priority in the order tomato, reptiles, skin and oral. The chatbot continues offline without expansion. See the [India status](INDIA_MODEL_ROADMAP.md), [source inventory](INDIA_DATASET_RESEARCH.md) and [acceptance proposals](MODEL_ACCEPTANCE_CRITERIA.md). No training cohort or application release is approved.
