@@ -1,6 +1,7 @@
 """Build reproducible research notebooks without embedding images, secrets or outputs."""
 import json
 from .build_notebook import ROOT, FILES
+from .notebook_runtime import RUNNER
 
 TITLES = {
     "Crop_Field": "Tomato leaves in the field",
@@ -46,25 +47,7 @@ SETUP = """for p in (BASE/'guardian_ml', BASE/'training', SAVE):
     p.mkdir(exist_ok=True, parents=True)
 os.chdir(BASE)
 print('Run location', SAVE)"""
-ENV = r"""import re
-PY = BASE/'env/bin/python'
-def run(*args):
-    env = {k:v for k,v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
-    # Colab may discard a child process's inherited stdout and stderr.
-    with subprocess.Popen([str(a) for a in args], cwd=BASE, env=env, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace') as proc:
-        try:
-            for line in proc.stdout:
-                print(re.sub(r'https?://\S+', '[URL hidden]', line), end='', flush=True)
-            status = proc.wait()
-        except BaseException:
-            proc.kill()
-            raise
-    if status:
-        raise RuntimeError(f'Process exited with status {status}. Check the output above before retrying.')
-def script(source):
-    run(PY, '-u', '-c', source)
-if not PY.exists():
+ENV = RUNNER + """if not PY.exists():
     run(sys.executable, '-m', 'venv', '--without-pip', BASE/'env')
 nvidia = bool(shutil.which('nvidia-smi') and subprocess.run(
     ['nvidia-smi','-L'], capture_output=True).returncode == 0)
@@ -332,3 +315,5 @@ Leave OPEN_LOCK false during model development. The Bangladesh reserve covers on
 if __name__ == "__main__":
     for domain in TITLES:
         output(domain).write_text(json.dumps(build(domain), ensure_ascii=False, indent=1)+"\n", encoding="utf8")
+    from .build_studies import write_studies
+    write_studies()

@@ -1,6 +1,7 @@
 """Regenerate the standalone crop notebook from the tested modules, without secret or data files."""
 import json
 from pathlib import Path
+from .notebook_runtime import RUNNER
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "notebooks" / "Guardian_AI_Crop.ipynb"
@@ -54,13 +55,7 @@ These cells write the reviewed training code to the temporary runtime. Do not re
     add("""## Isolated dependencies
 
 The temporary Python environment keeps the notebook kernel unchanged. The first installation can take several minutes and several GB. GPU packages are requested only if the runtime already exposes an NVIDIA GPU. The CPU path works without one.""", "markdown")
-    add("""PY = BASE / 'env/bin/python'
-def run(*args):
-    clean = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}
-    subprocess.run([str(a) for a in args], check=True, cwd=BASE, env=clean)
-def script(source):
-    run(PY, '-u', '-c', source)
-if not PY.exists():
+    add(RUNNER + """if not PY.exists():
     run(sys.executable, '-m', 'venv', '--without-pip', str(BASE / 'env'))
 gpu = shutil.which('nvidia-smi') is not None and subprocess.run(['nvidia-smi', '-L'],capture_output=True).returncode == 0
 packages = ['tensorflow[and-cuda]==2.20.0'] if gpu else []
@@ -162,14 +157,23 @@ for kind in ('fp32', 'int8'):
     add("""## CPU benchmark and output
 
 These CPU measurements describe the Colab host only. Repeat on the intended Windows device. Keep all files private. No tests here constitute approval. The output directories contain labels, manifest, evaluation and model files. The FP32 folder includes the Keras reference. No patient or user photos are required.""", "markdown")
-    add("""example = next(Path('data/plantvillage/raw/color/Tomato___Early_blight').glob('*'))
+    add("""from contextlib import redirect_stdout
+from io import StringIO
+example = next(Path('data/plantvillage/raw/color/Tomato___Early_blight').glob('*'))
 for kind in ('fp32','int8'):
     for threads in (1, 2):
-        raw = subprocess.check_output([str(PY), '-m', 'guardian_ml.benchmark', str(folder/kind),
-                                       str(example), '--threads', str(threads)], text=True,
-                                      env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME')})
+        output = StringIO()
+        try:
+            with redirect_stdout(output):
+                run(PY, '-m', 'guardian_ml.benchmark', folder/kind, example, '--threads', threads)
+        finally:
+            print(output.getvalue())
+        lines = output.getvalue().splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith('{'))
+        raw = chr(10).join(lines[start:])
+        json.loads(raw)
         (folder/kind/f'colab_cpu_{threads}.json').write_text(raw)
-        print(kind, raw)
+        print(kind, "CPU report saved", threads)
 print('Private research artifacts:', folder)
 if not USE_DRIVE:
     print('Ephemeral runtime. Save checkpoints before disconnecting.')""")

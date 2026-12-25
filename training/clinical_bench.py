@@ -21,18 +21,18 @@ PAD_SHA256 = "64ba5d9af79d232f3420dfb4597549ee12a20ecb04334ecd8f3dfc2f2d9ef66b"
 PAD_SIZE = 484380228
 
 
-def download_shard(path):
+def download_shard(path, url=PAD_URL, size=PAD_SIZE, checksum=PAD_SHA256):
     """Read fixed public bytes. Never print signed redirect URLs."""
     fingerprint = hashlib.sha256()
     with path.open("wb") as out:
-        while out.tell() < PAD_SIZE:
+        while out.tell() < size:
             start = out.tell()
-            end = min(start + 16 * 1024**2, PAD_SIZE) - 1
+            end = min(start + 16 * 1024**2, size) - 1
             for attempt in range(4):
                 try:
-                    request = Request(PAD_URL, headers={"Range": f"bytes={start}-{end}"})
+                    request = Request(url, headers={"Range": f"bytes={start}-{end}"})
                     with urlopen(request, timeout=90) as f:
-                        if f.headers.get("Content-Range") != f"bytes {start}-{end}/{PAD_SIZE}":
+                        if f.headers.get("Content-Range") != f"bytes {start}-{end}/{size}":
                             raise ValueError("Unexpected byte range")
                         block = f.read(end - start + 2)
                         if len(block) != end - start + 1:
@@ -44,7 +44,7 @@ def download_shard(path):
                     time.sleep(2 ** attempt)
             fingerprint.update(block)
             out.write(block)
-    if fingerprint.hexdigest() != PAD_SHA256:
+    if fingerprint.hexdigest() != checksum:
         raise ValueError("Changed research shard")
 
 
