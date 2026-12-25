@@ -64,6 +64,8 @@ CONCEPTS = {k:tuple(words(t) for t in entry["concepts"]) for k,entry in LESSONS.
 MIXED |= frozenset().union(*(words(entry["roman"]) for entry in LESSONS.values()))
 UNRELATED = words("football cricket movie movies game gaming wallpaper python javascript programming code "
                   "weather prices forecast stock stocks bitcoin phone repair filterscript recipe recipes "
+                  "acre acres hectare hectares spacing seeds seed soup pasta sauce cooking curry calories "
+                  "एकड़ हेक्टेयर बीज सूप पकाना बीघा bigha beej pakana "
                   "मौसम क्रिकेट फिल्म गेम कोड शेयर रेसिपी mausam film")
 FOLLOW_DETAIL = words("why explain reason क्यों क्यूँ kyun kyu wajah")
 LINK_WORDS = words("it them that these this again after now do should i can may we please tell how to "
@@ -101,6 +103,30 @@ def previous_topic(history):
     return None
 
 
+LANGUAGE = {
+    "hi": words("hindi हिन्दी हिंदी"),
+    "hinglish": words("hinglish हिंग्लिश"),
+    "en": words("english angrezi इंग्लिश अंग्रेजी अंग्रेज़ी"),
+}
+LANGUAGE_REQUEST = words("say again that this in it please tell me explain repeat translate to into answer "
+                         "mein me bolo batao bataye samjhao phir se "
+                         "में बोलो बताइए बताओ समझाएं समझाएँ फिर से कृपया इसे यही दोहराएं")
+
+
+def repeat_answer(prior, answer, lang):
+    """Switch the last approved answer to another authored language at the same detail level."""
+    if prior == "emergency":
+        return EMERGENCY[lang]
+    if prior == "animal_bite":
+        return BITE_HELP[lang]
+    entry = LESSONS.get(prior) or TOPICS.get(prior)
+    if entry:
+        for source in LANGUAGE:
+            if answer in entry[source]:
+                return entry[lang][entry[source].index(answer)]
+    return UNSUPPORTED[lang]
+
+
 def photo_summary(report, lang):
     if lang == "en":
         return report + " This describes photo quality only. Classification is unavailable."
@@ -132,7 +158,15 @@ def offline_chat_reply(user_text, context=None, history=()):
     lang = "hi" if re.search(r"[\u0900-\u097f]", user_text) else "en"
     if lang == "en" and tokens & MIXED:
         lang = "hinglish"
+    requested = [name for name, terms in LANGUAGE.items() if tokens & terms]
+    if len(requested) == 1:
+        lang = requested[0]
     prior = previous_topic(history)
+    if len(requested) == 1 and tokens <= LANGUAGE_REQUEST | LANGUAGE[lang]:
+        return repeat_answer(prior, history[-1][1] if prior else None, lang)
+    if len(requested) == 1:
+        # Keep the actual follow-up visible to emergency and topic rules.
+        tokens = tokens - LANGUAGE[lang] - {"in", "mein", "में"}
     previous_lesson = LESSONS.get(prior)
     if previous_lesson:
         prior = previous_lesson["topic"]
