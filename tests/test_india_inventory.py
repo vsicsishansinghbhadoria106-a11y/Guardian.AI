@@ -1,0 +1,31 @@
+import json
+from pathlib import Path
+import unittest
+
+from training.india_policy import APPROVED, GROUPS, DENY
+
+
+class IndiaInventory(unittest.TestCase):
+    def test_inventory_never_grants_access(self):
+        inventory = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
+        records = inventory["datasets"]
+        self.assertEqual(set(GROUPS), {r["domain"] for r in records})
+        self.assertEqual(len(records), len({r["id"] for r in records}))
+        self.assertFalse(APPROVED)
+        for r in records:
+            self.assertTrue(r["url"].startswith("https://"))
+            self.assertFalse(r["allowed_roles"])
+            self.assertTrue(r["blocker"])
+            self.assertIn(r["license"], inventory["terms"])
+            if DENY.search(r["url"]):
+                self.assertEqual(r["decision"], "quarantined")
+        self.assertEqual(sum(r["decision"] == "quarantined" for r in records), 2)
+        qc = next(r for r in records if r["id"] == "gbif-qc")
+        self.assertEqual(sum(qc["distribution"].values()), qc["verified_copies"])
+        self.assertEqual(qc["verified_originals"], 17)
+        self.assertEqual(qc["verified_copies"], qc["verified_originals"])
+        self.assertEqual(qc["verified_independent_groups"], 0)
+        self.assertRegex(qc["original_snapshot_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(sum(qc["states"].values()), qc["verified_copies"])
+        self.assertEqual(sum(qc["media_licenses"].values()), qc["verified_copies"])
+        self.assertFalse(any(r["independent_ready"] or r["training_ready"] for r in records))

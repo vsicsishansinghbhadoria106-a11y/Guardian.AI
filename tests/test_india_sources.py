@@ -8,6 +8,7 @@ import unittest
 from PIL import Image
 
 from training.india_oral_audit import assess
+from training.india_wildlife_originals import compare
 from training.india_wildlife import SOURCE, TAXA, screen, verify_snapshot, fingerprint
 
 
@@ -50,6 +51,14 @@ class IndiaSources(unittest.TestCase):
             (root/"attribution.json").write_text(json.dumps([rec]))
             path = root/(rec["sha"]+".jpg")
             path.write_bytes(bio.getvalue())
+            originals = []
+            self.assertEqual(compare(bio.getvalue(), rec, originals), rec["sha"])
+            with self.assertRaisesRegex(ValueError, "related"):
+                compare(bio.getvalue(), rec, originals)
+            with self.assertRaisesRegex(ValueError, "rendition"):
+                compare(bio.getvalue(), dict(rec, dhash="ffffffffffffffff"), [])
+            with self.assertRaisesRegex(ValueError, "size"):
+                compare(b"", rec, [])
             seen, hashes = set(), []
             self.assertEqual(verify_snapshot(root, seen, hashes)["count"], 1)
             for ids, values in ((seen, []), (set(), hashes)):
