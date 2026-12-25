@@ -280,3 +280,7 @@ These are **source identification** results. The last two rows reuse some of the
 The owner-reported frozen EfficientNetB0 validation F1 of 0.915798 and external 0.239340 with 13/40 correct accepted and 41/72 supported rejected remain historical. Controlled and external scores need not use identical denominators. The source and negative experiments above support testing for dataset shortcuts and over-rejection. They do not isolate a causal effect of background, preprocessing or threshold. No new training or scoring was performed.
 
 [Matched-arm preparation](training/india_crop.py) now fixes training class counts and shared field negatives across controlled, field and mixed supported examples. It excludes locked rows, uses plant and near-copy families and checks field-only validation and calibration. Only synthetic fixtures have passed. No reviewed India plan exists. Both Barak Valley releases remain excluded. See the [protocol](INDIA_MODEL_ROADMAP.md) for the planned controls.
+
+## New source review
+
+The [ICVDD timing analysis](INDIA_DATASET_RESEARCH.md#indian-tomato-observations-and-capture-time-audit) found that one filename-based block would hold 80 of 147 tomato entries at a 30-second adjacency threshold. This justifies checking session and observer provenance before any split. Nine additional GBIF tomato observations passed basic file checks but have no disease or verified farm labels. No training arm has been selected and no new field model result exists.

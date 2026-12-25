@@ -43,3 +43,8 @@ class IndiaInventory(unittest.TestCase):
             self.assertEqual(sum(fresh[field].values()), fresh["verified_originals"])
         self.assertEqual(fresh["verified_originals"]+groups["gbif-qc"]["verified_originals"],41)
         self.assertEqual(fresh["verified_independent_groups"],0)
+        tomato = groups["gbif-tomato-observations"]
+        self.assertEqual(tomato["verified_originals"],9)
+        self.assertIsNone(tomato["distribution"])
+        self.assertEqual(tomato["verified_independent_groups"],0)
+        self.assertEqual(sum(tomato["states"].values()),tomato["verified_originals"])

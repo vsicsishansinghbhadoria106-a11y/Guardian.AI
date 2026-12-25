@@ -50,3 +50,7 @@ Generic [Keras Applications](https://keras.io/api/applications/) ImageNet initia
 | efficientnetv2-b0_notop.h5 | 24,274,472 | fd2529efca107725477325b0a3de53521c37873ba2910a2600a6b26209d95285 |
 
 Keep each domain's manifest, label order, split pin, model and evidence separate. The new candidate bundle check rejects identical binary hashes across submitted scanners. It does not prove independence of differently serialized networks. Require tensor and lineage review, actual ONNX shape validation and parity before any release.
+
+## Implementation update
+
+The [Run All workflows](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) now exist for all four India studies. Every job remains closed. The initial engine implements grouped development assignment, class-balanced frozen encoder comparisons, in-runtime recovery, temperature scaling, validation curves and FP32 parity. A tested source adapter, predeclared power assessment, final analysis and independently authorized outcomes still lie ahead. The earlier training recipe is the target study design, not a completed run.

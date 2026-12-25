@@ -44,3 +44,7 @@
 ## 25 December 2026 · India-only task data
 
 Require collection evidence for all future training, validation, calibration and locked inputs, including photographic unknowns. A public download, author address or species range alone is inadequate. Pin the complete reviewed private plan in code. No pins exist yet. Reserve separate states and collections in the new study design and retain older probes as historical evidence only. Keep both Assam releases quarantined. Use matched Indian field versus controlled training before another GPU experiment. Camera views and oral conditions share participants and require coordinated partitioning.
+
+## 25 December 2026 · Automation without automatic authorization
+
+Use separate reviewed job and split pins. The owner never needs to hand-author a manifest or edit notebook cells. Research curators must verify original data and role assignments before an adapter is enabled. No clinical processing in Colab on the current revision. No checkpoint, features or model leave a clinical study. Species-level tomato records remain unlabelled. Dates and timestamps can diagnose possible bursts but do not define independent biological groups.

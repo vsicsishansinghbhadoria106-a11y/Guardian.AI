@@ -904,6 +904,55 @@
       },
       "original_bytes": 35417634,
       "original_snapshot_sha256": "fa4edb70341c58d9248e3031204b3532172a9ffdd63be281aaaaa15d253c81b3"
+    },
+    {
+      "domain": "crop",
+      "id": "gbif-tomato-observations",
+      "name": "Solanum lycopersicum Indian natural observations",
+      "publisher": "iNaturalist via GBIF",
+      "url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "doi": null,
+      "country": "IN",
+      "region": "6 states",
+      "states": {
+        "Karnataka": 1,
+        "Maharashtra": 1,
+        "Rajasthan": 1,
+        "Kerala": 2,
+        "Telangana": 2,
+        "Uttarakhand": 2
+      },
+      "license": "GBIF",
+      "decision": "QC only",
+      "blocker": "Species identification does not establish disease or health. No verified farm or plant groups.",
+      "reported_photos": null,
+      "verified_originals": 9,
+      "verified_copies": 9,
+      "original_bytes": 12737480,
+      "bytes": 1138552,
+      "original_snapshot_sha256": "800f3cdd9c53245bed1d5e5206f160944c8d3f3f70a3150f1a84137da65eb9e2",
+      "media_licenses": {
+        "CC-BY-4.0": 8,
+        "CC0-1.0": 1
+      },
+      "record_licenses": {
+        "CC-BY-4.0": 7,
+        "CC0-1.0": 2
+      },
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "species only, no condition labels",
+      "expert": null,
+      "camera": null,
+      "environment": "wild records, field farming context unresolved",
+      "access": "Originals checked in memory, private quality renditions and credits retained.",
+      "integrity": "Live observation match, SHA256, dHash and decoded pixel checks",
+      "group_ids": "9 distinct contributors and observation IDs",
+      "duplicate_risk": "Individual plant, farm, photo families and aliases unresolved",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": []
     }
   ]
 }

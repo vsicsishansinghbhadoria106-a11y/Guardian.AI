@@ -56,3 +56,5 @@ Designed with purpose. Built for protection.
 ## Current India research
 
 Work on the four classifiers is limited to verified Indian task data. [Source evidence](INDIA_DATASET_RESEARCH.md), [experimental design](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md) describe what is missing. Earlier notebooks remain available for reproducibility. No scanner currently returns a classification.
+
+The [India notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) currently run eligibility checks. No training, GPU, private upload or application activation is required for these checks.

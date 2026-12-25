@@ -47,3 +47,9 @@
 - Added strict India-specific dataset and group validation, protected metadata, matched tomato training arms, development-only calibration and rejection reports, and duplicate candidate checks.
 - Added source and licence inventory, Indian wildlife rights and original audits, SMART-OM cross-study participant and view analysis, and 16 regression tests.
 - Recorded the [India research roadmap](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md). The nine research notebooks and application are unchanged. No model was enabled.
+
+## India research automation · 25 December 2026
+
+- Added four pinned Run All notebooks with source gating and a local development engine for verified ZIP ingestion, grouped partitions, checkpoints, calibration, FP32 parity and restricted result packaging.
+- Added public ICVDD metadata and range checks, filename timing analysis, wider JPEG coverage for licensed wildlife, unlabelled tomato intake and a cross-study clinical leakage checker.
+- Recorded 28 inventory entries. Preserved all nine old notebooks, all application modules, inactive releases and protected evaluation boundaries.

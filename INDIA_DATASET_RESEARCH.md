@@ -2,9 +2,9 @@
 
 25 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
 
-No reviewed Indian study can start fitting today. We verified the files for **17 Indian wildlife originals**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
+No reviewed Indian study can start fitting today. We verified files for **41 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 21 sources, releases or leads, including excluded records. It does not represent 21 independent datasets. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 28 sources, releases or leads, including excluded records. It does not represent 21 independent datasets. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -61,7 +61,7 @@ Searched DataCite, Europe PMC, Crossref, original author records, Mendeley Data,
 
 ## Additional Indian source checks · 25 December 2026
 
-The inventory now records **27** sources, releases or review entries. Some represent different versions or searches of the same collection. No new dataset has received a training or independent-test assignment.
+The inventory now records **28** sources, releases or review entries. Some represent different versions or searches of the same collection. No new dataset has received a training or independent-test assignment.
 
 ### ICVDD-5
 
@@ -94,3 +94,21 @@ The first 17 copies above remain unchanged. The expanded search accepts both ori
 | Ahaetulla oxyrhyncha | 2 | 10688912 |
 
 Measured **24 additional originals**, 35,417,634 bytes streamed in memory. Their medium renditions total 3,358,932 bytes. Records and photos each had 21 BY and three CC0 licences. The four intake snapshots together contain **41 distinct observation IDs, accounts, creators and decoded pixel digests** across 10 species and 14 states or union territories. Total original bytes 63,671,115. Photo licences total 34 BY and seven CC0. The distribution is still skewed towards 15 keelbacks and eight rat snakes. Only one common wolf snake and three common kraits are represented. No independent animal count, temporal coverage, expert-confirmed class set or performance estimate is available. No safety inference is permissible.
+
+## Indian tomato observations and capture-time audit
+
+A separate [India tomato observation review](training/india_tomato_observations.py) examined 46 [GBIF iNaturalist](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) metadata records of Solanum lycopersicum. 31 passed the record, state, geography, host and licence checks. After excluding 22 reused identities, **nine** distinct observations passed live record, JPEG, original and rendition consistency checks. These are wild observations, with no verified farm, plant identity or leaf-condition annotation. They have no training, negative, healthy or test role.
+
+Originals total 12,737,480 bytes, verified in memory. Eight media licences are CC BY 4.0 and one CC0. Records were seven BY and two CC0. States were Karnataka, Maharashtra and Rajasthan with one each, Kerala, Telangana and Uttarakhand with two each. The nine private QC copies total 1,138,552 bytes. All passed the existing size, brightness and contrast hints. Of 41 reptile QC renditions, 38 passed these hints, one was dark, one low contrast and one below the short-side threshold. The combined 50 renditions had 50 distinct pixel and dHash components at the current tolerance. QC on derivatives cannot establish original photo suitability, animal identity or disease status.
+
+The ICVDD CSV's 147 tomato filenames span 13:05:31 to 16:08:57 on one apparent date. A sensitivity check sorts timestamps and links consecutive records whose gaps do not exceed the chosen interval. These are potential bursts, **not** group IDs. The filename clock, observers, devices and actual plants are unverified.
+
+| Gap in seconds | Connected blocks | Largest block | Blocks with multiple labels |
+|---:|---:|---:|---:|
+| 5 | 81 | 5 | 21 |
+| 10 | 38 | 9 | 23 |
+| 30 | 10 | 80 | 7 |
+| 60 | 6 | 80 | 5 |
+| 300 | 2 | 146 | 1 |
+
+Several labels within a short capture interval could reflect adjacent plants, separate cameras or inconsistent annotations. Do not pick a gap that maximizes a model score. Obtain actual plant and site keys before any split.

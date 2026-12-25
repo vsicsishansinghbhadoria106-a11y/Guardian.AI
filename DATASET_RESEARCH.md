@@ -225,3 +225,5 @@ File listing requests to Mendeley Data for Sikkim, Maharashtra and Sheikh et al.
 ## India-only intake · 25 December 2026
 
 The active [India review](INDIA_DATASET_RESEARCH.md) and [machine-readable ledger](training/india_inventory.json) supersede the earlier source priorities. Preserve the international records above as historical context. Both Assam releases remain quarantined. No new Indian clinical or crop files were admitted. Each proposed role needs a reviewed private plan, including unrelated photographic inputs.
+
+See the [new Indian observations](INDIA_DATASET_RESEARCH.md#indian-tomato-observations-and-capture-time-audit) for the ICVDD-5 tomato label breakdown and possible burst effects, 41 verified wildlife originals and nine unlabelled tomato observations. None of these observations is approved for fitting or independent evaluation.

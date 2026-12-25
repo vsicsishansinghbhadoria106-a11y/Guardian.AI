@@ -29,3 +29,7 @@ The [Assam archive](DATASET_RESEARCH.md#real-world-sources--25-december-follow-u
 ## Current scope · India only
 
 New task-specific inputs must be verified Indian originals with permissions, capture evidence, reviewed labels and disjoint groups. This supersedes historical international experiment recommendations. Generic ImageNet provenance is separate. The four models take priority in the order tomato, reptiles, skin and oral. The chatbot continues offline without expansion. See the [India status](INDIA_MODEL_ROADMAP.md), [source inventory](INDIA_DATASET_RESEARCH.md) and [acceptance proposals](MODEL_ACCEPTANCE_CRITERIA.md). No training cohort or application release is approved.
+
+## India automation status
+
+Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) use explicit source permissions and deterministic grouped splits. All currently stop at preflight. No clinical cloud run is authorized. The [source ledger](training/india_inventory.json) contains 28 review entries. The 41 wildlife and nine tomato observations are quality-review material only. New model training and the independent lock remain closed.
