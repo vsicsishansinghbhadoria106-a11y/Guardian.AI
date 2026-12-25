@@ -1,6 +1,12 @@
 # Guardian.AI changelog
 
-## Unreleased · 18 December 2026
+## Unreleased · 25 December 2026
+
+- Recorded owner-reported T4 validation results separately from the field artifact cross-check. Added a matched crop source and augmentation comparison with distinct field validation and calibration groups. No model qualified. Added a separate preflight for disjoint farm metadata and withheld test labels.
+- Added observer-separated India reptile research, a separate SMART-OM category pilot and an expanded patient-separated PAD study. Kept HIBA image evaluation closed. Added four standalone notebooks and unified failure output across all nine.
+- Expanded English, Hindi and Hinglish educational retrieval and tests. Fixed false alerts on English quantity phrases and missed bite reports in Hindi and Hinglish. Preserved urgent responses, offline operation, the frontend and all classifier release restrictions.
+
+## 18 December 2026
 
 - Fixed ZIP64 directory reads for range downloads in the [field notebook](notebooks/Guardian_AI_Crop_Field.ipynb). Existing experiment folders, dataset checks and the original crop baseline are unchanged.
 - Fixed missing Colab output across the four research notebooks. Training messages, failures and benchmark reports now pass through the notebook kernel.

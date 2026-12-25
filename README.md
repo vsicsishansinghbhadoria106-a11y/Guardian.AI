@@ -40,11 +40,12 @@ Use synthetic or non-sensitive demonstration images. The app processes uploads o
 
 - `Main.py` handles Streamlit routing, camera, file selection and chat.
 - `ui/` contains local SVGs, the Streamlit landing component, CSS, navigation and motion.
-- `guardian_local.py` implements photo checks. `guardian_assistant.py` retrieves English, Hindi and Hinglish entries from [the local knowledge base](knowledge/answers.json). One prior reply is available for follow-up. Unsupported queries can be declined. This is a limited rule-based system.
+- `guardian_local.py` implements photo checks. `guardian_assistant.py` retrieves English, Hindi and Hinglish entries from [the local knowledge base](knowledge/answers.json) and [additional lessons](knowledge/lessons.json). One prior reply is available for follow-up. Unsupported queries can be declined. This is a limited rule-based system.
 - [ML guide](ML_GUIDE.md) · [Source and licence review](DATASET_RESEARCH.md) · [Measured results and limitations](ML_RESULTS.md) · [Standalone crop notebook](notebooks/Guardian_AI_Crop.ipynb)
 - [Field study results](FIELD_RESULTS.md) · [Improved crop notebook](notebooks/Guardian_AI_Crop_Field.ipynb) · [Oral camera views](notebooks/Guardian_AI_Oral_Views.ipynb) · [Skin benchmark](notebooks/Guardian_AI_Skin.ipynb) · [Reptile benchmark](notebooks/Guardian_AI_Reptile.ipynb). Private research only. Keep the independent test closed.
 - `guardian_ml/` contains the closed release registry and CPU evaluation tools. `training/` contains separate research programs. No research run enables app inference.
 - `python -m unittest discover -s tests -v` runs synthetic tests. Include requirements-ml.txt, onnx and nbformat for runtime and notebook coverage. The progressive recovery test also needs the training dependencies.
+- [New studies and pinned Colab links](ML_GUIDE.md#additional-standalone-studies--25-december-2026) · [Matched crop transfer](notebooks/Guardian_AI_Crop_Transfer.ipynb) · [Indian reptiles](notebooks/Guardian_AI_Reptile_India.ipynb) · [Oral image categories](notebooks/Guardian_AI_Oral_Conditions.ipynb) · [Expanded skin cohort](notebooks/Guardian_AI_Skin_Expanded.ipynb) · [Offline assistant evidence](ASSISTANT_RESEARCH.md)
 - [Project context](PROJECT_CONTEXT.md) · [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md) · [Changelog](CHANGELOG.md)
 
 The short snakebite escalation message follows [WHO guidance](https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment). The general animal-bite response directs users to medical care following [WHO bite guidance](https://www.who.int/news-room/fact-sheets/detail/animal-bites). Content and classifiers still need domain review.

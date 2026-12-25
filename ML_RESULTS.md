@@ -1,6 +1,6 @@
 # Guardian.AI · Laptop research results
 
-17 December 2026 · Research only · All app classifiers remain disabled
+Baseline 17 December 2026 · [Expanded studies on 25 December](#expanded-research--25-december-2026) · Research only · All app classifiers remain disabled
 
 The [field follow-up](FIELD_RESULTS.md) preserves these baseline runs and reports separate development cohorts, gate comparisons, fine-tuning, calibration checks and the unseen-species study. Earlier PlantDoc and wildlife probes now count as development evidence.
 
@@ -139,3 +139,43 @@ Only unannotated normal mouth views from SMART-OM were used. The 29 test photos 
 ## Decision for the app
 
 Keep all four entries in the release registry empty. The preview continues to provide local photo checks and educational help. New research requires a separate data and evaluation plan, including unseen sources, real-world negatives, performance across relevant subgroups, provenance and independent domain review. See the [roadmap](ROADMAP.md).
+
+## Expanded research · 25 December 2026
+
+### Indian snakes and lizards
+
+[New experiment](training/india_reptiles.py) · [India notebook](notebooks/Guardian_AI_Reptile_India.ipynb). The source and split counts are in the [ledger](DATASET_RESEARCH.md). The local MobileNetV3Small FP32 graph used 3,769,850 bytes. Maximum absolute parity error was 0.00000269 or less on the calibration examples. The seven-output raw macro F1 was 0.399351. With the existing rejection policy, all 18 supported photos and all 16 unseen photos were rejected. Supported recall was zero for every target. Accepted accuracy was undefined. The seven-label macro F1 including the rejection label was 0.091429. A system with zero coverage has no identification utility. The 95% Wilson upper bounds are 17.6% for supported coverage and 19.4% for acceptance of unseen species. The latter cannot establish reliable rejection across taxa.
+
+Before rejection, 2/3 wolf snake photos and 1/3 krait photos had the matching top label. One wolf snake was assigned to krait and none of the three kraits was assigned to wolf snake. Both groups had zero accepted answers after rejection. Three photos per target cannot estimate error reliably. Never infer handling safety or venom status. These results are now development evidence. Obtain fresh observers and expert-reviewed lookalike groups before an independent comparison.
+
+### India FP32 laptop timing
+
+[CPU benchmark](guardian_ml/benchmark.py) · Windows, ONNX Runtime 1.23.2. Each fresh process used one existing public validation image, 30 warm runs and 20 ms RSS sampling. Timings include decode, preprocessing and decision. Other tests were active. Treat these as observations under load. Repeat with more images on an idle machine before choosing a runtime default.
+
+| Threads | Load and first call (ms) | Warm median (ms) | Warm p95 (ms) | Sampled process peak (MiB) |
+|---:|---:|---:|---:|---:|
+| 1 | 1272.39 | 32.28 | 35.84 | 101.18 |
+| 2 | 584.73 | 46.10 | 97.06 | 128.52 |
+
+One thread cost less memory and gave more consistent warm latency in this run. This measures a research process without the interface. It provides no evidence of species identification reliability.
+
+### Oral image categories
+
+[Separate condition study](notebooks/Guardian_AI_Oral_Conditions.ipynb) · [existing camera-view study](notebooks/Guardian_AI_Oral_Views.ipynb). The new pilot used a single original per retained code. Site, framing and collection differences could drive predictions. No oral cancer examples entered the model. The normalized outputs are image folder categories without a patient-level interpretation.
+
+| Role | Variation | OPMD | Normal-folder rejection target | Total |
+|---|---:|---:|---:|---:|
+| Training | 40 | 15 | 109 | 164 |
+| Validation | 8 | 3 | 24 | 35 |
+| Calibration | 8 | 3 | 24 | 35 |
+| Camp W test | 11 | 26 | 9 | 46 |
+
+FP32 maximum absolute parity error was below 0.000001. The selective confusion matrix recorded 0/11 variation and 2/26 OPMD correctly accepted. All nine normal-folder controls were rejected. Only 2/37 supported photos were accepted. The three-label macro F1 was 0.160827 after rejection. The 95% Wilson interval for supported coverage is 1.5–17.7%. For control acceptance it is 0–29.9%. The intervals assume independent trials within this small camp sample. Tiny coverage rules out screening use. Temporary source files and model weights were scoped to the experiment directory. Only the aggregate report was saved locally.
+
+### Expanded skin study
+
+[Skin notebook](notebooks/Guardian_AI_Skin_Expanded.ipynb) · [patient and licence checks](DATASET_RESEARCH.md). Metadata preparation and group checks cover the new 1,104-patient pool. No expanded skin training score, external HIBA evaluation or clinical approval is claimed. Run this next if using Colab for a new experiment. Never convert the rejection label into a statement that a condition is harmless.
+
+### Crop study
+
+The [T4 cross-check and matched-source comparison](FIELD_RESULTS.md) preserve the earlier experiment. The smaller comparison did not nominate a model. Validation and calibration have field examples but no verified farm separation. More independent farms and reviewed labels take priority over a repeat fit.

@@ -1,6 +1,6 @@
 # Guardian.AI · Field reliability results
 
-17 December 2026 · Private CPU research · All four classifier releases remain disabled
+CPU baseline 17 December 2026 · [Matched transfer on 25 December](#matched-source-comparison--25-december-2026) · Private research · All four classifier releases remain disabled
 
 **Rejection improved, but field predictions remain unreliable.** The frozen mixed MobileNetV3Small reduced false accepts on unrelated inputs from 92/142 to 3/142. On the 96-photo Waykule comparison the share of correct accepted answers rose from 27.2% to 48.3%, while the number of correct answers fell from 22 to 14. It rejected 46 of 72 supported photos. A second head rejected all 142 unrelated inputs but rejected 69 of 72 supported field photos. A zero count on this small benchmark gives an upper 95% bound of 2.6% even under an independent binomial model. Keep the gate experimental.
 
@@ -223,3 +223,27 @@ Frozen EfficientNetB0 won on validation. Both FP32 exports passed numerical comp
 | Hierarchical | 1/13 | 13/96 | 62/72 | 3/24 | 0/24 / 1/24 / 0/24 | 0.022222 |
 
 The flat rule accepted 0/142 unrelated probes. On the 128 controlled examples it answered 72/73 accepted correctly. Validation used raw four-label predictions. The field metric covers three supported labels with abstentions counted as misses. Even on the same selective metric, controlled macro F1 was 0.842124 versus 0.239340 externally. The saved field matrix shows seven swaps in **each** direction between the two blights. A quality veto explains none of the 96 field cases. The plant gate stopped 36 and the crop gate another 35. Temperature scaling reduced controlled ECE10 from 0.07853 to 0.07219 but worsened external ECE10 from 0.33447 to 0.40975 and external NLL from 1.90130 to 2.25622. See [comparison checks](training/t4_audit.py). These are development observations with provisional source labels. They cannot establish causal background reliance or independent accuracy.
+
+## Matched source comparison · 25 December 2026
+
+Reproduce with [the transfer notebook](notebooks/Guardian_AI_Crop_Transfer.ipynb) or [the local study](training/field_transfer.py). This is a small experiment to isolate source effects. It intentionally reduces the controlled arm to the field sample budget. It is unsuitable for ranking against the previous larger T4 comparison.
+
+The earlier training manifest had 35 early, 13 late, 44 healthy and 6 other SLIF groups versus 64 of each label from PlantVillage. There were 126 additional unrelated training examples. Both selection and temperature fitting lacked field positives. The new study reserved **different** SLIF validation and calibration groups, each with 7 early, 3 late, 9 healthy and 1 other. The remaining 58 field inputs have counts 21, 7, 26 and 4. Only the original development training pool was repartitioned. An SLIF filename parent is a proxy for related photographs. This cannot prove separation by farm or plant.
+
+Each arm used those same four counts, frozen MobileNetV3Small features at 160 px, the same seed, class weighting, optimizer, stopping policy and two training views. The mixed arm used 28 field and 30 controlled images. The plain ablation repeated the raw view. The other arms used a second view with mild brightness, contrast, rotation, horizontal reflection and variable framing. Open Images was excluded from the matched arms to keep the budget and sources comparable. This removes negative diversity and can increase false acceptance.
+
+| Waykule arm | Correct / accepted | Coverage | Valid rejected | Unsupported accepted | Recall early / late / healthy | F1 | Unrelated accepted |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Controlled only | Undefined | 0/96 | 72/72 | 0/24 | 0/24 · 0/24 · 0/24 | 0.0000 | 0/142 |
+| Field only | 4/17 | 17/96 | 58/72 | 3/24 | 4/24 · 0/24 · 0/24 | 0.0650 | 24/142 |
+| Mixed | 7/16 | 16/96 | 57/72 | 1/24 | 5/24 · 2/24 · 0/24 | 0.1390 | 45/142 |
+| Mixed plain | 8/21 | 21/96 | 54/72 | 3/24 | 7/24 · 1/24 · 0/24 | 0.1376 | 74/142 |
+
+For scale, 95% Wilson intervals for correct answers among accepted images are 20.1–48.0% for the earlier T4 flat result and 23.1–66.8% for the smaller mixed arm. The small mixed arm's valid rejection interval is 68.4–86.9%, its unsupported field acceptance interval is 0.7–20.2% and its unrelated acceptance interval is 24.6–39.7%. Shared devices, plants or farms may make these binomial intervals optimistic. The same field examples recur across arms. Comparing separate intervals cannot establish a paired improvement.
+
+**No nomination.** Each arm abstained on all 20 field validation cases under the uncalibrated decision rule. The selection rule compares the harmonic mean of accepted accuracy, supported coverage, specificity on unsupported examples, macro F1 and the lowest supported recall. Any zero or undefined accepted accuracy blocks selection. Epoch stopping still uses raw macro F1. Calibration occurs after that decision. No probe score can trigger a nomination. The plain arm is a diagnostic ablation only.
+
+- The mixed temperature was 0.1380. The fitted transform increased external ECE10 from 0.0582 to 0.3328. A low raw calibration error did not translate to useful coverage. Just one calibration negative cannot establish rejection behavior. Retain the 0.75 confidence and 0.15 margin settings as research controls only.
+- Masking the outer eighth of each edge with mid-gray changed 53/96 mixed top labels and 51/96 plain top labels before rejection. This demonstrates sensitivity to framing. The band can include leaf tissue and the mask itself is artificial. Test real paired backgrounds and lesion-preserving crops before attributing errors to background alone.
+- Every fifth row from train, validation, calibration and external matched the common inference preprocessor exactly on this machine (160 checks). This rules out a simple tensor conversion discrepancy on that sample. Different framing, device processing, archived resizing and provisional label definitions remain plausible contributors. The T4 export parity checks test the conversion separately.
+- The flat T4 errors and tiny matched study justify new source groups and field-calibrated negative coverage before another GPU search. Keep PlantDoc, Waykule and unrelated outcomes in development. No independent results were read or produced. A new source with adjudicated blight labels and held-out farms remains necessary.

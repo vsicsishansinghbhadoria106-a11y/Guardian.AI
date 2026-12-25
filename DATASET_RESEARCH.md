@@ -1,8 +1,8 @@
 # Guardian.AI dataset research and pilot inventory
 
-Reviewed 17 December 2026. Counts below are publisher claims unless marked measured. Public visibility, data access, permission for a particular use, and fitness for deployment are separate decisions. No private photos, datasets, checkpoints or API keys belong in this repository.
+Originally reviewed 17 December 2026. See the [25 December update](#additional-source-and-split-review--25-december-2026) for the current cohorts. Counts below are publisher claims unless marked measured. Public visibility, data access, permission for a particular use, and fitness for deployment are separate decisions. No private photos, datasets, checkpoints or API keys belong in this repository.
 
-## Decision summary
+## Original pilot choices · 17 December
 
 | Scanner | First research choice | Independent check | Main obstacle |
 |---|---|---|---|
@@ -141,3 +141,54 @@ The [reptile notebook](notebooks/Guardian_AI_Reptile.ipynb) rechecks the 96 publ
 - The legacy checkpoints and all new candidates remain off. Data cards need revision, checksums, attribution, permissible use, collection method, reviewer, exclusions, group counts and split hash.
 - Require independently collected examples, task-specific expert review, calibration, abstention coverage, unknown false acceptance, per-class error, confusion matrices, device benchmarks and a separate release decision. Small research samples do not justify public use.
 - For each subsequent domain, create a fresh taxonomy and negative pool. Keep authorized sensitive records local, strip identifiers and EXIF, and do not export patient rows, photos or absolute paths to a shared notebook or repository.
+
+## Additional source and split review · 25 December 2026
+
+### Larger field collections
+
+| Collection and rights | What is documented | What would justify admission |
+|---|---|---|
+| [Pakistan v2](https://data.mendeley.com/datasets/3mbnb82mxd/2) · CC BY 4.0 | 7,200 phone photos in daylight across early blight, late blight, Septoria, mold, yellow curl and healthy. Labeling based on visible symptoms. | Best direct field taxonomy among these leads. Confirm originals, farm, plant, capture session, per-class balance and review panel before assigning any role. A previous file request returned 403. |
+| [Sheikh et al.](https://data.mendeley.com/datasets/swtt5wy2pr/1) · CC BY 4.0 | 3,500 images, seven leaf and fruit categories, 8.44 GB raw or 801 MB resized. Both blights and healthy leaf labels present. | Request leaf-only group provenance, lighting and disease adjudication. Never mix resized children with originals or label a fruit as a healthy leaf. Keep entirely separate from the Pakistan source. |
+| [Nazirpur, Bangladesh](https://data.mendeley.com/datasets/74zvtzx9pr/1) · CC BY 4.0 | 1,007 originals under natural conditions. Healthy 287, wilt 28, generic blight 53, Septoria 91, mosaic 51, bacterial spot 74, yellowing 18, shot hole 141, curl 264. | Nine categories, strong imbalance. Generic blight cannot support early or late supervision. Investigate unsupported field stresses and independently review the control labels. |
+| [TomatoPataQA](https://data.mendeley.com/datasets/9tnkrcpy59/1) · CC BY 4.0 on the record | 6,603 images including 5,000 balanced cases across five labels, 353 wild and 1,250 outside scope. Recompiled from earlier sources with background metadata. | Useful design for abstention and background stratification. Exclude pending original rights and cross-source reconstruction. A published test name alone cannot guarantee independence. |
+| [SLIF](https://doi.org/10.1007/s00521-026-12271-0) · CC BY 4.0 | Sri Lanka, 890 originals across eight categories. Augmentation increases the published inventory to 8,934. Only original folders are eligible. | The inspected early blight inventory dwarfs the late blight inventory. Filename parents and perceptual checks cannot certify independent plants. More early examples alone would worsen the imbalance. |
+
+The comparison in [FIELD_RESULTS.md](FIELD_RESULTS.md) uses a small previously verified subset. No new collection in this table was silently added. Byte sizes, reviewers or class counts absent from the records above remain unverified. For Indian farms see the Sikkim, Maharashtra and Rajasthan entries above. Do not use a provisional filename or a generic tomato label as clinical-grade ground truth. The [field catalogue audit](ML_GUIDE.md#planning-disjoint-field-cohorts) checks planned membership without reading independent labels. The desired four-way split requires unique farms and regions for the final blight test, separate calibration and validation groups, and no image, parent, plant, session or near-duplicate shared across roles. Record site, cultivar, camera, capture lighting, occlusion, disease stage and reviewer disagreements. Have a second reviewer adjudicate each class, especially mixed infections and apparently healthy controls. The 29 OLID I examples remain closed and have no independent blight coverage.
+
+### India species expansion
+
+The [public GBIF source](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) carries iNaturalist observations. [Media rights](https://techdocs.gbif.org/en/data-publishing/multimedia-publishing) are checked separately for each photo. [iNaturalist explains why default licences cannot be assumed reusable](https://help.inaturalist.org/en/support/solutions/articles/151000169918-can-i-use-the-photos-and-sounds-that-are-posted-on-inaturalist-). The new [snapshot](training/india_snapshot.json) lists public keys and photo hashes. The private attribution file preserves author, original URL, medium derivative and licence. No photos, coordinates or recorder identities enter Git. Derivatives are resized for inference and training inputs are also mirrored.
+
+128 medium photos, 18,073,424 bytes. 107 CC BY 4.0 and 21 CC0. The 128 recorder-name groups and 128 normalized creator strings are distinct within this study. All 66 previously seen recorders are confined to training. Twenty distinct state or province strings were present. This is opportunistic citizen science with uneven geography, possible aliases and provisional community labels. Do not infer population prevalence or safety.
+
+| Species or role | Train | Validation | Calibration | Test |
+|---|---:|---:|---:|---:|
+| Each of Lycodon aulicus, Bungarus caeruleus, Ptyas mucosa, Naja naja, Varanus bengalensis and Chamaeleo zeylanicus | 9 | 2 | 2 | 3 |
+| Fowlea piscator, rejection training | 12 | 2 | 2 | 0 |
+| Amphiesma stolatum, unseen | 0 | 0 | 0 | 8 |
+| Hemidactylus flaviviridis, unseen | 0 | 0 | 0 | 8 |
+| Total | 66 | 14 | 14 | 34 |
+
+Review both directions of the wolf snake and krait confusion. No field safety conclusion follows from a prediction or abstention. Continue seeking species review, multiple sites, juvenile and adult appearances and cryptic lookalikes. Avoid reusing the two held-out taxa for selecting thresholds.
+
+### Oral condition images, separate from the camera-view pilot
+
+[SMART-OM v1](https://doi.org/10.6084/m9.figshare.31341790.v1) by Behera et al. is a [CC BY 4.0 expert-annotated smartphone source](https://datasetcatalog.nlm.nih.gov/dataset?q=0002420203). The new loader selects original images using the verified central directory and member CRCs, transferring 538,370,912 bytes. The strict naming rule matched 2,036 normal, 146 variation, 98 OPMD and zero cancer photos from the four original folders. Exclude all 20 ungroupable cancer pictures, annotated copies and cross-camp participant codes. Choose a single view per code, prioritizing OPMD, variation, then a normal-folder background image. These are image labels and cannot establish a participant's condition. The enrichment step distorts prevalence and can introduce anatomy or camera bias. The old view task may share participants and is never used as an independent comparison.
+
+The index yielded 289 codes, of which 9 images failed dimensional checks. The [condition study](training/condition_studies.py) held camp W out. Need clinician checks of the mapping, image adequacy, age and site coverage, and a separately recruited cohort before drawing diagnostic conclusions. [Sri Lankan mobile annotations](https://zenodo.org/records/10664056) remain restricted. The small two-label [Karnataka collection](https://data.mendeley.com/datasets/mhjyrn35p4/2) needs verifiable patient identifiers and original-only grouping. Neither was used.
+
+### Expanded skin cohort and reserved external source
+
+[PAD-UFES-20](https://data.mendeley.com/datasets/zr7vgbcyr2/1) · [pinned eight-shard copy](https://huggingface.co/datasets/Layered-Labs/PAD-UFES-20/tree/825a9881d898db8ba10ac03eec4823652f07acc5) · CC BY 4.0. Total transfer 3,607,092,540 bytes. Metadata from all eight Parquet files was checked in memory. Of 1,373 patients, 269 in the previous pilot are excluded everywhere. Take the first row per remaining patient and fail on cross-fold reuse. Counts below precede pixel and duplicate exclusions. SCC and MEL form the trained rejection class. It contains serious conditions. Rejection has no benign interpretation.
+
+| Role and source fold | ACK | BCC | NEV | SEK | SCC | MEL | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train 3+4 | 154 | 146 | 58 | 47 | 27 | 8 | 440 |
+| Validation 1 | 77 | 73 | 29 | 22 | 16 | 6 | 223 |
+| Calibration 2 | 74 | 69 | 32 | 23 | 21 | 3 | 222 |
+| Patient test 0 | 74 | 71 | 26 | 25 | 18 | 5 | 219 |
+
+Recorded Fitzpatrick I through VI counts are 50, 384, 152, 30, 7 and 1, with 480 missing. No skin type is inferred. This does not support fairness claims for darker skin or transfer to India. [DDI](https://aimi.stanford.edu/datasets/ddi-diverse-dermatology-images) and [SCIN](https://github.com/google-research-datasets/scin) merit separate access and endpoint review. Pathologically confirmed cases and crowdsourced differentials cannot be treated as interchangeable. Neither was acquired.
+
+The [HIBA record from Argentina](https://api.isic-archive.com/doi/hospital-italiano-de-buenos-aires-skin-lesions-images-2019-2022/) and [pinned CSV](https://isic-archive.s3.amazonaws.com/dois/10.34970-587329/hospital-italiano-de-buenos-aires-skin-lesions-images-2019-2022.csv) offer a different site. Of 1,616 rows, 340 overview and 6 close-up clinical photos have CC-BY and attribution. Exclude dermoscopy and overlapping releases. Clinical rows record type I/II/III/unknown as 17/290/29/10. [External selection](training/hiba.py) orders by a seeded image hash, choosing one view per patient without reading outcomes. The verified 244 groups contain ACK 11, BCC 78, NEV 31, SEK 12 and 112 other cases, 205 marked histopathology, 39 unspecified. No pixels were acquired. Clinical agreement, rights for the particular project and a reviewed hash list are pending. Keep this source separated from all fitting and model selection.

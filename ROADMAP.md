@@ -1,6 +1,6 @@
 # Guardian.AI · Engineering roadmap
 
-Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 18 December
+Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 25 December
 
 [Field results](FIELD_RESULTS.md) · [Original results](ML_RESULTS.md) · [Dataset research](DATASET_RESEARCH.md) · [Training guide](ML_GUIDE.md) · [Status](PROGRESS.md)
 
@@ -10,9 +10,17 @@ The approved offline architecture is in development. The branding milestone is i
 
 - Five modules available. Four scanners check photos only. No approved classifiers, remote providers or risk estimates. English, Hindi and Hinglish retrieval and text-only photo follow-up run locally.
 - Verified manifest contract, CPU graph checks, trained reject label, temperature calibration, held-out evaluation, candidate verification and benchmarks. No candidate earns release automatically.
-- The original PlantDoc and wildlife probes informed development. Current tests use mixed-source training, a separate quality screen, an optional domain classifier and a new 142-input rejection set. The mixed MobileNetV3Small gate rejects 69 of 72 supported Waykule examples. Rejecting every unrelated input does not justify release at that coverage. Skin and wildlife coverage remain inadequate. Oral work tests only camera view.
+- The original PlantDoc and wildlife probes informed development. Current tests use mixed-source training, a separate quality screen, an optional domain classifier and a new 142-input rejection set. The mixed MobileNetV3Small gate rejects 69 of 72 supported Waykule examples. Rejecting every unrelated input does not justify release at that coverage. Skin and wildlife coverage remain inadequate. Oral research now covers both camera views and a separate image-category pilot.
 
-## Through 20 December · field validation first
+## Next work · 25–31 December
+
+1. Run [Skin Expanded](notebooks/Guardian_AI_Skin_Expanded.ipynb) once on an eligible free runtime. Check the eight pinned shards, exclusions by class, calibration and patient-held-out coverage. Leave Argentina's HIBA images untouched until an independent clinical protocol is authorized. Broaden darker skin and India coverage only with appropriately reviewed data.
+2. Prioritize new field evidence over another identical GPU comparison. Obtain or verify original capture groups, disease labels and reuse rights from the [field leads](DATASET_RESEARCH.md). Verify disjoint training, validation, calibration and independent farm groups with the [new catalogue check](ML_GUIDE.md#planning-disjoint-field-cohorts) and a separate provenance review. Collect confounding controls and paired backgrounds. Predeclare the rejection rules and class targets. Reserve a fresh whole-source test.
+3. For Indian reptiles, seek new observers, reviewed lookalikes, unfamiliar species and different regions. Require useful supported recall. For oral categories, review the camp shift, patient linkage and category mapping before another run. Keep all previous scored cohorts in development.
+4. Add reviewed multilingual near-misses and emergency phrasings for the [offline assistant](ASSISTANT_RESEARCH.md). Report false answers on unsupported prompts separately from retrieval coverage.
+5. Rehearse offline with quality checks and educational guidance. The current evidence does not support scanner activation. No date changes the frontend pause, ₹0 limit, independent lock or main-branch protections.
+
+## Earlier checkpoints · through 20 December
 
 1. Pursue the Sikkim and Maharashtra leads from the [source ledger](DATASET_RESEARCH.md). Resolve rights, review quality, versions, farm and parent-image IDs. Request access only through the appropriate rights holder. Never work around a restriction. Keep unresolved data out of automated downloads.
 2. Separate field validation, calibration and a fresh expert-reviewed Indian test by farm, plant, capture session and region. Include different phones, lighting, viewing angles and early versus advanced signs. Document healthy controls and ambiguous labels. Add intact unsupported crops and lookalikes from separate sources. Keep the label set small.
@@ -20,7 +28,7 @@ The approved offline architecture is in development. The branding milestone is i
 
 ## Through 24 December · training and assistant quality
 
-- The earlier T4 run with a temporary ZIP64 fix completed selection across three encoders and both FP32 exports. At the next free GPU session, check the [pinned notebook](ML_GUIDE.md#field-study-on-google-colab) after reconnecting to Drive. Verify matching checkpoint reuse, FP32 parity and visible CPU reports. Frozen encoders and six MobileNetV3Small tuning epochs have already run locally. Prefer testing new calibration and source shifts to expanding the class inventory.
+- The earlier T4 run with a temporary ZIP64 fix completed selection across three encoders and both FP32 exports. If a future change warrants a new run, check the [pinned notebook](ML_GUIDE.md#field-study-on-google-colab) after reconnecting to Drive. Verify matching checkpoint reuse, FP32 parity and visible CPU reports. Frozen encoders and six MobileNetV3Small tuning epochs have already run locally. Prefer testing new calibration and source shifts to expanding the class inventory.
 - For oral research, test genuinely unrelated inputs and broaden the framing study. Disease tasks require de-identified grouped, clinically reviewed endpoints and an independent cohort. For skin, resolve representation, diagnosis verification, device and subgroup coverage before expanding scope. Keep unsupported conditions separate from any interpretation as benign.
 - For reptiles, seek larger attributable samples, independent locations, expert-reviewed confusing species and unseen taxa. Never assess venom, handling safety or emergency risk from a prediction.
 - Review Hindi, Hinglish and English entries with fluent domain reviewers. Test unsupported requests, emergency escalation, context deletion, mixed languages and phrasing beyond the current word lists. Keep the assistant local with explicit scope limits.

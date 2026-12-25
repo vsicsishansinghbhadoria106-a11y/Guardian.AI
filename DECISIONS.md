@@ -1,4 +1,4 @@
-# Decision log · 18 December 2026
+# Decision log · 25 December 2026
 
 **Established** · Preserve Guardian.AI, the original commit and all five modules. Budget ₹0. No legacy model has adequate provenance. No provider calls or major rewrite during audit. Branches backup/original-f3ab8d0 and develop start at f3ab8d0. Documentation is isolated on codex/initial-audit.
 
@@ -25,3 +25,11 @@
 
 - Read verified ZIP tails through the existing offset-aware window. [Python’s ZIP64 reader](https://github.com/python/cpython/blob/3.12/Lib/zipfile/__init__.py#L219-L266) can follow an absolute locator before listing members. Preserve the original address space during parsing and use the returned member offsets directly. Keep the same bounded downloads, checksums and CRC checks.
 - Forward combined child output through the kernel so Colab displays progress, exceptions and CPU measurements. Hide HTTP URLs in those lines and stop on nonzero exit. Never echo entire command arguments into a failure message. This change does not alter the study or the release criteria.
+
+## Selection and research boundaries · 25 December 2026
+
+- Compare equal crop counts under one feature extractor, seed and optimizer. Withhold a nomination if any supported class has zero recall or if all inputs are rejected. Select with field validation, then estimate temperature on a distinct calibration cohort. The small SLIF groups cannot establish farm separation. Keep field errors visible when comparing against controlled accuracy.
+- Separate unknown taxa from rejection training. Require both useful supported coverage and low false acceptance. Test the wolf snake and krait pair in both directions. Never infer handling safety.
+- Use the SMART-OM image labels separately from camera views. Hold out camp W. Exclude ungroupable cancer photos. For skin, exclude the first PAD shard's participants from the entire new study. SCC and MEL belong to the rejection group. Abstention cannot establish that a lesion is benign. Keep HIBA closed until its protocol, clinical endpoint, photo rights and hashes have been reviewed.
+- Schedule Skin Expanded first because it contributes new patients. Reproduce the other three runs only to investigate a concrete change or failure. Keep health data, checkpoints and graphs in a temporary runtime. Keep the other studies' optional checkpoints private.
+- Use explicit topic and intent matches plus one response of context for local lessons. Preserve urgent handling and refusal priority. Reconsider approximate retrieval after collecting a reviewed multilingual challenge set.
