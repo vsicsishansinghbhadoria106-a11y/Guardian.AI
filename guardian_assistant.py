@@ -16,7 +16,7 @@ ROMAN = {k: words(t["roman"]) for k, t in TOPICS.items()}
 ALIASES = {k: words(t["aliases"]) | ROMAN[k] for k, t in TOPICS.items()}
 MIXED = words("hai hain ka ki ke kab kaise kyun kyu kya kare karu karun batao bataye aur mera meri "
               "mujhe mein nahi nahin hua hui gaya gayi ho aage ab kya lena loon dikhao samjhao "
-              "kaata kata kaat dasa bina chalega chalta liya dawa dawai ilaj ilaaj") | frozenset().union(*ROMAN.values())
+              "kaata kata kaat dasa dass dassa dansa bina chalega chalta liya dawa dawai ilaj ilaaj") | frozenset().union(*ROMAN.values())
 FOLLOW = words("more next else aage aur batao bataye kaise dobara details tips again further prepare then appointment retake clearer "
                "बाद आगे फिर और बताइए बताओ अधिक कैसे तैयारी अगला दोबारा")
 CONTINUATION = FOLLOW | MIXED | words("what should i do can you tell me give us some please any how about it that "
@@ -30,7 +30,7 @@ REQUEST = words("dawa dawai ilaaj ilaj dava davayi upchar bimari beemari zehar z
 RESULT = words("result results report scan photo image natija nateeja samjhao जाँच जांच नतीजा परिणाम रिपोर्ट समझाओ समझाएँ")
 OTHER_ANIMAL = words("dog dogs cat cats puppy monkey bat कुत्ता कुत्ते बिल्ली बंदर kutta kutte billi bandar")
 DELETE = words("clear delete erase remove hatao hatana mitao हटाओ हटाना मिटाएँ डिलीट")
-BITE = words("kaata kata kaat kaatna kaatne dasa snakebite snakebites bitten bites bite bit काटा काटे काट काटना काटने डसा डस सर्पदंश")
+BITE = words("kaata kata kaat kaatna kaatne dasa dass dassa dansa snakebite snakebites bitten bites bite bit काटा काटे काट काटना काटने डसा डस डंसा डंस डँसा डँस दंश सर्पदंश")
 SNAKE = words("saap saanp sarp snake snakes cobra krait viper reptile नाग कोबरा साँप सांप सर्प करैत")
 BITE_HELP = {
     "en": "If an animal bit you, seek urgent medical care now. Stay away from the animal and do not wait for a photo check.",
@@ -123,7 +123,12 @@ def photo_summary(report, lang):
 
 
 def offline_chat_reply(user_text, context=None, history=()):
-    tokens = words(user_text[:1200])
+    # Remove the quantity phrase before matching bite reports. Keep any separate bite verb.
+    text = re.sub(r"\ba\s+(?:little\s+)?bit\s+(?=(?:more|less|about|of|in\s+python)\b)",
+                  "", user_text[:1200], flags=re.IGNORECASE)
+    tokens = words(text)
+    if "das" in tokens and tokens & {"liya", "diya"}:
+        tokens = tokens | {"dasa"}
     lang = "hi" if re.search(r"[\u0900-\u097f]", user_text) else "en"
     if lang == "en" and tokens & MIXED:
         lang = "hinglish"
@@ -133,10 +138,13 @@ def offline_chat_reply(user_text, context=None, history=()):
         prior = previous_lesson["topic"]
     linked = bool(tokens & FOLLOW)
     # Explicit new information takes priority over an old topic or attached photo.
-    snake_context = bool(tokens & SNAKE) or (prior in ("reptile", "emergency") and not tokens & OTHER_ANIMAL)
+    python_bite = "python" in tokens and bool(
+        tokens & {"bite", "bitten", "bites"} or ("bit" in tokens and tokens & {"me", "us", "her", "him", "child"}))
+    snake_context = (bool(tokens & SNAKE) or python_bite
+                     or (prior in ("reptile", "emergency") and not tokens & OTHER_ANIMAL))
     if tokens & {"snakebite", "snakebites", "सर्पदंश"} or (tokens & BITE and snake_context):
         return EMERGENCY[lang]
-    if (tokens & {"bitten", "डसा", "दंश"} or (tokens & BITE and tokens & OTHER_ANIMAL)
+    if (tokens & {"bitten", "डसा", "डंसा", "डँसा", "दंश"} or (tokens & BITE and tokens & OTHER_ANIMAL)
             or ("bit" in tokens and tokens & {"me", "us", "him", "her", "child"})
             or (tokens & BITE and tokens & {"mujhe", "मुझे", "liya", "लिया"})):
         return BITE_HELP[lang]

@@ -31,3 +31,17 @@ class ContextualTests(unittest.TestCase):
         self.assertEqual(reply("I was bitten",history=[("assistant",reply("hold a snake"))]),
                          EMERGENCY["en"])
         self.assertEqual(reply("cobra bite game"), EMERGENCY["en"])
+
+    def test_bite_variants_and_ordinary_english_followups(self):
+        prior = [("assistant", reply("can I touch a snake"))]
+        for text in ("a bit more", "tell me a bit more", "a little bit more please"):
+            with self.subTest(text=text):
+                self.assertEqual(reply(text, history=prior), LESSONS["distance"]["en"][1])
+                self.assertEqual(reply(text), UNSUPPORTED["en"])
+        self.assertEqual(reply("what is a bit in Python?", history=prior), UNSUPPORTED["en"])
+        for lang, text in (("hi", "साँप ने डँस लिया"), ("hi", "सांप ने डंसा"),
+                           ("hinglish", "saap ne dass liya"), ("hinglish", "saanp ne das diya"),
+                           ("en", "a python bit me"), ("en", "snake bit me a bit more than an hour ago")):
+            with self.subTest(text=text):
+                self.assertEqual(reply(text), EMERGENCY[lang])
+        self.assertEqual(reply("it bit me", history=prior), EMERGENCY["en"])
