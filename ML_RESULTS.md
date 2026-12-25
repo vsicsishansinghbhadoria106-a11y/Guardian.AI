@@ -179,3 +179,18 @@ FP32 maximum absolute parity error was below 0.000001. The selective confusion m
 ### Crop study
 
 The [T4 cross-check and matched-source comparison](FIELD_RESULTS.md) preserve the earlier experiment. The smaller comparison did not nominate a model. Validation and calibration have field examples but no verified farm separation. More independent farms and reviewed labels take priority over a repeat fit.
+
+## What rejection removed · 25 December 2026
+
+The [aggregate review](training/decision_review.py) compares the original top label and the decision after withholding uncertain answers. The rows below reuse the previous experiments. No image, threshold, class or model changed. Here macro F1 averages the **supported labels only**. This differs from the earlier tables that include a rejection class.
+
+| Development test | Correct top label on supported photos | Correct answers withheld | Unsupported photos with supported top label | Unsupported accepted | Supported macro F1 after rejection |
+|---|---:|---:|---:|---:|---:|
+| SMART-OM camp W | 27/37 | 25/27 | 4/9 | 0/9 | 0.0714 |
+| India reptiles | 10/18 | 10/10 | 11/16 | 0/16 | 0 |
+
+In camp W, 8/11 variation images had OPMD as the highest-scoring category. Of the 26 OPMD images, 25 had a matching top label but only two survived rejection. The calibration sample includes just three OPMD examples. A broad reduction in the threshold could expose serious misclassifications. The next clinical work is category and site review, including anatomy, without reusing camp W to set a threshold.
+
+The six target species have three examples each. Before rejection the two lizards accounted for 6/6 correct and the four snakes for 4/12. Among the three rat snake photos there were zero matching top labels. The cobra group had one matching top label. Resolving the snake confusions and expanding the unseen-species set must precede any threshold discussion. The merged unsupported row cannot establish species-specific error rates. No handling or safety inference is supported.
+
+Skin Expanded remains on the existing pinned revision. Its aggregate checker can validate each label count against the patient-fold ceiling, account for exclusions, compare the two confusion matrices, and detect inconsistent coverage, rejection and uncertainty counts. Tests for this path use synthetic counts. No real expanded skin score is included.
