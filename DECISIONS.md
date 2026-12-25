@@ -33,3 +33,10 @@
 - Use the SMART-OM image labels separately from camera views. Hold out camp W. Exclude ungroupable cancer photos. For skin, exclude the first PAD shard's participants from the entire new study. SCC and MEL belong to the rejection group. Abstention cannot establish that a lesion is benign. Keep HIBA closed until its protocol, clinical endpoint, photo rights and hashes have been reviewed.
 - Schedule Skin Expanded first because it contributes new patients. Reproduce the other three runs only to investigate a concrete change or failure. Keep health data, checkpoints and graphs in a temporary runtime. Keep the other studies' optional checkpoints private.
 - Use explicit topic and intent matches plus one response of context for local lessons. Preserve urgent handling and refusal priority. Reconsider approximate retrieval after collecting a reviewed multilingual challenge set.
+
+## New field evidence and report handling · 25 December 2026
+
+- Quarantine the complete Assam site. Its releases share image inventories and the metadata dates conflict with the stated sampling window. Keep source IDs distinct from verified plant identity. Resolve provenance and eligibility before assigning an independent role.
+- Continue measuring supported recall and coverage alongside false acceptance. At the same 314-image budget, changing the negative source reduced unrelated acceptance but also reduced field coverage. Neither variant provides a replacement for the baseline. Border color distinguishes collections even after matching class frequencies. Prioritize independent development backgrounds and new capture groups.
+- Keep the original thresholds and raw predictions intact for the clinical and wildlife studies. Report which correct predictions were suppressed using aggregate counts. Removing uncertainty rejection indiscriminately would also expose wrong answers.
+- Respond to explicit language changes with the same locally authored answer and level of detail. Preserve the last-turn limit and emergency guidance. No arbitrary translation or new provider.

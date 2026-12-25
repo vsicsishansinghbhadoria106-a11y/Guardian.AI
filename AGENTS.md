@@ -14,3 +14,5 @@ Read PROJECT_CONTEXT.md, PROGRESS.md, DECISIONS.md, ROADMAP.md and CHANGELOG.md 
 
 - For changes shared by the notebooks run both generators, baseline first, then field. Check all nine generated notebooks, including the additional studies in training/build_studies.py. Verify the pinned GitHub blobs before changing the guide. Run the isolated Python 3.13 checks alongside the existing test environment.
 - Keep the four additional studies separate from application releases. Preserve the owner-reported provenance of the T4 validation scores. Treat the new SLIF, camp W and Indian species results as development evidence. Keep HIBA photos closed pending reviewed rights, endpoint and file hashes. Never transfer clinical runs to Drive. Share aggregate results only.
+
+- Treat both Barak Valley releases (Zenodo 25384150 and 23969986) as the same quarantined collection. Only catalogue integrity and duplicate screening are authorized for this phase. Keep the site out of all fitting, augmentation, decision tuning and scoring. Preserve the active Skin Expanded pin and use aggregate-only checks for reports.

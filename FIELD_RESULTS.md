@@ -269,8 +269,8 @@ Can a simple rule distinguish controlled and field photos without learning disea
 
 | Balanced source test | Matched pairs | Border correct | Center correct |
 |---|---:|---:|---:|
-| PlantVillage vs SLIF validation | 19 | 29/38 (76.3%) | 30/38 (78.9%) |
-| PlantVillage vs Waykule development | 72 | 133/144 (92.4%) | 117/144 (81.3%) |
-| PlantVillage vs PlantDoc development | 24 | 42/48 (87.5%) | 38/48 (79.2%) |
+| PlantVillage vs SLIF validation | 19 | 29/38 (76.32%) | 30/38 (78.95%) |
+| PlantVillage vs Waykule development | 72 | 133/144 (92.36%) | 117/144 (81.25%) |
+| PlantVillage vs PlantDoc development | 24 | 42/48 (87.50%) | 38/48 (79.17%) |
 
 These are **source identification** results. The last two rows reuse some of the same controlled photos. The two domains are matched within each tomato label. PlantDoc contributes no verified healthy cases. Strong source cues remain in both regions. The border may contain leaf tissue and the center may contain background. Camera, framing, cultivar and illumination also differ. This experiment cannot establish which cue a condition model uses. Before a new crop fit, obtain separate development photos of the same leaf under different backgrounds and hold out entire plant groups. Keep the Assam collection outside this work.

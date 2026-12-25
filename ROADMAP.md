@@ -41,3 +41,9 @@ The approved offline architecture is in development. The branding milestone is i
 ## 29–31 December · demonstration readiness
 
 Rehearse without internet on the laptop using authorized examples. Document limitations, verified capabilities, reproducible test commands and fallback behavior. A photo check plus vetted educational guidance remains the fallback for any unapproved scanner. No scheduled date authorizes frontend redesign, spending, a merge to main or public deployment.
+
+## Field follow-up · 25 December
+
+1. Resolve the Assam acquisition dates, farm and capture identities and duplicate warnings before any evaluation. Keep both releases isolated as a single source. Seek additional reviewed development collections with different cameras and backgrounds. Khagan needs label and grouping checks. TriCrop-Field may add unsupported stresses.
+2. Compare field errors by camera and site only when the underlying identities support that comparison. Collect paired framing and background controls on new development data. Hold the operating policy fixed during comparisons.
+3. Review the running Skin Expanded experiment from its aggregate counts. Check the case mix at the two oral camps and the snake versus lizard errors before changing rejection or scheduling more training. Expand multilingual follow-up tests with reviewed paraphrases and explicit user intent.

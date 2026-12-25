@@ -2,6 +2,10 @@
 
 ## Unreleased · 25 December 2026
 
+- Audited the Barak Valley tomato collection and kept both releases separate from model experiments. Added resumable integrity checks and duplicate screening against prior development images.
+- Compared negative-image sources under a fixed training budget and measured how strongly border and center colors reveal the photo collection.
+- Added aggregate error checks for Skin Expanded, oral categories and Indian reptiles. Enabled language changes for authored offline replies and declined unsupported requests about crop spacing and cooking.
+
 - Recorded owner-reported T4 validation results separately from the field artifact cross-check. Added a matched crop source and augmentation comparison with distinct field validation and calibration groups. No model qualified. Added a separate preflight for disjoint farm metadata and withheld test labels.
 - Added observer-separated India reptile research, a separate SMART-OM category pilot and an expanded patient-separated PAD study. Kept HIBA image evaluation closed. Added four standalone notebooks and unified failure output across all nine.
 - Expanded English, Hindi and Hinglish educational retrieval and tests. Fixed false alerts on English quantity phrases and missed bite reports in Hindi and Hinglish. Preserved urgent responses, offline operation, the frontend and all classifier release restrictions.
