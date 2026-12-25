@@ -284,3 +284,5 @@ The owner-reported frozen EfficientNetB0 validation F1 of 0.915798 and external 
 ## New source review
 
 The [ICVDD timing analysis](INDIA_DATASET_RESEARCH.md#indian-tomato-observations-and-capture-time-audit) found that one filename-based block would hold 80 of 147 tomato entries at a 30-second adjacency threshold. This justifies checking session and observer provenance before any split. Nine additional GBIF tomato observations passed basic file checks but have no disease or verified farm labels. No training arm has been selected and no new field model result exists.
+
+The [completed ICVDD audit](INDIA_DATASET_RESEARCH.md#icvdd-archive-verified--25-december-2026) links all 147 tomato entries. No exact pixel or dHash matches were found among them. All reported the same phone model and no GPS tags. Late blight is absent. These are collection-quality findings only.

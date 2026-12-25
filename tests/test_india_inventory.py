@@ -38,6 +38,14 @@ class IndiaInventory(unittest.TestCase):
         self.assertEqual(sum(crop["verified_tomato_labels"].values()), crop["verified_tomato_rows"])
         self.assertLess(crop["verified_rows"], groups["icvdd-archive"]["reported_photos"])
         self.assertNotIn("late_blight", crop["verified_tomato_labels"])
+        archive = groups["icvdd-archive"]
+        self.assertEqual(archive["matched_csv_filenames"], crop["verified_rows"])
+        self.assertEqual(archive["matched_csv_filenames"] + sum(archive["missing_in_csv"].values()),
+                         archive["archive_entries_jpeg"])
+        self.assertEqual(archive["tomato_decoded"], crop["verified_tomato_rows"])
+        self.assertEqual(archive["tomato_portrait_1872x4160"] + archive["tomato_landscape_4160x1872"],
+                         archive["tomato_decoded"])
+        self.assertLess(archive["distinct_jpeg_sha256"], archive["archive_entries_jpeg"])
         fresh = groups["gbif-extension"]
         for field in ("media_licenses","record_licenses","distribution","states"):
             self.assertEqual(sum(fresh[field].values()), fresh["verified_originals"])

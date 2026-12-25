@@ -112,3 +112,14 @@ The ICVDD CSV's 147 tomato filenames span 13:05:31 to 16:08:57 on one apparent d
 | 300 | 2 | 146 | 1 |
 
 Several labels within a short capture interval could reflect adjacent plants, separate cameras or inconsistent annotations. Do not pick a gap that maximizes a model score. Obtain actual plant and site keys before any split.
+
+## ICVDD archive verified · 25 December 2026
+
+The complete 1,831,054,268-byte RAR matched Zenodo's MD5. SHA-256 is `74d3832ff893ac658f12be8974e51b39e2c93788e28aaa7e979b7d88036dc851`. The [local audit](training/india_icvdd_audit.py) streamed members through bsdtar. No archive path was extracted to disk. No training or evaluation was performed.
+
+- **880 JPEG entries, 875 distinct byte hashes.** All 870 catalogue names matched one file each. Ten additional files were all in Okra_Healthy. Five sets of byte-identical photographs were also in that folder. Two duplicate sets included a catalogued file. Extra entries and repeat sets need separate accounting.
+- **147 tomato files** matched the CSV and decoded correctly. All had distinct pixel hashes. No pair was linked at dHash distance four or below. No short side was below 224 px and none exceeded the research pixel limit. Sequences of the same plant can pass these checks.
+- **One recorded phone model.** The EXIF model field on all 147 reads realme C15 Qualcomm Edition. There are 123 portrait frames at 1872 × 4160 and 24 landscape frames at 4160 × 1872. No GPS tag was present. These data establish neither a single physical phone nor an Indian farm location.
+- The 27 CSV Septoria labels correspond to the folder spelling Septiria. Only whitespace, underscores and case were normalized. This is a naming discrepancy to resolve with the source. The other 120 tomato filenames and labels agree after normalization. No label was changed.
+
+Keep this collection out of all task roles. The original-file audit resolves the count discrepancy, but the actual capture region, plant keys, original-to-derivative lineage and reviewer decisions still need evidence. A separate Indian late blight source is essential.

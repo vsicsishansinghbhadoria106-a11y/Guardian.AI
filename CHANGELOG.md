@@ -53,3 +53,5 @@
 - Added four pinned Run All notebooks with source gating and a local development engine for verified ZIP ingestion, grouped partitions, checkpoints, calibration, FP32 parity and restricted result packaging.
 - Added public ICVDD metadata and range checks, filename timing analysis, wider JPEG coverage for licensed wildlife, unlabelled tomato intake and a cross-study clinical leakage checker.
 - Recorded 28 inventory entries. Preserved all nine old notebooks, all application modules, inactive releases and protected evaluation boundaries.
+
+- Completed the full ICVDD RAR transfer and added a bounded streaming audit for file identity, camera metadata, label discrepancies and tomato duplicates. The source remains unadmitted.
