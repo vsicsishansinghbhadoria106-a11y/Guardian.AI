@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from training.india_icvdd import V1, BASE, catalogue, reconcile, source, verify
+from training.india_icvdd import V1, BASE, catalogue, reconcile, source, verify, temporal_probe
 
 
 class SourceCatalogue(unittest.TestCase):
@@ -41,3 +41,13 @@ class SourceCatalogue(unittest.TestCase):
             catalogue(data.replace(b"blight,3", b"blight,2"))
         with self.assertRaises(ValueError):
             catalogue(data+data.splitlines()[-1])
+
+    def test_filename_cues_are_separate_from_ground_truth(self):
+        files = {"IMG20250429110001.jpg":"Tomato_Healthy",
+                 "IMG20250429110006.jpg":"Tomato_Early_blight",
+                 "IMG20250429110011.jpg":"Tomato_Healthy"}
+        result = temporal_probe(files, gaps=(4,5))
+        self.assertEqual(result["4"]["blocks"],3)
+        self.assertEqual(result["5"],dict(blocks=1,largest=3,mixed_labels=1))
+        with self.assertRaises(ValueError):
+            temporal_probe({"undated.jpg":"Tomato_Healthy"})

@@ -18,6 +18,7 @@ TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",
         "Calotes versicolor", "Dendrelaphis tristis", "Amphiesma stolatum",
         "Coelognathus helena", "Eryx johnii", "Oligodon arnensis", "Naja kaouthia",
         "Ahaetulla oxyrhyncha", "Lycodon striatus")
+TOMATO = "Solanum lycopersicum"
 PRIOR = ("gbif-frozen-96", "wildlife", "reptiles-india")
 
 
@@ -32,11 +33,13 @@ def screen(row, taxon):
     nick = row.get("http://unknown.org/nick")
     record = (row.get("license") or "").replace("http://", "https://").removesuffix("legalcode")
     uncertainty = row.get("coordinateUncertaintyInMeters")
-    if (taxon not in TAXA or row.get("datasetKey") != SOURCE
+    if (taxon not in (*TAXA, TOMATO) or row.get("datasetKey") != SOURCE
             or row.get("basisOfRecord") != "HUMAN_OBSERVATION"
             or row.get("occurrenceStatus") not in ("PRESENT", "DETECTED")
             or row.get("http://unknown.org/captive_cultivated") != "wild"
-            or row.get("vitality") != "alive" or not nick or not nick.strip()
+            or (taxon != TOMATO and row.get("vitality") != "alive")
+            or (taxon == TOMATO and row.get("vitality") not in (None, "alive"))
+            or not nick or not nick.strip()
             or row.get("taxonRank") != "SPECIES" or row.get("taxonomicStatus") != "ACCEPTED"
             or not row.get("speciesKey") or row["speciesKey"] != row.get("acceptedTaxonKey")
             or row.get("hasGeospatialIssues") or record not in ALLOWED
@@ -131,6 +134,8 @@ def verify_snapshot(folder, seen, hashes):
 
 
 def collect(folder, target=8, pages=3, taxa=TAXA):
+    if not set(taxa).issubset(TAXA):
+        raise ValueError("Only reptile taxa in this snapshot")
     seen, hashes = previous(Path("data"))
     for prior in sorted(folder.parent.glob("*/attribution.json")):
         verify_snapshot(prior.parent, seen, hashes)

@@ -17,6 +17,9 @@ LIMIT = 20_000_000
 
 
 def compare(raw, item, prior):
+    if "original_sha" in item and (item.get("original_size") != len(raw)
+                                    or sha256(raw).hexdigest() != item["original_sha"]):
+        raise ValueError("changed original")
     if not 0 < len(raw) <= LIMIT:
         raise ValueError("size")
     with Image.open(BytesIO(raw)) as image:
@@ -72,7 +75,7 @@ def review(root):
         except (ValueError, OSError, Image.DecompressionBombError) as exc:
             reason = str(exc) if type(exc) is ValueError else type(exc).__name__
             failed[reason if reason in {"size", "format", "rendition", "related", "length",
-                   "truncated", "rights or observation", "origin"} else type(exc).__name__] += 1
+                   "truncated", "changed original", "rights or observation", "origin"} else type(exc).__name__] += 1
             continue
         size += len(raw)
         species[item["taxon"]] += 1

@@ -8,6 +8,7 @@ import unittest
 from PIL import Image
 
 from training.india_oral_audit import assess
+from training.india_tomato_observations import TOMATO, summary
 from training.india_wildlife_originals import compare
 from training.india_wildlife import SOURCE, TAXA, screen, verify_snapshot, fingerprint
 
@@ -52,6 +53,21 @@ class IndiaSources(unittest.TestCase):
         for k,v in (("identifier", "http://example.com/original.jpeg"),
                     ("license", "unknown"), ("format", "image/png")):
             self.assertIsNone(screen(dict(row, media=[{**media,k:v}]), TAXA[0]))
+
+    def test_species_does_not_imply_healthy_leaf(self):
+        row = dict(observation(), species=TOMATO)
+        del row["vitality"]
+        record = screen(row, TOMATO)
+        self.assertNotIn("label", record)
+        record.update(original_size=500, original_sha="4"*64)
+        self.assertEqual(summary([record])["condition_labels"], 0)
+        self.assertIsNone(screen(dict(row, species=TAXA[1]), TAXA[1]))
+        with self.assertRaises(ValueError):
+            summary([dict(record, label="healthy")])
+        with self.assertRaises(ValueError):
+            summary([record, record])
+        with self.assertRaisesRegex(ValueError, "changed original"):
+            compare(b"modified", record, [])
 
     def test_private_snapshot_recheck(self):
         with TemporaryDirectory() as tmp:

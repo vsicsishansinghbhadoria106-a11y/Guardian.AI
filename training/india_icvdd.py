@@ -1,6 +1,7 @@
 """Audit open ICVDD-5 records without assigning any training or evaluation roles."""
 from collections import Counter, defaultdict
 import csv
+from datetime import datetime
 from hashlib import md5, sha256
 from io import StringIO
 import json
@@ -110,6 +111,24 @@ def catalogue(raw):
                          captions_with_conflicts=sum(len(v)>1 for v in captions.values()))
 
 
+def temporal_probe(by_file, gaps=(5, 10, 30, 60, 300)):
+    """Sensitivity analysis only. Filename times do not identify plants or sites."""
+    series = sorted((datetime.strptime(name.casefold(), "img%Y%m%d%H%M%S.jpg"), label)
+                    for name,label in by_file.items() if label.startswith("Tomato_"))
+    if not series:
+        raise ValueError("Empty tomato subset")
+    report = {}
+    for seconds in gaps:
+        blocks = []
+        for stamp, label in series:
+            if not blocks or (stamp-blocks[-1][-1][0]).total_seconds() > seconds:
+                blocks.append([])
+            blocks[-1].append((stamp,label))
+        report[str(seconds)] = dict(blocks=len(blocks), largest=max(map(len,blocks)),
+            mixed_labels=sum(len({label for _,label in block})>1 for block in blocks))
+    return report
+
+
 def reconcile(names, by_file):
     # An exact basename match is evidence of a shared name, never proof of plant identity.
     listing = Counter()
@@ -131,6 +150,7 @@ def audit_catalogue(archive=False):
     if sha256(raw).hexdigest() != CSV_SHA:
         raise ValueError("Unrecognized catalogue")
     files, report = catalogue(raw)
+    report["temporal_probe"] = temporal_probe(files)
     if archive:
         import subprocess
         path = acquire(V1)
