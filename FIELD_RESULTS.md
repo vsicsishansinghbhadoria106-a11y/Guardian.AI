@@ -262,3 +262,15 @@ For scale, 95% Wilson intervals for correct answers among accepted images are 20
 Diverse training substantially reduced unrelated acceptance. It also withheld more valid field examples and lost every healthy field case. The scaled diverse model reached 0.7296 on field validation, 0.7737 on the controlled development comparison and 0.0505 on Waykule. On PlantDoc it got 2/8 accepted correct. Both temperatures improved calibration-set negative log likelihood while worsening external calibration error. Even a small field validation sample can reward a narrow collection style. Further threshold changes alone are poorly justified. Retain both experiments as development evidence only. Assam, OLID I and all other reserves were excluded.
 
 Reproduce locally with `python -m training.field_negatives` in the original laptop research environment. This analysis depends on pinned local feature snapshots from the field and transfer experiments. It stops if hashes or groups differ. No new GPU run or inference export is necessary.
+
+## Detecting the collection from image colors
+
+Can a simple rule distinguish controlled and field photos without learning disease labels? The [source probe](training/source_probe.py) used only six features per image region, the mean and standard deviation of each RGB channel. The outer 16-pixel band and the central 96 × 96 square of a 160 × 160 image each supply 9,216 pixels. Each region has its own nearest-centroid rule standardized on the same 54 training pairs of PlantVillage and SLIF photos. Match 21 early, seven late and 26 healthy pairs. No image from calibration or a reserve is used.
+
+| Balanced source test | Matched pairs | Border correct | Center correct |
+|---|---:|---:|---:|
+| PlantVillage vs SLIF validation | 19 | 29/38 (76.3%) | 30/38 (78.9%) |
+| PlantVillage vs Waykule development | 72 | 133/144 (92.4%) | 117/144 (81.3%) |
+| PlantVillage vs PlantDoc development | 24 | 42/48 (87.5%) | 38/48 (79.2%) |
+
+These are **source identification** results. The last two rows reuse some of the same controlled photos. The two domains are matched within each tomato label. PlantDoc contributes no verified healthy cases. Strong source cues remain in both regions. The border may contain leaf tissue and the center may contain background. Camera, framing, cultivar and illumination also differ. This experiment cannot establish which cue a condition model uses. Before a new crop fit, obtain separate development photos of the same leaf under different backgrounds and hold out entire plant groups. Keep the Assam collection outside this work.
