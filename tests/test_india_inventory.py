@@ -29,3 +29,17 @@ class IndiaInventory(unittest.TestCase):
         self.assertEqual(sum(qc["states"].values()), qc["verified_copies"])
         self.assertEqual(sum(qc["media_licenses"].values()), qc["verified_copies"])
         self.assertFalse(any(r["independent_ready"] or r["training_ready"] for r in records))
+
+
+    def test_cross_release_counts(self):
+        records = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))["datasets"]
+        groups = {r["id"]:r for r in records}
+        crop = groups["icvdd-metadata"]
+        self.assertEqual(sum(crop["verified_tomato_labels"].values()), crop["verified_tomato_rows"])
+        self.assertLess(crop["verified_rows"], groups["icvdd-archive"]["reported_photos"])
+        self.assertNotIn("late_blight", crop["verified_tomato_labels"])
+        fresh = groups["gbif-extension"]
+        for field in ("media_licenses","record_licenses","distribution","states"):
+            self.assertEqual(sum(fresh[field].values()), fresh["verified_originals"])
+        self.assertEqual(fresh["verified_originals"]+groups["gbif-qc"]["verified_originals"],41)
+        self.assertEqual(fresh["verified_independent_groups"],0)

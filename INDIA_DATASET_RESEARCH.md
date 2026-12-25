@@ -58,3 +58,39 @@ None establishes independent performance for ulcers, gingival conditions, tobacc
 Searched DataCite, Europe PMC, Crossref, original author records, Mendeley Data, Zenodo, Figshare, OSF, GBIF, Kaggle and Hugging Face. [Government data](https://www.data.gov.in/), [ICAR](https://icar.org.in/), [KRISHI](https://krishi.icar.gov.in/) and [ICMR](https://www.icmr.gov.in/) did not yield an additional usable original cohort here. DNS, certificate failures and rate limits constrained parts of the search. Institutional landing pages alone are insufficient. No credentials, terms acceptance, paid access or private uploads were used. This is a search log, not a claim of nonexistence.
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) requires attribution, licence information and marking changes. [CC0](https://creativecommons.org/publicdomain/zero/1.0/) does not remove privacy obligations. Preserve source credit for both. A dataset licence cannot resolve medical consent, agreement terms or permissions held by third parties. Do not redistribute patient material, raw contributor identities or precise locations. No commercial approval.
+
+## Additional Indian source checks · 25 December 2026
+
+The inventory now records **27** sources, releases or review entries. Some represent different versions or searches of the same collection. No new dataset has received a training or independent-test assignment.
+
+### ICVDD-5
+
+Kapil Chavan's [Zenodo archive](https://doi.org/10.5281/zenodo.16887544) and [metadata release](https://doi.org/10.5281/zenodo.23108603) are versions of one CC BY 4.0 collection. The [paper](https://doi.org/10.1922/comdem.v3i6s.18881) describes 880 original field images across five vegetables and 21 classes. Its abstract describes 6,376 images in an augmentation context. Those cannot be counted as separate originals. The accessible records provide a Kolhapur author affiliation but no verified collection district or farm-to-frame linkage. The article endpoint returned HTTP 403. No inference about origin from its title or author.
+
+Measured from the 171,994-byte public CSV after verifying its publisher MD5 and pinning SHA-256, 870 unique filenames across 21 classes. The ten-record difference from the reported 880 needs explanation. The 147 tomato rows contain 19 early blight, 27 labelled healthy, 48 Fusarium wilt, 27 Septoria leaf spot and 26 potassium deficiency. No late blight label. All 147 names carry the same 20250429 prefix, which is only a filename clue. There are 74 distinct text descriptions, one appearing under multiple tomato labels. Do not use this field as a predictor or proof of expert consensus. Neither 147 plants nor a valid healthy cohort can be inferred.
+
+The [catalogue checker](training/india_icvdd.py) validates public record identity, CC BY 4.0 declarations, byte ranges, archive size and publisher digest. Interrupted downloads append to the last complete range. The file remains in ignored research storage. Only verified archive directories may be compared by name. Matching names alone cannot establish label quality, patient or farm independence or authorize training.
+
+### Additional candidates
+
+- [INDTomatoMSTD](https://doi.org/10.21227/2194-m629) lists CC BY 4.0 and real farms in Sanganer, Amer, Chomu and Bagru, Jaipur, Rajasthan. Healthy and rejected **fruit** photographs cannot establish leaf blight or healthy leaf labels. Multiple transforms also require tracing back to parents.
+- [Multi-Crop Disease Dataset](https://doi.org/10.17632/6243z8r6t6.1) lists CC BY 4.0 and more than 23,000 producer-reported images in Chengalpattu, Kanchipuram and Krishnagiri, Tamil Nadu, with 640 px bounding boxes. Banana, chilli, radish, groundnut and cauliflower could contribute to a separate unsupported-crop challenge after original and farm identity review. No tomato targets.
+- [Indian erythroderma nail study supplement](https://doi.org/10.6084/m9.figshare.32089777.v1) lists 50 patients and 998 examined nails. The repository offers three supplementary figure documents. There is no verified patient-separated training cohort. No clinical files downloaded.
+
+### Reptile expansion
+
+The first 17 copies above remain unchanged. The expanded search accepts both original.jpg and original.jpeg from the same trusted photo host, with separate observation and media rights checks, a live record recheck, JPEG decoding and duplicate screening. The new intake screened out ambiguous coordinates and unsupported licence variants. The python observations inspected had no qualifying location uncertainty, and are excluded. No effort was made to resolve obscured coordinates.
+
+| Additional GBIF taxon | Copies | GBIF species key |
+|---|---:|---:|
+| Bungarus caeruleus | 3 | 9133009 |
+| Lycodon aulicus | 1 | 8641010 |
+| Varanus bengalensis | 3 | 2470669 |
+| Chamaeleo zeylanicus | 2 | 2449028 |
+| Naja naja | 1 | 2470351 |
+| Ptyas mucosa | 5 | 5224052 |
+| Fowlea piscator | 5 | 2454880 |
+| Dendrelaphis tristis | 2 | 2459373 |
+| Ahaetulla oxyrhyncha | 2 | 10688912 |
+
+Measured **24 additional originals**, 35,417,634 bytes streamed in memory. Their medium renditions total 3,358,932 bytes. Records and photos each had 21 BY and three CC0 licences. The four intake snapshots together contain **41 distinct observation IDs, accounts, creators and decoded pixel digests** across 10 species and 14 states or union territories. Total original bytes 63,671,115. Photo licences total 34 BY and seven CC0. The distribution is still skewed towards 15 keelbacks and eight rat snakes. Only one common wolf snake and three common kraits are represented. No independent animal count, temporal coverage, expert-confirmed class set or performance estimate is available. No safety inference is permissible.
