@@ -4,13 +4,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
 from training.india_oral_audit import assess
 from training.india_tomato_observations import TOMATO, summary
 from training.india_wildlife_originals import compare
-from training.india_wildlife import SOURCE, TAXA, screen, verify_snapshot, fingerprint
+from training.india_wildlife import SOURCE, TAXA, collect, screen, verify_snapshot, fingerprint
 
 
 def observation():
@@ -27,6 +28,34 @@ def observation():
 
 
 class IndiaSources(unittest.TestCase):
+    def test_focused_search_only_checks_new_contributors(self):
+        from training.india_wildlife import identities
+        record = observation()
+        old = screen(record, TAXA[0])
+        second = dict(record, key=124, media=[dict(record["media"][0],
+            identifier=record["media"][0]["identifier"].replace("/1/", "/2/"))])
+        page = dict(endOfRecords=True, results=[record, second])
+        with TemporaryDirectory() as tmp, patch("training.india_wildlife.previous",
+                return_value=(identities(old), [])), patch("training.india_wildlife.time.sleep"), \
+                patch("training.india_wildlife.urlopen", return_value=BytesIO(json.dumps(page).encode())) as fetch, \
+                patch("training.india_wildlife.medium") as download:
+            folder = Path(tmp)/"new"
+            collect(folder, pages=1, start_page=2, taxa=[TAXA[0]])
+            self.assertIn("offset=400", fetch.call_args.args[0])
+            download.assert_not_called()
+            flow = json.loads((folder/"flow.json").read_text())[TAXA[0]]
+            self.assertEqual(flow["identity_overlap"], 2)
+            self.assertEqual(flow["known_record_or_photo"], 1)
+            self.assertEqual(flow["contributor_overlap"], 1)
+            self.assertFalse((folder/"attribution.json").exists())
+
+    def test_search_window_fails_before_network_or_cache(self):
+        for args in (dict(start_page=-1), dict(target=0), dict(pages=501),
+                     dict(taxa=[TOMATO]), dict(taxa=TAXA[:1]*2), dict(taxa=())):
+            with self.assertRaises(ValueError):
+                collect(None, **args)
+        self.assertIsNone(screen(dict(observation(), coordinateUncertaintyInMeters=True), TAXA[0]))
+
     def test_dual_licenses_spatial_and_taxon_filters(self):
         row = observation()
         item = screen(row, TAXA[0])

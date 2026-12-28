@@ -20,6 +20,7 @@ def review(entries):
     if not isinstance(entries, list) or not entries:
         raise ValueError("Missing linkage ledger")
     used, groups, families = {}, defaultdict(set), []
+    domains, photos, links = set(), set(), {}
     for row in entries:
         if not isinstance(row, dict) or set(row) != FIELDS:
             raise ValueError("Linkage fields only. Do not include outcomes or identifiers.")
@@ -29,6 +30,18 @@ def review(entries):
                 or task == "framing" and domain != "oral"
                 or any(not _hex(row[k]) for k in (*KEYS,"pixels")) or not _hex(row["dhash"],16)):
             raise ValueError("Invalid clinical linkage entry")
+        domains.add(domain)
+        if len(domains) != 1:
+            raise ValueError("Run a separate history and condition audit for each clinical domain")
+        if (task, row["pixels"]) in photos:
+            raise ValueError("Repeated clinical photograph within a study")
+        photos.add((task, row["pixels"]))
+        # The same photo may legitimately be used in both framing and condition
+        # research in the same role. It must still describe the same encounter.
+        for field, parent in (("pixels", "sequence"), ("sequence", "visit"),
+                              ("visit", "patient"), ("visit", "site")):
+            if links.setdefault((field, row[field], parent), row[parent]) != row[parent]:
+                raise ValueError("Inconsistent clinical "+field+" linkage")
         for field in KEYS:
             pair = field, row[field]
             if used.setdefault(pair, role) != role:
@@ -45,7 +58,7 @@ def review(entries):
     def coarsen(n):
         return n if n >= 10 else "<10"
 
-    return dict(ledger_sha256=split_hash(sorted(entries, key=split_hash)),
+    return dict(domain=domains.pop(), ledger_sha256=split_hash(sorted(entries, key=split_hash)),
                 linked_framing=coarsen(len(groups["condition"] & groups["framing"])),
                 condition_participants=coarsen(len(groups["condition"])),
                 training_authorized=False)

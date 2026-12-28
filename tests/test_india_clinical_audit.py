@@ -11,6 +11,27 @@ def entry(tag, study, role):
 
 
 class ClinicalLinkage(unittest.TestCase):
+    def test_no_cross_domain_history_or_double_counting(self):
+        past = entry("a", "history", "exposed")
+        row = entry("b", "condition", "train")
+        skin = dict(row, domain="skin")
+        with self.assertRaisesRegex(ValueError, "separate history"):
+            review([past, skin])
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            review([past, row, row])
+        self.assertEqual(review([dict(past, domain="skin"), skin])["domain"], "skin")
+
+    def test_identity_must_be_consistent_even_within_one_role(self):
+        past = entry("a", "history", "exposed")
+        row = entry("b", "condition", "train")
+        for field in KEYS:
+            other = dict(row, study="framing")
+            other[field] = digest("different")
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Inconsistent"):
+                review([past, row, other])
+        second_visit = dict(entry("c", "condition", "train"), patient=row["patient"])
+        self.assertEqual(review([past, row, second_visit])["condition_participants"], "<10")
+
     def test_no_history_recycling_or_view_leakage(self):
         past = entry("a","history","exposed")
         proposed = entry("b","condition","locked")

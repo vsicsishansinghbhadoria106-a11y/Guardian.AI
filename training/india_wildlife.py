@@ -17,7 +17,13 @@ TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",
         "Varanus bengalensis", "Chamaeleo zeylanicus", "Bungarus fasciatus",
         "Calotes versicolor", "Dendrelaphis tristis", "Amphiesma stolatum",
         "Coelognathus helena", "Eryx johnii", "Oligodon arnensis", "Naja kaouthia",
-        "Ahaetulla oxyrhyncha", "Lycodon striatus")
+        "Ahaetulla oxyrhyncha", "Lycodon striatus",
+        "Calotes calotes", "Monilesaurus ellioti", "Psammophilus dorsalis",
+        "Eutropis carinata", "Hemidactylus frenatus", "Hemidactylus flaviviridis",
+        "Calotes vultuosus", "Sitana ponticeriana", "Craspedocephalus gramineus",
+        "Boiga trigonata", "Lycodon capucinus", "Dendrelaphis pictus",
+        "Bungarus sindanus", "Naja oxiana", "Rhabdophis plumbicolor",
+        "Indotyphlops braminus", "Oligodon taeniolatus", "Ptyas korros")
 TOMATO = "Solanum lycopersicum"
 PRIOR = ("gbif-frozen-96", "wildlife", "reptiles-india")
 
@@ -45,7 +51,7 @@ def screen(row, taxon):
             or row.get("hasGeospatialIssues") or record not in ALLOWED
             or admin.get("level0", {}).get("gid") != "IND"
             or not state or admin.get("level1", {}).get("name") != state
-            or not isinstance(uncertainty, (int, float)) or not 0 < uncertainty <= 5000
+            or type(uncertainty) not in (int, float) or not 0 < uncertainty <= 5000
             or not 6 <= (row.get("decimalLatitude") or 0) <= 38
             or not 68 <= (row.get("decimalLongitude") or 0) <= 98
             or not re.fullmatch(r"\d+", str(row.get("key")))):
@@ -133,9 +139,12 @@ def verify_snapshot(folder, seen, hashes):
     return dict(count=len(records), bytes=size, species=totals, states=states, licenses=rights)
 
 
-def collect(folder, target=8, pages=3, taxa=TAXA):
-    if not set(taxa).issubset(TAXA):
+def collect(folder, target=8, pages=3, taxa=TAXA, start_page=0):
+    if not taxa or len(set(taxa)) != len(taxa) or not set(taxa).issubset(TAXA):
         raise ValueError("Only reptile taxa in this snapshot")
+    if (any(type(n) is not int for n in (target, pages, start_page))
+            or min(target, pages) < 1 or start_page < 0 or pages + start_page > 500):
+        raise ValueError("Invalid search window")
     seen, hashes = previous(Path("data"))
     for prior in sorted(folder.parent.glob("*/attribution.json")):
         verify_snapshot(prior.parent, seen, hashes)
@@ -145,7 +154,7 @@ def collect(folder, target=8, pages=3, taxa=TAXA):
     counts, kept, stats = Counter(), [], {}
     for name in taxa:
         flow = stats[name] = Counter()
-        for offset in range(0, pages*200, 200):
+        for offset in range(start_page*200, (start_page+pages)*200, 200):
             query = urlencode(dict(scientificName=name, country="IN", hasCoordinate="true",
                 hasGeospatialIssue="false", datasetKey=SOURCE, mediaType="StillImage",
                 limit=200, offset=offset, basisOfRecord="HUMAN_OBSERVATION"))
@@ -165,6 +174,10 @@ def collect(folder, target=8, pages=3, taxa=TAXA):
                 flow["metadata_pass"] += 1
                 if seen & identities(item):
                     flow["identity_overlap"] += 1
+                    if item["gbif"] in seen or item["url"].rsplit(".", 1)[0] in seen:
+                        flow["known_record_or_photo"] += 1
+                    else:
+                        flow["contributor_overlap"] += 1
                     continue
                 photo = medium(item)
                 if not photo or len(photo) > 2_000_000:
@@ -193,7 +206,9 @@ def collect(folder, target=8, pages=3, taxa=TAXA):
                 seen.update(identities(item))
                 counts[name] += 1
                 flow["kept"] += 1
-                (folder/"attribution.json").write_text(json.dumps(kept, sort_keys=True), encoding="utf8")
+                temp = folder/"attribution.tmp"
+                temp.write_text(json.dumps(kept, sort_keys=True), encoding="utf8")
+                temp.replace(folder/"attribution.json")
                 if counts[name] >= target:
                     break
             if counts[name] >= target or page["endOfRecords"]:
@@ -207,7 +222,12 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
+    parser.add_argument("--species", action="append", choices=TAXA)
+    parser.add_argument("--pages", type=int, default=3)
+    parser.add_argument("--start-page", type=int, default=0)
+    parser.add_argument("--target", type=int, default=8)
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9-]{1,48}", args.run):
         parser.error("Expected a new private run identifier")
-    collect(Path(".local/india-intake")/args.run)
+    collect(Path(".local/india-intake")/args.run, args.target, args.pages,
+            args.species or TAXA, args.start_page)
