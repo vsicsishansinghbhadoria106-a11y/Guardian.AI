@@ -48,3 +48,9 @@ Require collection evidence for all future training, validation, calibration and
 ## 25 December 2026 · Automation without automatic authorization
 
 Use separate reviewed job and split pins. The owner never needs to hand-author a manifest or edit notebook cells. Research curators must verify original data and role assignments before an adapter is enabled. No clinical processing in Colab on the current revision. No checkpoint, features or model leave a clinical study. Species-level tomato records remain unlabelled. Dates and timestamps can diagnose possible bursts but do not define independent biological groups.
+
+## 28 December 2026 · Capture effects and linkage evidence
+
+Use only reviewed crop training frames for the India source diagnostic. Match within condition, state and EXIF phone model. Hold out connected farm, plant, session, parent and near-copy groups before projecting each pair. A distinguishable capture setting cannot establish the cause of classifier error. Keep excluded identities in wildlife counts and report repeat observers separately. Require separate clinical history checks per domain and consistent photo, sequence, visit, patient and site linkage even within a split. Reconcile differences between paper and catalogue versions before applying any new label or licence.
+
+Keep Tomato-Village-OD limited to noncommercial provenance analysis of the authorized Zenodo release. Treat its partitions as previously published. Perceptual families and timing evidence cannot certify plant identity. Keep IBP occurrence licences separate from image rights. Missing fields remain unresolved even after a filtered query.

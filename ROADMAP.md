@@ -54,4 +54,8 @@ Rehearse without internet on the laptop using authorized examples. Document limi
 
 ## Automation milestone
 
-Four separate India notebooks and an automated development engine are in place. Before a training link can be promoted, confirm the underlying evidence, review and package a development-only source, pin the resulting split and test the source adapter. Resolve ICVDD's catalogue discrepancy, verify collection locations and find Indian late blight cases from distinct farms. For wildlife, prioritize underrepresented species, sequences and independent expert review. For oral and skin, reconcile historical participant, clinical site and capture overlap before obtaining training files.
+Four separate India notebooks and an automated development engine are in place. Before a training link can be promoted, confirm the underlying evidence, review and package a development-only source, pin the resulting split and test the source adapter. Verify ICVDD collection locations and find Indian late blight cases from distinct farms. For wildlife, prioritize underrepresented species, sequences and independent expert review. For oral and skin, reconcile historical participant, clinical site and capture overlap before obtaining training files.
+
+## 28 December follow-up
+
+The ICVDD catalogue discrepancy is accounted for in healthy okra. The matched India source probe now needs approved original tomato images from distinct farms with overlapping cameras and verified late blight. Expand wildlife beyond the current contributor pool. Review [DermaCon-IN and CODE](INDIA_DATASET_RESEARCH.md#clinical-sources) permissions and clinical grouping evidence. No owner GPU session is needed.

@@ -208,3 +208,7 @@ The [wildlife intake](INDIA_DATASET_RESEARCH.md) is separate from the 128-photo 
 Local synthetic smoke testing completed a two-epoch MobileNetV3Small feature, head, calibration and FP32 ONNX workflow, with three synthetic validation inputs checked for numerical parity and equal decisions. Temporary test weights were discarded. No real classifier was trained or evaluated and no Indian accuracy was measured. The [observation and burst audit](INDIA_DATASET_RESEARCH.md#indian-tomato-observations-and-capture-time-audit) is independent of fitting. All previous benchmarks retain their original interpretation.
 
 The local [clinical linkage audit](training/india_clinical_audit.py) checks for shared patient, visit, site, sequence or related photographs between historical and proposed studies. It also flags framing participants crossing roles in oral condition research. Only pseudonymous linkage metadata may enter. The checker rejects outcome fields, suppresses small counts and cannot authorize training. Tests used synthetic records only.
+
+## India intake checks · 28 December 2026
+
+No new classifier training, patient evaluation or independent scores. The [source review](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) now covers 49 wildlife QC originals. They remain outside every training and test split. Skin and oral audit changes were tested with synthetic pseudonyms. Neither clinical source contributed photographs.

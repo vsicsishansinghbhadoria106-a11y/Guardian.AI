@@ -55,3 +55,11 @@
 - Recorded 28 inventory entries. Preserved all nine old notebooks, all application modules, inactive releases and protected evaluation boundaries.
 
 - Completed the full ICVDD RAR transfer and added a bounded streaming audit for file identity, camera metadata, label discrepancies and tomato duplicates. The source remains unadmitted.
+
+## 28 December 2026
+
+- Added an India-only tomato capture-setting diagnostic using training farms only.
+- Extended private wildlife searches and verified eight more original photographs. Added contributor and repeat-record counts.
+- Strengthened clinical encounter linkage checks across oral and skin studies. Updated the inventory with ICAR, tomato exclusions, DermaCon-IN and CODE evidence.
+- Retained the existing notebook pins, empty approvals, empty production releases and independent lock.
+- Added an aggregate IBP record and photo rights audit, and a separate noncommercial source and split audit for the Rajasthan Tomato-Village-OD release. Verified the archive and reconciled all 1,244 training frames across two annotation formats.

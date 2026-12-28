@@ -6,6 +6,52 @@ from training.india_policy import APPROVED, GROUPS, DENY
 
 
 class IndiaInventory(unittest.TestCase):
+    def test_followup_catalogues_and_unique_qc_totals(self):
+        data = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
+        entries = {r["id"]: r for r in data["datasets"]}
+        for row in entries.values():
+            if isinstance(row["distribution"], dict) and row["reported_photos"] is not None:
+                self.assertEqual(sum(row["distribution"].values()), row["reported_photos"])
+        pools = [entries[k] for k in ("gbif-qc", "gbif-extension", "gbif-range")]
+        for pool in pools:
+            for key in ("distribution", "states", "media_licenses", "record_licenses"):
+                self.assertEqual(sum(pool[key].values()), pool["verified_originals"])
+            self.assertEqual(pool["verified_independent_groups"], 0)
+        self.assertEqual(sum(r["verified_originals"] for r in pools), 49)
+        self.assertEqual(sum(r["original_bytes"] for r in pools), 72314346)
+        for key in ("distribution", "states"):
+            self.assertEqual(len(set().union(*(r[key] for r in pools))), 16)
+        flow = pools[-1]["flow"]
+        self.assertEqual(flow["known_record_or_photo"] + flow["contributor_overlap"] +
+                         flow["kept"], flow["metadata_pass"])
+        self.assertEqual(flow["kept"], pools[-1]["verified_originals"])
+        self.assertEqual(entries["code"]["acquired_before_qc"] - entries["code"]["reported_photos"], 66)
+        self.assertEqual(entries["dermacon-in"]["license"], "academic-NC-SA")
+        self.assertEqual(entries["dermacon-in"]["diagnoses"], 245)
+        ibp = entries["ibp"]
+        self.assertEqual(sum(ibp["observation_counts"].values()), 385)
+        self.assertEqual(sum(ibp["record_licenses"].values()), ibp["photos_listed"])
+        self.assertEqual(ibp["photo_licenses_present"], 0)
+        self.assertEqual(ibp["verified_originals"], 0)
+        village = entries["tomato-village-od"]
+        from training.india_tomato_village import ARCHIVE_SHA
+        self.assertEqual(village["license"], "NC-OD")
+        self.assertEqual(village["archive_sha256"], ARCHIVE_SHA)
+        self.assertEqual(village["verified_resized_entries"], sum(village["distribution"].values()))
+        study = village["verified_training"]
+        self.assertEqual(study["distinct_sha256"], village["distribution"]["train"])
+        self.assertEqual(study["single_label"] + study["multiple_labels"] + study["unboxed"],
+                         study["distinct_sha256"])
+        self.assertEqual(sum(study["late_blight_only_filename_patterns"].values()),
+                         study["late_blight_only"])
+        self.assertLessEqual(study["late_blight_only"] + study["late_blight_with_miner"],
+                             study["late_blight"])
+        self.assertEqual(entries[village["parent"]]["license"], "unknown")
+        self.assertEqual(village["verified_independent_groups"], 0)
+        for key in ("dermacon-in", "code", "icar-ogd", "tomato-93h9p62kg4", "tomato-zfv4jj7855"):
+            self.assertEqual(entries[key]["verified_originals"], 0)
+            self.assertEqual(entries[key]["verified_independent_groups"], 0)
+
     def test_inventory_never_grants_access(self):
         inventory = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
         records = inventory["datasets"]

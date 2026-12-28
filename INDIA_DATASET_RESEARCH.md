@@ -1,10 +1,10 @@
 # Indian datasets for Guardian.AI
 
-25 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
+28 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
 
-No reviewed Indian study can start fitting today. We verified files for **41 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
+No reviewed Indian study can start fitting today. We verified files for **49 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 28 sources, releases or leads, including excluded records. It does not represent 21 independent datasets. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 34 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -49,7 +49,7 @@ Require a site statement, unaugmented originals, patient, visit, lesion and sequ
 - [MeMoSA study](https://doi.org/10.1038/s41597-026-06998-7) identifies separate [Saveetha](https://doi.org/10.64343/memosa.3808) and [JSS](https://doi.org/10.64343/memosa.0477) repositories. Both DOIs resolve. India accounts for **1,305 images** across the two, with 99 cancer, 848 OPMD, 200 benign, 66 DA and 92 NAV entries using the paper’s column labels. Zero in the no-lesion column. Do not use these as healthy controls. Patient and site totals by Indian cohort remain unverified. The paper describes consent, patient-coded filenames, CC BY 4.0 for Indian contributors and a required data-use agreement. No agreement was accepted. Obtain site-specific approval and verify the IND subset without acquiring foreign files.
 - [SMITA](https://doi.org/10.5281/zenodo.16899860) reports 2,640 phone images, 356 people, eight views and four groups. Restricted access overrides any inference from metadata. SMART-OM uses SMITA_ID. Treat overlap as unresolved.
 - [Karnataka v2](https://doi.org/10.17632/mhjyrn35p4.2) reports 165 benign and 158 malignant originals, mobile and intraoral cameras and separate transformed copies. CC BY 4.0. No verified patient linkage, consent review or reference standard here. Diagnosis cannot be inferred from folders.
-- [CODE](https://doi.org/10.6084/m9.figshare.30550889.v5) reports 704 participants. [ORACLES-AI](https://doi.org/10.17605/osf.io/mvtw9) also describes a spoke of the Chennai-led network. Both report CC BY 4.0. Obtain actual site, visit and overlap evidence. A hub address and a copyrighted capture manual cannot grant permission to reuse patient data. [Kaggle lesion copy](https://www.kaggle.com/datasets/mohamedgobara/oral-lesions-malignancy-detection-dataset) is excluded regardless of its software-style licence.
+- [CODE](https://doi.org/10.6084/m9.figshare.30550889.v5) reports 704 participants. [ORACLES-AI](https://doi.org/10.17605/osf.io/mvtw9) also describes a spoke of the Chennai-led network. Both report CC BY 4.0. See the [follow-up](#clinical-sources) for CODE's site and unresolved permission and overlap checks. A hub address and a copyrighted capture manual cannot grant permission to reuse patient data. [Kaggle lesion copy](https://www.kaggle.com/datasets/mohamedgobara/oral-lesions-malignancy-detection-dataset) is excluded regardless of its software-style licence.
 
 None establishes independent performance for ulcers, gingival conditions, tobacco-related changes or normal appearance. Retain separate anatomical framing and condition tasks. Urgent or persistent lesions need professional assessment. No cancer diagnosis or reassurance from uncertainty.
 
@@ -65,7 +65,7 @@ The inventory now records **28** sources, releases or review entries. Some repre
 
 ### ICVDD-5
 
-Kapil Chavan's [Zenodo archive](https://doi.org/10.5281/zenodo.16887544) and [metadata release](https://doi.org/10.5281/zenodo.23108603) are versions of one CC BY 4.0 collection. The [paper](https://doi.org/10.1922/comdem.v3i6s.18881) describes 880 original field images across five vegetables and 21 classes. Its abstract describes 6,376 images in an augmentation context. Those cannot be counted as separate originals. The accessible records provide a Kolhapur author affiliation but no verified collection district or farm-to-frame linkage. The article endpoint returned HTTP 403. No inference about origin from its title or author.
+Kapil Chavan's [Zenodo archive](https://doi.org/10.5281/zenodo.16887544) and [metadata release](https://doi.org/10.5281/zenodo.23108603) are versions of one CC BY 4.0 collection. The [paper](https://doi.org/10.1922/comdem.v3i6s.18881) describes 880 original field images across five vegetables and 21 classes. Its abstract describes 6,376 images in an augmentation context. Those cannot be counted as separate originals. The accessible records provide a Kolhapur author affiliation but no verified collection district or farm-to-frame linkage. The first article request returned HTTP 403. The full-text count reconciliation follows below. No inference about origin from its title or author.
 
 Measured from the 171,994-byte public CSV after verifying its publisher MD5 and pinning SHA-256, 870 unique filenames across 21 classes. The ten-record difference from the reported 880 needs explanation. The 147 tomato rows contain 19 early blight, 27 labelled healthy, 48 Fusarium wilt, 27 Septoria leaf spot and 26 potassium deficiency. No late blight label. All 147 names carry the same 20250429 prefix, which is only a filename clue. There are 74 distinct text descriptions, one appearing under multiple tomato labels. Do not use this field as a predictor or proof of expert consensus. Neither 147 plants nor a valid healthy cohort can be inferred.
 
@@ -123,3 +123,70 @@ The complete 1,831,054,268-byte RAR matched Zenodo's MD5. SHA-256 is `74d3832ff8
 - The 27 CSV Septoria labels correspond to the folder spelling Septiria. Only whitespace, underscores and case were normalized. This is a naming discrepancy to resolve with the source. The other 120 tomato filenames and labels agree after normalization. No label was changed.
 
 Keep this collection out of all task roles. The original-file audit resolves the count discrepancy, but the actual capture region, plant keys, original-to-derivative lineage and reviewer decisions still need evidence. A separate Indian late blight source is essential.
+
+## India source review · 28 December 2026
+
+### Tomato evidence
+
+The [Sikkim](https://data.mendeley.com/datasets/4wz7zbk635/1) and [Maharashtra](https://data.mendeley.com/datasets/rv3kxfv47y/1) publication pages confirm CC BY 4.0. Only the Sikkim field collection explicitly covers natural scenes. Its tomato and pepper count is combined. The potato spreadsheet cannot establish tomato diagnoses. Maharashtra uses a paper backdrop. Local requests returned 403. No new copy was acquired.
+
+- [Chavan et al., Tables 1 and 2 and §3.2.1](https://www.comdem.org/index.php/comdem/article/download/18881/12605) confirm the 147 original tomato labels. Table 1 reports 63 healthy okra images, the checked CSV has 53, and the extra ten archived files were in that folder. The remaining 20 counts agree. The paper itself uses both Septoria and Septiria. Keep the raw names and the historical checksum. A field setting is reported but the farm, district, parent and plant links still cannot be established per photograph. No late blight class.
+- The [ICAR catalogue](https://www.data.gov.in/catalog/crop-disease-and-pest-image-data) identifies an annotated collection. The catalogue reviewed did not provide verifiable tomato resources. A ministry jurisdiction and a general open-data notice cannot establish the terms or locations of individual images.
+- [Hossain et al.](https://data.mendeley.com/datasets/93h9p62kg4/1) report compressed iPhone 11 pictures. The 11 listed counts sum to 2,659, including 204 early, 166 late and 103 labelled healthy. Expert and observational assignments are combined. [Solapure et al.](https://data.mendeley.com/datasets/zfv4jj7855/1) list both blights and healthy, with CC BY-SA 4.0. Neither supplies verified Indian capture geography. Exclude both.
+- A bounded [GBIF occurrence search](https://techdocs.gbif.org/en/openapi/v1/occurrence) found zero Indian human observations for each of Phytophthora infestans, Alternaria solani and Alternaria linariae with coordinates, no flagged geospatial issue and still-image media. This describes the query only. An organism record alone could not verify a photographed tomato host, plant group or condition.
+
+The [second](https://doi.org/10.17632/4wz7zbk635.2) and [third](https://doi.org/10.17632/4wz7zbk635.3) Sikkim versions share a concept DOI with the initial collection. DataCite confirms the field region and CC BY 4.0. The v3 landing page returned 403 locally. No plant or class counts transferred between versions.
+
+### Rajasthan field benchmark
+
+The [original article by Gehlot, Saxena and Gandhi](https://doi.org/10.1007/s00530-023-01158-y) and [Nzegha Fountsop et al., Tomato-Village-OD version 1.0.0](https://doi.org/10.5281/zenodo.25513536) must both be credited. The latter explicitly reports original-author permission for **noncommercial research and publication only**, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Apply that scope only to the pinned detection release. Keep it out of any commercial pipeline and separate from other unverified copies.
+
+The release reports 1,796 recovered 640 × 640 field images and 21,129 bounding boxes across six categories. These include late blight, leaf miner, three nutrient deficiencies and spotted wilt. The label map also declares early blight and healthy, both unused in training. Ten unboxed frames described as healthy cannot serve as verified healthy controls. Boxes and generated derivatives are not additional plants. The [publisher's split repository](https://github.com/arnauldnzegha/multilabel-iterative-stratification-od) describes perceptual grouping before augmentation. Farm and session identity still need confirmation. Treat all published partitions as exposed development material. No inference, fitting or evaluation is authorized.
+
+The [local audit](training/india_tomato_village.py) verified 322,581,693 bytes against the publisher MD5 and pinned SHA-256 `b00257a1cc35d61ea277e40acb67562ce891cec108c38cb68eb3babe870b9966`. The archive contains 1,796 source entries. These are resized files, not verified originals or plant identities. The assignments matched all filenames (1,244 training, 293 validation, 259 test). None of 1,707 publisher perceptual groups crossed partitions. Of these, 78 contained multiple files. The separate leakage report from the publisher's code and a per-image hash manifest were absent. The earlier split's overlap remains unverified here.
+
+Only training images and labels were read inside the archive. All 1,244 training byte hashes were distinct. COCO and YOLO category counts agreed per frame and the totals matched the assignment file, with 14,790 training boxes. This checks consistency, not geometric or diagnostic accuracy. Across training, 628 frames have a single annotated condition, 606 have multiple and ten have none.
+
+| Training annotation | Boxes | Frames including this label | Frames with only this label |
+|---|---:|---:|---:|
+| Leaf miner | 9,884 | 1,136 | 535 |
+| Spotted wilt virus | 2,858 | 423 | 71 |
+| Magnesium deficiency | 1,440 | 288 | 12 |
+| Late blight | 354 | 92 | 8 |
+| Nitrogen deficiency | 153 | 47 | 1 |
+| Potassium deficiency | 101 | 20 | 1 |
+| Early blight | 0 | 0 | 0 |
+| Healthy | 0 | 0 | 0 |
+
+Of 92 frames with late blight, 83 also have leaf miner. Leaf miner occurs in 1,136 of all 1,244 training frames, so this overlap alone cannot establish a shortcut. Seven of the eight late-blight-only filenames start with `Jaipur_Pots` (422 of 1,244 overall). The remaining one has a timestamp (761 of 1,244 overall). The `Jodhpur_Land` prefix accounts for 18 mixed late-blight frames among 60 total training frames. File naming cannot verify actual farm, crop setting, session or plant. Restricting this source to single labels would leave very little evidence and concentrate it in one naming pattern.
+
+The split table contains 1,084 exact timestamp-shaped names. Of 201 adjacent same-day pairs at most two seconds apart, 87 cross published partitions. At five seconds that rises to 291 of 623. These are clues for grouping review, not proof of shared plants. No validation or test annotation files were opened. No independent groups qualify.
+
+### New reptile observations
+
+Two searches of [GBIF iNaturalist](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) reviewed 2,475 records. Of 261 metadata passes, seven matched a previous record or photo and a further 246 matched a contributor. Eight more originals passed live checks, decode and duplicate screening. Their 8,643,231 original bytes were processed in memory. The private QC copies total 932,787 bytes. The photos and records each had five CC BY 4.0 and three CC0 licences. The [inventory](training/india_inventory.json) records file-set digests and aggregate counts.
+
+| Additional taxon | GBIF key | Original photographs |
+|---|---:|---:|
+| Calotes versicolor | 9125207 | 1 |
+| Craspedocephalus gramineus | 8425029 | 2 |
+| Eutropis carinata | 2460829 | 1 |
+| Hemidactylus frenatus | 9537238 | 1 |
+| Indotyphlops braminus | 9357542 | 2 |
+| Rhabdophis plumbicolor | 11133187 | 1 |
+
+All six snapshots together contain 49 different GBIF records, account tokens, recorded observer groups, creator tokens and pixel hashes, across 16 species and 16 states or union territories. Total original bytes checked across intakes are 72,314,346. The photos carry 39 BY and ten CC0 licences. Rechecking the saved medium JPEGs against each other and the historical pools found no exact or dHash matches at the current threshold. Original files were streamed at intake. They have not all been downloaded again. Two records from Assam are wildlife observations unrelated to the Barak Valley crop quarantine.
+
+In a separate first-page check all 22 metadata passes for Echis carinatus overlapped contributors. All 98 Python molurus records failed the uncertainty check. Avoid resolving obscured locations. No independent animal count, taxonomic adjudication or safety judgement follows. Three common kraits versus one common wolf snake still cannot support a lookalike experiment. Seek new contributors from an independent collection.
+
+Require an explicit taxonomy review for the [Calotes versicolor complex](https://doi.org/10.3897/vz.71.e62787) and [peninsular pit vipers](https://doi.org/10.3897/vz.71.e66239). Retain the GBIF keys with the original observations. A range check alone cannot relabel a photograph or establish an expert species determination.
+
+The [India Biodiversity Portal publication-grade catalogue](https://doi.org/10.15468/rs5upd) provided 385 distinct observations and 385 listed images across eight priority species through GBIF. Record licences were 384 BY and one CC0. The individual media entries supplied no licence or creator. None of the 385 supplied the state field, coordinate uncertainty or live status required for intake. The [metadata review](training/india_ibp.py) checks each independently and never follows a photo link. Zero IBP photographs acquired. This source remains separate from the 49 verified iNaturalist files.
+
+### Clinical sources
+
+[DermaCon-IN, NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/a2c548b2ed3141400d86a235eaa6fad0-Abstract-Datasets_and_Benchmarks_Track.html) reports 5,450 images, 2,993 patients and 245 diagnoses. The [earlier methods and ethics statement](https://arxiv.org/html/2506.06099v1) describes three hospitals and regional clinics in North Karnataka, multiple smartphone cameras, clinical review, informed consent and Fitzpatrick and Monk ratings. Its earlier count of 254 diagnoses needs reconciliation with the actual release. Patient residence and capture site are separate facts. The [schema](https://github.com/shan4035/DermaCon-IN-code/blob/main/Metadata_schema.md) lists Subject_ID and an 80/20 split. Confirm the site, encounter and sequence codes, previous exposure and a separate Indian evaluation site before any proposal.
+
+The [DataCite record](https://api.datacite.org/dois/10.7910/dvn/w7ouzm) lists CC BY-NC-SA 4.0 and 25 size values totalling 5,006,860,042 bytes. This includes non-image material. The authors describe academic use with background verification. Harvard Dataverse returned 403 locally. No clinical files, credentials or alternate copies used. No commercial use. A custodian would need to confirm eligibility, study terms and consent scope before local access.
+
+The [CODE paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13639976/) identifies the collection spoke as KSR Institute of Dental Science and Research in Tiruchengode, Tamil Nadu. It reports 704 participants, 5,632 acquired photos and 5,566 retained. Of these 5,386 were normative and 180 grouped multiple types of abnormal findings. Standardized mobile imaging used three Android models. Consent included guardian procedures for minors. This strongly imbalanced source is relevant to framing and quality research. Do not pool the abnormal category as one diagnosis. Reconcile SMITA participants across camera-view and condition studies. The [v5 catalogue](https://doi.org/10.6084/m9.figshare.30550889.v5) lists five files totalling 17,313,107,138 bytes. Its version API returned null licence fields during this check. Reconcile the reported BY terms with release-specific permission before access. No clinical files acquired.

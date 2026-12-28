@@ -39,14 +39,21 @@ def verify(path, spec):
             strong.update(chunk)
             legacy.update(chunk)
     if path.stat().st_size != spec[2] or legacy.hexdigest() != spec[3]:
-        raise ValueError("ICVDD publisher checksum mismatch")
+        raise ValueError("Publisher checksum mismatch for "+spec[1])
     return strong.hexdigest()
 
 
 def acquire(spec, root=ROOT):
+    return acquire_reviewed(spec, root, source)
+
+
+def acquire_reviewed(spec, root, check_record):
+    """Resume an explicitly reviewed, dataset-specific Zenodo source in private storage."""
     version, name, size, _ = spec
     with urlopen(BASE+str(version), timeout=45) as f:
-        url = source(json.load(f), spec)
+        url = check_record(json.load(f), spec)
+    if url != BASE+str(version)+"/files/"+name+"/content" or Path(name).name != name:
+        raise ValueError("Unexpected Zenodo content path")
     root.mkdir(exist_ok=True, parents=True)
     final = root/name
     tmp = root/(name+".partial")
