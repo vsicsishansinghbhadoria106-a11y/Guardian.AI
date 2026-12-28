@@ -63,3 +63,5 @@
 - Strengthened clinical encounter linkage checks across oral and skin studies. Updated the inventory with ICAR, tomato exclusions, DermaCon-IN and CODE evidence.
 - Retained the existing notebook pins, empty approvals, empty production releases and independent lock.
 - Added an aggregate IBP record and photo rights audit, and a separate noncommercial source and split audit for the Rajasthan Tomato-Village-OD release. Verified the archive and reconciled all 1,244 training frames across two annotation formats.
+
+- Checked 13 further reptile taxa and 306 observations in seven additional catalogues. Added nine licensed originals to the private quality review. No training or release change.

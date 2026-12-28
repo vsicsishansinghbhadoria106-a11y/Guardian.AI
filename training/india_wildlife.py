@@ -12,6 +12,25 @@ from urllib.request import urlopen
 from .data import fingerprint
 from .wildlife import SOURCE, ALLOWED, eligible, download
 
+# Public GBIF taxonomic keys for the additional lookalike and unknown-species search.
+# These are catalogue identifications for review. No species is approved for prediction.
+ADDITIONAL = {
+    "Lycodon fasciolatus": 11753893,
+    "Craspedocephalus malabaricus": 9370234,
+    "Craspedocephalus anamallensis": 11461362,
+    "Hypnale hypnale": 2443917,
+    "Eryx conicus": 5225641,
+    "Ahaetulla farnsworthi": 10730223,
+    "Sphenomorphus dussumieri": 2464301,
+    "Monilesaurus rouxii": 9852860,
+    "Draco dussumieri": 5226166,
+    "Hemidactylus leschenaultii": 5960023,
+    "Hemidactylus parvimaculatus": 5843310,
+    "Cnemaspis mysoriensis": 7660527,
+    "Cnemaspis palanica": 11642676,
+}
+SQUAMATA = 11592253
+
 TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",
         "Ptyas mucosa", "Lycodon aulicus", "Python molurus", "Fowlea piscator",
         "Varanus bengalensis", "Chamaeleo zeylanicus", "Bungarus fasciatus",
@@ -23,7 +42,7 @@ TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",
         "Calotes vultuosus", "Sitana ponticeriana", "Craspedocephalus gramineus",
         "Boiga trigonata", "Lycodon capucinus", "Dendrelaphis pictus",
         "Bungarus sindanus", "Naja oxiana", "Rhabdophis plumbicolor",
-        "Indotyphlops braminus", "Oligodon taeniolatus", "Ptyas korros")
+        "Indotyphlops braminus", "Oligodon taeniolatus", "Ptyas korros") + tuple(ADDITIONAL)
 TOMATO = "Solanum lycopersicum"
 PRIOR = ("gbif-frozen-96", "wildlife", "reptiles-india")
 
@@ -34,6 +53,9 @@ def token(value):
 
 def screen(row, taxon):
     """Use spatial cross-checks, never infer a country from the species range."""
+    if taxon in ADDITIONAL and (row.get("classKey") != SQUAMATA
+                                or row.get("speciesKey") != ADDITIONAL[taxon]):
+        return None
     state = row.get("stateProvince")
     admin = row.get("gadm") or {}
     nick = row.get("http://unknown.org/nick")
@@ -118,6 +140,7 @@ def verify_snapshot(folder, seen, hashes):
     for item in records:
         sha = item["sha"]
         if (not re.fullmatch("[0-9a-f]{64}", sha) or item["taxon"] not in TAXA
+                or (item["taxon"] in ADDITIONAL and item.get("species_key") != ADDITIONAL[item["taxon"]])
                 or item["record_license"] not in ALLOWED or item["license"] not in ALLOWED
                 or item["country"] != "IN" or item["derivative"] not in ("medium.jpg", "medium.jpeg")
                 or identities(item) & seen):

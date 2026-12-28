@@ -28,6 +28,18 @@ def observation():
 
 
 class IndiaSources(unittest.TestCase):
+    def test_new_reptile_search_requires_accepted_species_and_lineage(self):
+        from training.india_wildlife import ADDITIONAL, SQUAMATA
+        self.assertEqual(len(ADDITIONAL), len(set(ADDITIONAL.values())))
+        self.assertEqual(len(TAXA), len(set(TAXA)))
+        for species, key in ADDITIONAL.items():
+            row = dict(observation(), species=species, speciesKey=key,
+                       classKey=SQUAMATA, acceptedTaxonKey=key)
+            self.assertEqual(screen(row, species)["species_key"], key)
+            for change in (dict(speciesKey=1, acceptedTaxonKey=1), dict(classKey=None),
+                           dict(classKey=1), dict(acceptedTaxonKey=1), dict(species=TAXA[0])):
+                self.assertIsNone(screen({**row, **change}, species))
+
     def test_focused_search_only_checks_new_contributors(self):
         from training.india_wildlife import identities
         record = observation()

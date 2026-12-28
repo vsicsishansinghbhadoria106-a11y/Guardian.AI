@@ -190,3 +190,39 @@ The [India Biodiversity Portal publication-grade catalogue](https://doi.org/10.1
 The [DataCite record](https://api.datacite.org/dois/10.7910/dvn/w7ouzm) lists CC BY-NC-SA 4.0 and 25 size values totalling 5,006,860,042 bytes. This includes non-image material. The authors describe academic use with background verification. Harvard Dataverse returned 403 locally. No clinical files, credentials or alternate copies used. No commercial use. A custodian would need to confirm eligibility, study terms and consent scope before local access.
 
 The [CODE paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13639976/) identifies the collection spoke as KSR Institute of Dental Science and Research in Tiruchengode, Tamil Nadu. It reports 704 participants, 5,632 acquired photos and 5,566 retained. Of these 5,386 were normative and 180 grouped multiple types of abnormal findings. Standardized mobile imaging used three Android models. Consent included guardian procedures for minors. This strongly imbalanced source is relevant to framing and quality research. Do not pool the abnormal category as one diagnosis. Reconcile SMITA participants across camera-view and condition studies. The [v5 catalogue](https://doi.org/10.6084/m9.figshare.30550889.v5) lists five files totalling 17,313,107,138 bytes. Its version API returned null licence fields during this check. Reconcile the reported BY terms with release-specific permission before access. No clinical files acquired.
+
+## Indian snake and lizard intake · 28 December 2026
+
+### Additional iNaturalist observations
+
+A repeat check for common krait, common wolf snake and saw-scaled viper found 34, 35 and 22 qualifying metadata rows respectively. All had prior contributor links. The 94, 113 and 101 rows searched included repeat observations. These counts overlap older searches. Keep earlier studies and every known contributor out of the new intake.
+
+[GBIF Squamata](https://www.gbif.org/species/11592253) returned 13,240 Indian human observations with coordinates, the geospatial issue filter, still images and CC BY 4.0 or CC0 occurrence records. GBIF places the group at class rank in this taxonomy. Cross-checking Naja naja and Calotes versicolor confirmed their shared key. The search covered 9,508 [iNaturalist](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) and 3,426 [India Biodiversity Portal](https://doi.org/10.15468/rs5upd) occurrences and 306 from seven other datasets. These are changing catalogue totals. They include previously seen material and give no photo permissions by themselves.
+
+The [expanded search](training/india_wildlife.py) checked 13 additional named taxa from the Indian catalogue, requiring the exact accepted species key and lineage. Of 1,264 rows examined across these taxa, 291 met the metadata checks and 282 were excluded for contributor overlap. Nine new original JPEGs passed live rechecks and duplicate screening. Total original size was 13,271,175 bytes. Only the private credits and 1,043,779 bytes of medium QC images were retained. Seven images are CC BY 4.0 and two CC0. Record licences have the same totals. Karnataka contributed five, Kerala two and Tamil Nadu two.
+
+| Reported species | GBIF key | Additional photos |
+|---|---:|---:|
+| Craspedocephalus malabaricus | 9370234 | 3 |
+| Craspedocephalus anamallensis | 11461362 | 2 |
+| Hypnale hypnale | 2443917 | 1 |
+| Draco dussumieri | 5226166 | 1 |
+| Hemidactylus parvimaculatus | 5843310 | 2 |
+
+Across all seven QC snapshots there are **58 original checks, 21 reported species and 16 states or union territories**. The 85,585,521 original bytes were streamed at intake. The photographs have 46 BY and 12 CC0 licences. Rechecking the saved QC images showed 58 distinct observation, creator, account, recorded observer and decoded pixel identifiers, without dHash conflicts at the existing threshold. A unique account does not establish animal identity or independent sampling. No validated groups or eligible experiments. Check the closely related pit vipers with a regional expert before considering any species list. No image supports an approach or handling recommendation.
+
+### Additional occurrence catalogues
+
+The [catalogue audit](training/india_reptile_catalogues.py) checked all 306 additional occurrences and 317 listed images. None supplied an explicit live status. None listed an accepted photo licence and a creator together. No photo was downloaded from these sources. A metadata match indicates a named file and declared checksum. The file itself has not been verified.
+
+| GBIF source | Records / listed images | Evidence and decision |
+|---|---:|---|
+| [India Roadkill Monitoring Project](https://doi.org/10.15468/vbd39p) | 229 / 229 | CC BY occurrence data. Exclude mortality imagery from live animal identification. |
+| [Roadkill](https://doi.org/10.15468/ejb47y) | 43 / 43 | CC BY occurrence data. No observer field. Exclude mortality imagery. |
+| [NABU naturgucker](https://doi.org/10.15468/uc1apo) | 19 / 28 | CC BY occurrence data. Copyright pointers require per-image confirmation. No image permissions established. |
+| [Nature Conservation Foundation, Valparai and Anamalai](https://doi.org/10.15468/9cs5sz) | 7 / 9 | Tamil Nadu. [2015–18 archive](https://doi.org/10.5281/zenodo.7008315), 13,226,632 linked bytes. Three notes contain potential mortality terms. Multiple photos can belong to one observation. |
+| [Nature Conservation Foundation, Sakleshpura](https://doi.org/10.15468/bjaq7f) | 4 / 4 | Karnataka. [2022–24 archive](https://doi.org/10.5281/zenodo.13340613), 14,522,688 linked bytes. One possible mortality note and one synonym. Includes two reported Malabar pit viper observations. |
+| [Nature Conservation Foundation, Western Ghats](https://doi.org/10.15468/yv8qss) | 3 / 3 | [2023–25 archive](https://doi.org/10.5281/zenodo.18910401) and [2025–26 archive](https://doi.org/10.5281/zenodo.18923778), 679,619 linked bytes. Monitor and rat snake observations lack an explicit state field. |
+| [Rabindra Sarobar survey](https://doi.org/10.15468/8t8cww) | 1 / 1 | Kolkata, West Bengal. [Survey archive](https://doi.org/10.5281/zenodo.8260279), 6,526,223 linked bytes. No observer supplied. The archive uses CC BY despite the CC0 occurrence dataset. |
+
+The five linked releases declare [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All 17 referenced image names matched the Zenodo manifests, totalling 34,955,162 listed bytes. No accompanying scripts were used. Confirm photo-level credits, wild and living status, location, observer, sequence and species adjudication before considering any acquisition. A missing mortality term is insufficient evidence. Keep the catalogue separate from the nine new originals.

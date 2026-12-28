@@ -52,6 +52,35 @@ class IndiaInventory(unittest.TestCase):
             self.assertEqual(entries[key]["verified_originals"], 0)
             self.assertEqual(entries[key]["verified_independent_groups"], 0)
 
+    def test_followup_reptile_catalogues_remain_closed(self):
+        from training.india_reptile_catalogues import SOURCES
+        from training.india_wildlife import ADDITIONAL
+        records = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))["datasets"]
+        extra = [r for r in records if r.get("dataset_key") in SOURCES]
+        self.assertEqual(len(extra), len(SOURCES))
+        self.assertEqual(sum(r["observations"] for r in extra), 306)
+        self.assertEqual(sum(r["photos_listed"] for r in extra), 317)
+        self.assertEqual(sum(r["matched_archive_members"] for r in extra), 17)
+        self.assertEqual(sum(r["matched_archive_bytes"] for r in extra), 34955162)
+        for row in extra:
+            self.assertEqual(tuple(row["archive_versions"]), SOURCES[row["dataset_key"]])
+            self.assertEqual(row["verified_originals"], 0)
+            self.assertEqual(row["verified_independent_groups"], 0)
+        pools = [r for r in records if r["id"] in
+                 {"gbif-qc", "gbif-extension", "gbif-range", "gbif-lookalikes"}]
+        self.assertEqual(sum(r["verified_originals"] for r in pools), 58)
+        self.assertEqual(sum(r["original_bytes"] for r in pools), 85585521)
+        self.assertEqual(len(set().union(*(r["distribution"] for r in pools))), 21)
+        self.assertEqual(len(set().union(*(r["states"] for r in pools))), 16)
+        new = next(r for r in pools if r["id"] == "gbif-lookalikes")
+        self.assertTrue(set(new["distribution"]) <= ADDITIONAL.keys())
+        for key in ("states", "distribution", "media_licenses", "record_licenses"):
+            self.assertEqual(sum(new[key].values()), new["verified_originals"])
+        flow = new["flow"]
+        self.assertEqual(flow["kept"] + flow["contributor_overlap"], flow["metadata_pass"])
+        self.assertEqual(flow["kept"], new["verified_originals"])
+        self.assertEqual(new["verified_independent_groups"], 0)
+
     def test_inventory_never_grants_access(self):
         inventory = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
         records = inventory["datasets"]

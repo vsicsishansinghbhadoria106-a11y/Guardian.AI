@@ -229,3 +229,5 @@ The active [India review](INDIA_DATASET_RESEARCH.md) and [machine-readable ledge
 See the [new Indian observations](INDIA_DATASET_RESEARCH.md#indian-tomato-observations-and-capture-time-audit) for the ICVDD-5 tomato label breakdown and possible burst effects, 41 verified wildlife originals and nine unlabelled tomato observations. None of these observations is approved for fitting or independent evaluation.
 
 The [28 December India update](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) reconciles ICVDD counts with its full paper and adds eight more licensed wildlife originals. DermaCon-IN and CODE now have documented collection regions. Neither is authorized for local clinical acquisition. The [separate Rajasthan detection archive](INDIA_DATASET_RESEARCH.md#rajasthan-field-benchmark) passed its publisher checksum. Its restricted research terms do not cover other Tomato-Village copies.
+
+The [additional reptile catalogues](INDIA_DATASET_RESEARCH.md#additional-occurrence-catalogues) account for 306 observations. None supplied images to the study. A separate iNaturalist check verified nine more originals for quality review.
