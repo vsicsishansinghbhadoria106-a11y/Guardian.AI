@@ -120,3 +120,5 @@ Final checks passed on Python 3.12.4 and 3.13.13 with 134 tests each, zero failu
 ## Crop publisher verification · 29 December 2026
 
 Matched the Sikkim v3 and Dapoli v1 listings and SHA-256 declarations. Both direct downloads returned 403. Zero image bytes acquired. Full-text requests for two field papers also returned 403. Reviewed their abstracts and the mixed D59India listing. The [catalogue recheck](INDIA_DATASET_RESEARCH.md#indian-tomato-catalogue-recheck--29-december-2026) records the limits. Fixed stale wildlife and inventory summary counts. No new class, approved group or training run.
+
+Pushed 1f6d3d1 for the crop publisher audit. Both catalogue and inventory suites passed on Python 3.12 and 3.13 after normalizing a spelled-out count in the summary. The [training box audit](FIELD_RESULTS.md#rajasthan-annotation-scale--29-december-2026) ran on the verified archive. Three synthetic tests passed on both versions. Compare 160 and 224 px only after eligible field groups exist.

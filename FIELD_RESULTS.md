@@ -292,3 +292,20 @@ The [completed ICVDD audit](INDIA_DATASET_RESEARCH.md#icvdd-archive-verified--25
 Implemented a [source check](training/india_source_probe.py) using the existing six RGB statistics for each region. It matches supported training examples on label, state and camera model, withholding related farms from every fitted comparison. Unknowns, validation, calibration and independent photos are never opened. The first synthetic fixture changed brightness alone and one central projection differed from the expected result. The corrected fixture deliberately separates both mean and contrast. The production projection rule is unchanged. No Indian capture effect or disease result has been measured.
 
 The [Rajasthan archive review](INDIA_DATASET_RESEARCH.md#rajasthan-field-benchmark) found 92 training frames with late blight, eight with only that annotation and zero training instances for early blight or healthy. Of 201 pairs of adjacent filenames within two seconds, 87 crossed published partitions. Times cannot prove group overlap. Even with distinct training hashes, using this as a stand-alone three-class dataset would leave two unsupported labels. No model was run. Seek plant-level diagnoses and farm, capture session and parent links for all three classes across independent sites.
+
+## Rajasthan annotation scale · 29 December 2026
+
+The [training annotation audit](training/india_tomato_geometry.py) uses only the [pinned noncommercial release and required credits](INDIA_DATASET_RESEARCH.md#rajasthan-field-benchmark). No image, validation or test annotation files are opened inside the ZIP. No model is fitted or scored. All 1,244 training image declarations were square at 640 px. One extra leaf-miner annotation exactly repeated its class and rectangle in the same frame. Only this summary deduplicates it. The publisher archive is unchanged.
+
+There were 354 distinct late-blight rectangles in 92 frames. Of these frames, 84 had more than one annotated condition. In 46, at least one late-blight box intersected a different condition with positive area. In the remaining 38 mixed frames the rectangles did not intersect. Of the 354 late-blight boxes, 69 intersected another class. Leaf miner intersected 59 and magnesium deficiency intersected 12. A box can intersect both. A rectangle includes context and can overlap another without the symptoms actually coinciding.
+
+The table projects the shorter rectangle side under uniform square resizing. For source width 640, multiply the shorter side by the target width and divide by 640. Count lengths strictly below the stated cutoffs before rounding. Four and eight pixels are descriptive size bands with no validated meaning for disease recognition.
+
+| Input side | Boxes below 4 px | Boxes below 8 px | Frames with any box below 8 px | Frames with every box below 8 px |
+|---:|---:|---:|---:|---:|
+| 160 | 5 | 87 | 49 | 17 |
+| 192 | 3 | 55 | 31 | 8 |
+| 224 | 0 | 36 | 24 | 5 |
+| 320 | 0 | 5 | 5 | 1 |
+
+Small markings may lose detail at 160 px. This does not explain the prior external F1 by itself. The prior classifier and these detection annotations come from different studies. A 224 px input has 1.96 times the pixel count of 160 px. Measure actual CPU latency and peak memory before considering a change. No threshold, image transform or deployed input has changed.
