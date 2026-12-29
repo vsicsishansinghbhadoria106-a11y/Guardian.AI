@@ -317,3 +317,7 @@ The standalone [paired comparison](training/india_crop_pair.py) returned `ready=
 ## Paired study robustness check
 
 A synthetic fixture with six early-blight views across three plants on two farms produced opposite comparisons. At 160 pixels four views of the same plant were correct. At 224 pixels only the other farm's sole plant was correct. Photo-weighted recall fell from 4/6 to 1/6, while equal-plant and equal-farm recall rose from 1/4 to 1/2. Dropping one farm reversed the comparison. The test verifies [how the report handles sampling imbalance](ML_GUIDE.md#farm-sensitivity-in-paired-tomato-reports). These are constructed decisions, with no trained model or measured Indian performance.
+
+## Indian source quality checks · 29 December 2026
+
+[Archived photos](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) show why the next study needs source-aware review. All 188 JPEGs met the basic quality thresholds at both sizes. In Sikkim the long-to-short side ratio reached 1.5 on 5/14 early-blight entries, 0/17 late-blight entries and 0/10 healthy entries. The current square resize would distort elongated frames more. The difference could reflect capture, editing or chance. Inspect the original capture protocol and compare aspect-preserving preprocessing on future approved validation farms. Do not infer disease from shape, tune on these folders or attribute the historical generalization gap to this observation.

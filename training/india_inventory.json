@@ -25,13 +25,16 @@
       "publisher": "Kishor Chettri / Mendeley Data",
       "url": "https://doi.org/10.17632/4wz7zbk635.1",
       "doi": "10.17632/4wz7zbk635.1",
-      "related_releases": ["https://doi.org/10.17632/4wz7zbk635.2", "https://doi.org/10.17632/4wz7zbk635.3"],
+      "related_releases": [
+        "https://doi.org/10.17632/4wz7zbk635.2",
+        "https://doi.org/10.17632/4wz7zbk635.3"
+      ],
       "version_review": "Both DataCite records refer to the same concept, state Sikkim and list CC BY 4.0. V3 confirms the same combined counts. Its published ZIP digest is pinned separately. Do not sum versions or infer plant independence.",
       "country": "IN",
       "region": "Sikkim",
       "license": "BY",
       "decision": "priority lead",
-      "blocker": "No verified tomato-only count or linked farm, plant, session and parent identities.",
+      "blocker": "No verified tomato pathology labels or linked farm, plant, session and parent identities.",
       "reported_photos": 362,
       "verified_originals": 0,
       "subjects": null,
@@ -44,14 +47,140 @@
       "expert": null,
       "camera": "RGB, device unresolved",
       "environment": "field",
-      "access": "Verified public page and file metadata. Direct file returned HTTP 403.",
-      "published_archive": {"doi": "10.17632/4wz7zbk635.3", "filename": "Sikkim Solanaceae Leaf Image Dataset.zip", "size": 170561971, "sha256": "5288c8f9d4628049ae1f827c961dc3df97167de294cec020cbce0bc19b2574dc", "payload_verified": false},
-      "integrity": "Publisher SHA-256 and declared size only. Archive contents unverified.",
+      "access": "Public CC BY 4.0 file downloaded from the verified publisher endpoint. Local QC only.",
+      "published_archive": {
+        "doi": "10.17632/4wz7zbk635.3",
+        "filename": "Sikkim Solanaceae Leaf Image Dataset.zip",
+        "size": 170561971,
+        "sha256": "5288c8f9d4628049ae1f827c961dc3df97167de294cec020cbce0bc19b2574dc",
+        "payload_verified": true
+      },
+      "integrity": "Archive length and SHA-256 matched publisher. File counts and checks below refer to tomato entries only.",
       "group_ids": null,
-      "duplicate_risk": "plant independence explicitly unverified",
+      "duplicate_risk": "No close dHash families at distance four among 82 tomato files. Plant independence explicitly unverified.",
       "training_ready": false,
       "independent_ready": false,
-      "allowed_roles": []
+      "allowed_roles": [],
+      "verified_tomato_files": 82,
+      "tomato_qc": {
+        "files": 82,
+        "distinct_sha256": 82,
+        "distinct_pixels": 82,
+        "candidate_families": 0,
+        "candidate_files": 0,
+        "multi_folder_families": 0,
+        "multi_folder_files": 0,
+        "folders": {
+          "Tomato_Bacterial_spot": {
+            "files": 4,
+            "with_camera_model": 0,
+            "different_model_tags": 0,
+            "with_timestamp": 0,
+            "aspect_at_least_1_5": 1,
+            "input_checks": {
+              "160": {
+                "pass": 4
+              },
+              "224": {
+                "pass": 4
+              }
+            }
+          },
+          "Tomato_Early_blight": {
+            "files": 14,
+            "with_camera_model": 5,
+            "different_model_tags": 1,
+            "with_timestamp": 5,
+            "aspect_at_least_1_5": 5,
+            "input_checks": {
+              "160": {
+                "pass": 14
+              },
+              "224": {
+                "pass": 14
+              }
+            }
+          },
+          "Tomato_Late_blight": {
+            "files": 17,
+            "with_camera_model": 7,
+            "different_model_tags": 1,
+            "with_timestamp": 7,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 17
+              },
+              "224": {
+                "pass": 17
+              }
+            }
+          },
+          "Tomato_Septoria_leaf_spot": {
+            "files": 6,
+            "with_camera_model": 1,
+            "different_model_tags": 1,
+            "with_timestamp": 1,
+            "aspect_at_least_1_5": 1,
+            "input_checks": {
+              "160": {
+                "pass": 6
+              },
+              "224": {
+                "pass": 6
+              }
+            }
+          },
+          "Tomato_Target_Spot": {
+            "files": 9,
+            "with_camera_model": 0,
+            "different_model_tags": 0,
+            "with_timestamp": 0,
+            "aspect_at_least_1_5": 1,
+            "input_checks": {
+              "160": {
+                "pass": 9
+              },
+              "224": {
+                "pass": 9
+              }
+            }
+          },
+          "Tomato_healthy": {
+            "files": 10,
+            "with_camera_model": 2,
+            "different_model_tags": 1,
+            "with_timestamp": 2,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 10
+              },
+              "224": {
+                "pass": 10
+              }
+            }
+          },
+          "Tomato_mosaic_virus": {
+            "files": 22,
+            "with_camera_model": 2,
+            "different_model_tags": 1,
+            "with_timestamp": 2,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 22
+              },
+              "224": {
+                "pass": 22
+              }
+            }
+          }
+        },
+        "verified_plant_groups": 0,
+        "training_authorized": false,
+        "decoded": 82
+      }
     },
     {
       "domain": "crop",
@@ -64,7 +193,7 @@
       "region": "Maharashtra",
       "license": "BY",
       "decision": "controlled lead",
-      "blocker": "No farm links or verified labels by class. Cannot establish field robustness.",
+      "blocker": "No late blight or healthy folder. Alternaria alone is not verified early blight. Controlled background and no verified plant or farm linkage.",
       "reported_photos": null,
       "verified_originals": 0,
       "subjects": null,
@@ -74,14 +203,110 @@
       "expert": "agricultural university team reported",
       "camera": "multiple phones",
       "environment": "farms with paper backdrop",
-      "access": "Verified public page and file metadata. Direct file returned HTTP 403.",
-      "published_archive": {"doi": "10.17632/rv3kxfv47y.1", "filename": "Real world data.7z", "size": 511675277, "sha256": "f0daf517dc40a084858a6bb6ee64cc91532374a5c99b616d96d58b6c369f6698", "payload_verified": false},
-      "integrity": "Publisher SHA-256 and declared size only. Archive contents unverified.",
+      "access": "Public CC BY 4.0 file downloaded from the verified publisher endpoint. Local QC only.",
+      "published_archive": {
+        "doi": "10.17632/rv3kxfv47y.1",
+        "filename": "Real world data.7z",
+        "size": 511675277,
+        "sha256": "f0daf517dc40a084858a6bb6ee64cc91532374a5c99b616d96d58b6c369f6698",
+        "payload_verified": true
+      },
+      "integrity": "Archive length and SHA-256 matched publisher. File counts and checks below refer to tomato entries only.",
       "group_ids": null,
-      "duplicate_risk": "unresolved identity or source overlap",
+      "duplicate_risk": "Repeated plant or damage views unresolved. Preserve mixed labels.",
       "training_ready": false,
       "independent_ready": false,
-      "allowed_roles": []
+      "allowed_roles": [],
+      "verified_tomato_files": 106,
+      "tomato_qc": {
+        "files": 106,
+        "distinct_sha256": 106,
+        "decoded": 106,
+        "distinct_pixels": 106,
+        "candidate_families": 4,
+        "candidate_files": 10,
+        "multi_folder_families": 0,
+        "multi_folder_files": 0,
+        "folders": {
+          "Alternaria": {
+            "files": 20,
+            "with_camera_model": 15,
+            "different_model_tags": 3,
+            "with_timestamp": 15,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 20
+              },
+              "224": {
+                "pass": 20
+              }
+            }
+          },
+          "Alternaria+Leafminer": {
+            "files": 17,
+            "with_camera_model": 13,
+            "different_model_tags": 2,
+            "with_timestamp": 13,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 17
+              },
+              "224": {
+                "pass": 17
+              }
+            }
+          },
+          "Insect attack": {
+            "files": 3,
+            "with_camera_model": 0,
+            "different_model_tags": 0,
+            "with_timestamp": 0,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 3
+              },
+              "224": {
+                "pass": 3
+              }
+            }
+          },
+          "Leaf miner": {
+            "files": 65,
+            "with_camera_model": 44,
+            "different_model_tags": 3,
+            "with_timestamp": 44,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 65
+              },
+              "224": {
+                "pass": 65
+              }
+            }
+          },
+          "Physiological disorder": {
+            "files": 1,
+            "with_camera_model": 1,
+            "different_model_tags": 1,
+            "with_timestamp": 1,
+            "aspect_at_least_1_5": 0,
+            "input_checks": {
+              "160": {
+                "pass": 1
+              },
+              "224": {
+                "pass": 1
+              }
+            }
+          }
+        },
+        "verified_plant_groups": 0,
+        "training_authorized": false
+      }
     },
     {
       "domain": "crop",

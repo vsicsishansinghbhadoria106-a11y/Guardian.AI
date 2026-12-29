@@ -6,7 +6,7 @@ Effective 25 December 2026 · ₹0 · Offline CPU · [Source evidence](INDIA_DAT
 
 | Priority | Current India stage | Next evidence required |
 |---|---|---|
-| 1 Tomato | Dataset identified | Sikkim tomato-only counts, farm and plant keys, pathology review, independent natural-scene locations and matched controls |
+| 1 Tomato | Source archives verified, cohort pending | 82 Sikkim field and 106 Dapoli controlled files checked. Need linked farm and plant keys, pathology review, independent natural-scene locations and matched controls |
 | 2 Reptiles | Dataset identified, partial file checks | Complete licensed originals, expert taxonomy and many more contributors per species including lookalikes |
 | 3 Skin | Dataset identified, access pending | Verify DermaCon-IN access, consent, ethics, label version, patient and clinic links |
 | 4 Oral conditions | Dataset identified, historical pilot only | Verify CODE reuse rights, anonymized cross-study group keys and dental review. Keep camera views separate |
@@ -63,7 +63,7 @@ The [Rajasthan detection release](INDIA_DATASET_RESEARCH.md#rajasthan-field-benc
 
 The [additional reptile search](INDIA_DATASET_RESEARCH.md#additional-inaturalist-observations) increased the quality review set to 58 photos with 21 reported species. Keep the five newly represented taxa outside all studies. Resolve the pit viper determinations and seek independent observers for priority pairs. The 17 Western Ghats and Kolkata file links require separate rights and live-status review.
 
-Sikkim and Maharashtra now have verified publisher file listings. Actual downloads remain blocked. If access becomes available, check the [archive pins](training/india_mendeley.py) before cataloguing tomato frames. Obtain farm, session, plant and reviewer evidence separately.
+Sikkim and Maharashtra now have locally verified archives matching the [publisher pins](training/india_mendeley.py). Obtain farm, session, plant and reviewer evidence separately.
 
 ## Resolution comparison · 29 December 2026
 
@@ -78,3 +78,7 @@ The [synthetic CPU comparison](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2
 ## Paired validation implementation · 29 December 2026
 
 The [local comparison](training/india_crop_pair.py) uses the approved India engine for two resolutions on each of three matched training arms and both lightweight backbones. A real study needs a reviewed job, exact plan pin and explicit resolution comparison selection. No real job has been opened. Use the [protocol](ML_GUIDE.md#paired-indian-tomato-validation) before requesting a GPU. Independent evaluation stays locked.
+
+### Sikkim and Maharashtra intake
+
+[Checksum and image audits](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) are complete. Still blocked at group and label verification. Use Sikkim as the priority natural-background lead for source-backed reviews of early blight, late blight, controls and possible mimics. Dapoli is a controlled source with different labels. It cannot supply the missing natural independent farms. Keep development and any future independent source in different collections and states.

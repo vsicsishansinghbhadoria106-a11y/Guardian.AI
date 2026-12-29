@@ -43,3 +43,5 @@ The owner-approved [chatbot milestone](ASSISTANT_RESEARCH.md) covers seven core 
 The [paired tomato study](ML_GUIDE.md#paired-indian-tomato-validation) now has a local development entry point. No reviewed crop job or split exists. Four India notebooks remain readiness checks.
 
 The paired tomato report retains all photo metrics and adds [farm sensitivity](ML_GUIDE.md#farm-sensitivity-in-paired-tomato-reports). A synthetic case demonstrated a reversal from repeated views. No resolution or model was selected.
+
+Two [CC BY crop archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) are verified locally. The 82 Sikkim and 106 Dapoli tomato files are additional source audits, separate from the nine unlabelled GBIF observations. Farm and plant linkage remains unverified. No crop job, held-out evaluation or release authorized.

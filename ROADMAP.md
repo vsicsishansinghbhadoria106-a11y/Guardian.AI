@@ -50,7 +50,7 @@ Rehearse without internet on the laptop using authorized examples. Document limi
 
 ## Active sequence · India-only models
 
-[India model roadmap](INDIA_MODEL_ROADMAP.md) supersedes earlier training suggestions. First obtain tomato-only counts and group linkage from Sikkim and controlled-farm metadata from Maharashtra, then confirm distinct natural-scene sites. In parallel seek new reptile observers, audited clinical sites and patient overlap decisions. The next gate is data review. Complete the [offline assistant](ASSISTANT_RESEARCH.md) first, then return to the tomato scanner. Keep Colab training, independent tests and frontend development paused.
+[India model roadmap](INDIA_MODEL_ROADMAP.md) supersedes earlier training suggestions. Tomato file counts are verified. Seek group linkage from Sikkim and controlled-farm metadata from Maharashtra, then confirm distinct natural-scene sites. In parallel seek new reptile observers, audited clinical sites and patient overlap decisions. The next gate is data review. The [offline assistant](ASSISTANT_RESEARCH.md) milestone is complete. Continue with the tomato scanner. Keep Colab training, independent tests and frontend development paused.
 
 ## Automation milestone
 
@@ -74,4 +74,4 @@ The [chatbot development checks](ASSISTANT_RESEARCH.md#development-checks) now c
 
 The paired comparison is implemented behind the existing dataset review. Obtain natural field evidence for early blight, late blight, healthy and unsupported plants across distinct farms and capture groups. Keep previous field probes and the Rajasthan training-only audit separate.
 
-Exclude repackaged collections and growth stages from the tomato disease evidence. Prioritize checksummed Sikkim field photos and the controlled Maharashtra comparison.
+Exclude repackaged collections and growth stages from the tomato disease evidence. The Sikkim and Maharashtra archives now pass checksums. First recover source-backed farm, plant, capture and parent links plus independent review of the 41 Sikkim target-folder entries. Seek additional natural sites and unrelated controls before fitting.

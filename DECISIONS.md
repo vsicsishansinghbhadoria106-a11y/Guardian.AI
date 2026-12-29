@@ -80,3 +80,5 @@ Compare resolution within each architecture and source arm before selecting any 
 Use matching filenames and byte lengths to flag possible reused photographs during intake. Neither a matching pair nor a different pair proves byte identity or photographic independence. Require source, farm and plant records before any field comparison.
 
 Retain photo-weighted performance for the expected photo stream. Also compare equal contributions per plant and farm within each class and check leave-one-farm-out sensitivity. Investigate disagreements before choosing a resolution. Reject contradictory capture relationships before fitting.
+
+Sikkim folder labels cannot substitute for tomato pathology review. Do not treat the potato annotation sheet as evidence for tomato. Keep Dapoli Alternaria, mixed damage and leaf miner separate. No automatic mapping to early blight, healthy or generic unknown. Archive checks and quality passes establish neither plant independence nor diagnostic accuracy.

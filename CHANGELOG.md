@@ -91,3 +91,5 @@
 - Checked tomato catalogue overlap against the pinned historical PlantVillage index. Documented the TNAU count discrepancy and digital twin provenance risk.
 
 - Added equal-plant and equal-farm validation summaries, single-farm sensitivity checks and capture identity consistency checks to the paired tomato runner.
+
+- Added resumable publisher-verified crop acquisition, in-memory ZIP and 7z source checks, duplicate screening and aggregate input quality reports. No changes to the app.

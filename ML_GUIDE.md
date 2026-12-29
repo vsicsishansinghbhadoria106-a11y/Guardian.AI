@@ -228,3 +228,14 @@ The paired difference is 224 minus 160. The [comparison](training/india_crop_pai
 Use the `farm_sensitivity` section alongside the original photo-weighted metrics. Each metric array is ordered 160 then 224. Within each reference class the analysis gives equal weight to views of a plant, then equal weight to plants on the same farm, then equal weight to farms where the class occurs. Withheld supported photos count as missed, including quality failures. Unknowns use false acceptance. Report the lowest supported farm recall, highest unsupported farm acceptance, photo counts, plant counts, farm counts and largest farm share.
 
 The balanced macro recall averages the three supported recalls. Its delta is 224 minus 160. Drop each supported farm in turn from all its classes and recalculate the delta. The range shows whether the result depends on a single site. `opposite_directions` means the leave-one-farm-out deltas include both gains and losses. This range measures sensitivity to site composition. It has no confidence level. Review reversals before any model choice. Do not tune on the reserve. The paired entry point requires each plant and session to belong to one farm, each parent to one plant and session, and each farm to one state before fitting.
+
+### Local tomato archive audit
+
+Use the research environment, with an isolated `py7zr==1.1.5` for the Dapoli reader only. The two sources are CC BY 4.0. See [attribution, version pins and scope](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026). Allow 682,237,248 bytes for the original downloads plus temporary space. The ignored local catalogue directory contains the original archives. Never commit it.
+
+```powershell
+python -m training.india_crop_fetch all
+python -m training.india_tomato_qc all
+```
+
+The first command contacts the DOI and publisher, checks the CC BY 4.0 listing and pinned file details, then verifies or acquires each exact archive. Interrupted transfers retain their partial file. A resumed response must supply the expected range or match the entire saved prefix. A failed checksum cannot create the verified cache entry. Keep blocked files closed. The second command runs offline, verifies the cached archives again and reports aggregate file, image quality and overlap counts. Each command also accepts `sikkim` or `dapoli` individually. The reader streams one photo at a time. Exact duplicate checks use file and decoded RGB SHA-256, with dHash distance at most four for possible near duplicates. Frames larger than 16 megapixels stay out of pixel analysis. No plant IDs, split or model are generated.

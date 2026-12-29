@@ -34,7 +34,20 @@ class CropCatalogue(unittest.TestCase):
             row = next(item for item in data["datasets"] if item["id"] == name)
             self.assertEqual(row["published_archive"],
                              dict(doi=spec.doi, filename=spec.name, size=spec.size,
-                                  sha256=spec.sha256, payload_verified=False))
+                                  sha256=spec.sha256, payload_verified=True))
+            # Files are verified, independent original capture identities are not.
+            from training.india_tomato_qc import DAPOLI, FOLDERS
+            measured = row["tomato_qc"]
+            counts = FOLDERS if name == "sikkim" else DAPOLI
+            self.assertEqual(sum(counts.values()), row["verified_tomato_files"])
+            self.assertEqual(measured["files"], row["verified_tomato_files"])
+            self.assertEqual({k: v["files"] for k, v in measured["folders"].items()}, counts)
+            self.assertLessEqual(measured["distinct_pixels"], measured["decoded"])
+            self.assertLessEqual(measured["decoded"], measured["files"])
+            for values in measured["folders"].values():
+                for size in ("160", "224"):
+                    self.assertEqual(sum(values["input_checks"][size].values()), values["files"])
+            self.assertFalse(measured["training_authorized"] or measured["verified_plant_groups"])
             self.assertEqual(row["verified_originals"], 0)
             self.assertFalse(row["allowed_roles"])
 

@@ -160,3 +160,11 @@ Six synthetic tests covered matched settings, distinct resolutions, eligibility,
 After 3ff29be, verified the full TNAU metadata and a bounded Dindigul prefix. Found extensive historical catalogue overlap. Reviewed the GITAM and Rajasthan mirror rights. Added four held entries to the [inventory](training/india_inventory.json). No downloadable training cohort from these listings.
 
 Pushed 2550a07 after correcting a partial-page fixture and passing all 15 catalogue, inventory and publisher tests on both runtimes. The paired comparison now reports plant and farm sensitivity and checks capture consistency before fitting. Eight paired tests passed on Python 3.12 and 3.13. A real preflight stopped without fitting because no reviewed crop cohort is available.
+
+## Two tomato archives verified · 29 December 2026
+
+Pushed 2c15a84 for farm sensitivity. [The Sikkim and Dapoli audit](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) verified 682,237,248 bytes from the original CC BY 4.0 endpoints after the previous HTTP 403 responses. Windows tar reported unsupported LZMA. Used an isolated py7zr reader and streamed the verified 7z archive in memory. The resumable fetcher rechecked both live listings and existing files. No dataset, private identifiers, image manifests or model binaries committed.
+
+The Python 3.12 source summaries and repeat under 3.13 agree. 82 Sikkim and 106 Dapoli tomato files decoded. Ten Dapoli files form four possible near-duplicate families. No duplicate families across collections. Zero verified independent plants. The next data requirement is expert review and farm, plant, session and parent evidence for the 41 Sikkim target-folder files plus additional independent Indian fields. No eligible fit, test access or app release.
+
+Full discovery passed 211 tests on Python 3.12.4 and 211 on 3.13.13 with zero failures or skips. Both dependency checks passed. The Sikkim publisher explicitly disclaims verified plant-level independent partitions. The private archives remain ignored by Git.
