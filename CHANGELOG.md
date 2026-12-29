@@ -83,3 +83,5 @@
 - Prioritized suspected bites, breathing or swallowing difficulty and severe bleeding before routine education. Added multilingual emergency and follow-up regression cases.
 
 - Added 14 multilingual lessons, context-specific tomato referrals, offline reference lookup, spelling recovery and 588 authored development prompts. Added repeatable CPU and memory checks.
+
+- Tested the distinction between routine brushing guidance and tooth pain requiring dental review, including translated emergency follow-up.
