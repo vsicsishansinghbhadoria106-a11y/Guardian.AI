@@ -231,3 +231,5 @@ See the [new Indian observations](INDIA_DATASET_RESEARCH.md#indian-tomato-observ
 The [28 December India update](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) reconciles ICVDD counts with its full paper and adds eight more licensed wildlife originals. DermaCon-IN and CODE now have documented collection regions. Neither is authorized for local clinical acquisition. The [separate Rajasthan detection archive](INDIA_DATASET_RESEARCH.md#rajasthan-field-benchmark) passed its publisher checksum. Its restricted research terms do not cover other Tomato-Village copies.
 
 The [additional reptile catalogues](INDIA_DATASET_RESEARCH.md#additional-occurrence-catalogues) account for 306 observations. None supplied images to the study. A separate iNaturalist check verified nine more originals for quality review.
+
+The [Mendeley follow-up](INDIA_DATASET_RESEARCH.md#indian-tomato-catalogue-recheck--29-december-2026) records publisher file digests for Sikkim and Maharashtra. Three further leads lack the required field provenance, class evidence or photo rights.

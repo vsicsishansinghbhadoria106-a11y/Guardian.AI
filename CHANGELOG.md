@@ -65,3 +65,7 @@
 - Added an aggregate IBP record and photo rights audit, and a separate noncommercial source and split audit for the Rajasthan Tomato-Village-OD release. Verified the archive and reconciled all 1,244 training frames across two annotation formats.
 
 - Checked 13 further reptile taxa and 306 observations in seven additional catalogues. Added nine licensed originals to the private quality review. No training or release change.
+
+## 29 December 2026
+
+- Verified version-specific Mendeley metadata and file pins for two Indian crop leads. Added offline byte verification and checks for stale inventory totals. Recorded three further tomato leads.

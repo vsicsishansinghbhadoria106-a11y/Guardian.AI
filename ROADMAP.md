@@ -61,3 +61,5 @@ Four separate India notebooks and an automated development engine are in place. 
 The ICVDD catalogue discrepancy is accounted for in healthy okra. The matched India source probe now needs approved original tomato images from distinct farms with overlapping cameras and verified late blight. Expand wildlife beyond the current contributor pool. Review [DermaCon-IN and CODE](INDIA_DATASET_RESEARCH.md#clinical-sources) permissions and clinical grouping evidence. No owner GPU session is needed.
 
 The [follow-up reptile search](INDIA_DATASET_RESEARCH.md#additional-inaturalist-observations) reached 58 quality-review photographs. Next check pit viper taxonomy and independent contributor sources. Require verified live status before adding any observation from the additional institutional catalogues.
+
+The crop intake now distinguishes published digests from actual verified archives. Resolve legitimate file access and obtain the missing group evidence before proposing a split.

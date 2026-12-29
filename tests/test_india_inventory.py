@@ -81,6 +81,18 @@ class IndiaInventory(unittest.TestCase):
         self.assertEqual(flow["kept"], new["verified_originals"])
         self.assertEqual(new["verified_independent_groups"], 0)
 
+    def test_current_document_counts_follow_private_qc_inventory(self):
+        rows = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))["datasets"]
+        wildlife = sum(r["verified_originals"] for r in rows
+                       if r["domain"] == "reptile" and r["license"] == "GBIF")
+        tomato = next(r["verified_originals"] for r in rows if r["id"] == "gbif-tomato-observations")
+        intro = Path("INDIA_DATASET_RESEARCH.md").read_text(encoding="utf8").split("## Tomato leaves")[0]
+        context = Path("PROJECT_CONTEXT.md").read_text(encoding="utf8").split("## India automation status")[-1]
+        self.assertIn(f"{wildlife} reptile and {tomato} tomato observations", intro)
+        self.assertIn(f"inventory records {len(rows)} sources", intro)
+        self.assertIn(f"{len(rows)} review entries", context)
+        self.assertIn(f"{wildlife} wildlife and {tomato} tomato observations", context)
+
     def test_inventory_never_grants_access(self):
         inventory = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
         records = inventory["datasets"]

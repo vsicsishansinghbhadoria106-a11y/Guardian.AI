@@ -56,3 +56,7 @@ Use only reviewed crop training frames for the India source diagnostic. Match wi
 Keep Tomato-Village-OD limited to noncommercial provenance analysis of the authorized Zenodo release. Treat its partitions as previously published. Perceptual families and timing evidence cannot certify plant identity. Keep IBP occurrence licences separate from image rights. Missing fields remain unresolved even after a filtered query.
 
 Keep additional Indian wildlife catalogue matches in metadata review when the living status, observer or media credits are missing. Review names against the accepted species key and GBIF lineage. Record identifiers do not substitute for individual animal or sequence evidence.
+
+## 29 December 2026 · File and dataset evidence
+
+Keep publisher file digests separate from verified local content. Require an exact source recheck before reporting a local archive match. Never assume a licence for a paper, label file or metadata table extends to the photographs.
