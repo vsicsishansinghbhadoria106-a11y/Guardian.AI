@@ -1,10 +1,10 @@
 # Indian datasets for Guardian.AI
 
-28 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
+29 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
 
-No reviewed Indian study can start fitting today. We verified files for **58 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
+No reviewed Indian study can start fitting today. We verified files for **64 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 45 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 46 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -245,3 +245,21 @@ Both catalogue licences are [CC BY 4.0](https://creativecommons.org/licenses/by/
 - [Tiwari and Salgude, D59India](https://www.kaggle.com/datasets/kanishkasalgude/d59india) report 40,238 processed JPGs, 59 classes, 12 crops, about 18,000 augmentation markers, 2,514 files sharing bytes and 47 conflicting wheat labels. The listing is 1,000,088,240 bytes. The authors' CC BY grant applies to compiler metadata. The photographs retain different source terms, including PlantVillage-style material. No verified count of Indian originals or plants. No download.
 
 The [Rajasthan geometry audit](FIELD_RESULTS.md#rajasthan-annotation-scale--29-december-2026) reports training box scale and intersections. Forty-six of the 92 late-blight frames have overlapping annotations for different conditions. Keep the existing noncommercial restrictions.
+
+## Wildlife contributor review · 29 December 2026
+
+[GBIF iNaturalist](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) supplied records for 19 additional accepted species names. The search checked 785 Indian records. Of 97 passing the metadata screen, 91 shared contributors with the earlier holdings or earlier selections in this intake. The six remaining original JPEGs passed licence, record, decode and duplicate checks. All six records and photos are CC BY 4.0. Original size was 9,012,099 bytes in memory. The six private quality copies total 747,584 bytes. There were two records each from Tamil Nadu and Uttarakhand, one each from Karnataka and Kerala.
+
+| Reported species | GBIF species key | Photos |
+|---|---:|---:|
+| Ahaetulla borealis | 10893621 | 1 |
+| Ahaetulla isabellina | 10797449 | 1 |
+| Calliophis nigrescens | 5227092 | 1 |
+| Laudakia tuberculata | 2465514 | 2 |
+| Ophisops leschenaultii | 2469722 | 1 |
+
+The eight intake folders now account for 64 photos, 26 species names and 16 states or union territories. A total of 94,597,620 original bytes passed through the research checks at intake. There are 52 CC BY 4.0 and 12 CC0 photos. The offline [coverage check](training/india_wildlife_coverage.py) matched every retained QC copy against its expected batch, including group and fingerprint checks against historical collections. There are 47 individual original-file hash and size records. The initial 17 originals have a single aggregate hash and byte count. These records are separate from the retained medium images.
+
+Eleven species have only one image. Fourteen species appear in only one state or union territory, seven in two, three in three, one in five and one in ten. The most numerous species are Fowlea piscator (15) and Ptyas mucosa (8). Three Bungarus caeruleus and one Lycodon aulicus do not allow a reliable comparison. Prioritize new independent observers of existing species over adding more singletons. Do not infer abundance, safety or the number of individual animals from these observations.
+
+A separate live recheck on 29 December repeated the licence and observation checks on the initial 17 and compared original bytes with the batch evidence. All 17 passed, totalling 28,253,481 bytes and matching the earlier SHA-256 over the sorted original digests. This is a repeat of the first intake and adds zero observations. The other 47 were checked against stored receipts locally, including the six originals first fetched this session.

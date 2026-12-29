@@ -214,3 +214,5 @@ The local [clinical linkage audit](training/india_clinical_audit.py) checks for 
 No new classifier training, patient evaluation or independent scores. The [source review](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) now covers 49 wildlife QC originals. They remain outside every training and test split. Skin and oral audit changes were tested with synthetic pseudonyms. Neither clinical source contributed photographs.
 
 [Follow-up intake](INDIA_DATASET_RESEARCH.md#additional-inaturalist-observations) increased the wildlife QC total from 49 to 58, with nine newly verified originals from five additional species. No classifier outputs were generated.
+
+On 29 December the reptile review reached 64 photos. A separate verification repeated the initial 17 original checks without adding them a second time. No training, scoring or independent evaluation. See the [coverage limitations](INDIA_DATASET_RESEARCH.md#wildlife-contributor-review--29-december-2026).

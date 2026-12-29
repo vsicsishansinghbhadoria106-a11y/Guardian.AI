@@ -63,3 +63,5 @@ The ICVDD catalogue discrepancy is accounted for in healthy okra. The matched In
 The [follow-up reptile search](INDIA_DATASET_RESEARCH.md#additional-inaturalist-observations) reached 58 quality-review photographs. Next check pit viper taxonomy and independent contributor sources. Require verified live status before adding any observation from the additional institutional catalogues.
 
 The crop intake now distinguishes published digests from actual verified archives. Resolve legitimate file access and obtain the missing group evidence before proposing a split.
+
+Wildlife QC now covers 64 observations across 26 reported species. Target new contributors for underrepresented pairs. The live recheck of the first 17 did not change the count.

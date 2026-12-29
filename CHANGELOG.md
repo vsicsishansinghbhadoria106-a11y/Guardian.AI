@@ -71,3 +71,5 @@
 - Verified version-specific Mendeley metadata and file pins for two Indian crop leads. Added offline byte verification and checks for stale inventory totals. Recorded three further tomato leads.
 
 - Added a training-only tomato annotation audit for duplicate boxes, overlap and four input resolutions.
+
+- Verified six additional reptile photos, expanded the list by 19 candidate taxa and added offline coverage checks against batch digests.

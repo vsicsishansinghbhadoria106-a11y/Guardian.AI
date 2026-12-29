@@ -29,6 +29,28 @@ ADDITIONAL = {
     "Cnemaspis mysoriensis": 7660527,
     "Cnemaspis palanica": 11642676,
 }
+EXTENDED_SEARCH = {
+    "Ahaetulla borealis": 10893621,
+    "Ahaetulla isabellina": 10797449,
+    "Craspedocephalus macrolepis": 11910812,
+    "Atretium schistosum": 8955972,
+    "Calliophis nigrescens": 5227092,
+    "Laudakia tuberculata": 2465514,
+    "Hemidactylus reticulatus": 5959890,
+    "Eutropis macularia": 2460871,
+    "Hemidactylus whitakeri": 9336048,
+    "Cnemaspis littoralis": 2446074,
+    "Riopa punctata": 5816315,
+    "Hemidactylus triedrus": 5959884,
+    "Calodactylodes aureus": 2446578,
+    "Salea anamallayana": 2466589,
+    "Ophisops leschenaultii": 2469722,
+    "Gekko gecko": 2447367,
+    "Calotes grandisquamis": 2465915,
+    "Cnemaspis flavigularis": 11895927,
+    "Sitana spinaecephalus": 9448317,
+}
+ADDITIONAL.update(EXTENDED_SEARCH)
 SQUAMATA = 11592253
 
 TAXA = ("Naja naja", "Bungarus caeruleus", "Daboia russelii", "Echis carinatus",

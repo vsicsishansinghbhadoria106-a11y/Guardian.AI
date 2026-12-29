@@ -60,3 +60,5 @@ Keep additional Indian wildlife catalogue matches in metadata review when the li
 ## 29 December 2026 · File and dataset evidence
 
 Keep publisher file digests separate from verified local content. Require an exact source recheck before reporting a local archive match. Never assume a licence for a paper, label file or metadata table extends to the photographs.
+
+Separate aggregate evidence for a whole download batch from individual original-file digests. Private quality renditions can verify the retained bytes and assist duplicate checks. Only the original payloads can reproduce the original checksums.

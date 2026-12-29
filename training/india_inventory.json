@@ -296,6 +296,7 @@
         "CC0-1.0": 5
       },
       "original_bytes": 28253481,
+      "medium_snapshot_sha256": "e8fc5a52de2d26cd0197057e1776d2ce13ffd4d5d896b6c747cd4bbe6d5b839f",
       "original_snapshot_sha256": "4d90efd34438775cefd861816f458d4180090a8a9e84497406106d8aad81703a"
     },
     {
@@ -943,6 +944,7 @@
         "CC0-1.0": 3
       },
       "original_bytes": 35417634,
+      "medium_snapshot_sha256": "d8123e71261c5073139e64318501311762d977aa8cc823b223c6fd9d2f14e9cd",
       "original_snapshot_sha256": "fa4edb70341c58d9248e3031204b3532172a9ffdd63be281aaaaa15d253c81b3"
     },
     {
@@ -1226,6 +1228,7 @@
         "CC0-1.0": 3
       },
       "original_bytes": 8643231,
+      "medium_snapshot_sha256": "a212720a4db270c945a2cf1030fc292398f3d7062a67879ef032a6668bb6f9a8",
       "original_snapshot_sha256": "8389685c3be9be428b0538aa7fdbd308504810cca080dff45bf24bebe975c317",
       "flow": {
         "reviewed": 2475,
@@ -1285,6 +1288,7 @@
         "CC0-1.0": 2
       },
       "original_bytes": 13271175,
+      "medium_snapshot_sha256": "02c209a4d7aac3e1eadcf398b9450ca992bd6a2e7ba4ed2c31313175fefd233c",
       "original_snapshot_sha256": "e2a9fe82cb14e6b1c96ab021402503210402f27d3b2e6cfa3a8f80dc361afe34",
       "flow": {
         "reviewed": 1264,
@@ -1643,6 +1647,65 @@
       "allowed_roles": [],
       "bytes": 1000088240,
       "processed_files": 40238
+    },
+    {
+      "domain": "reptile",
+      "id": "gbif-additional",
+      "name": "Additional Indian iNaturalist snake and lizard search",
+      "publisher": "iNaturalist via GBIF",
+      "url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "doi": null,
+      "country": "IN",
+      "region": "Four states",
+      "license": "GBIF",
+      "decision": "QC only",
+      "blocker": "Incomplete species breadth, unresolved sequence links, aliases and expert adjudication.",
+      "reported_photos": null,
+      "verified_originals": 6,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": {
+        "Ahaetulla borealis": 1,
+        "Ahaetulla isabellina": 1,
+        "Calliophis nigrescens": 1,
+        "Laudakia tuberculata": 2,
+        "Ophisops leschenaultii": 1
+      },
+      "annotation": "community research grade, GBIF accepted species keys",
+      "expert": null,
+      "camera": null,
+      "environment": "wild and alive",
+      "access": "Six originals streamed for quality review. Private QC copies and credits only.",
+      "integrity": "Live records checked, original hashes and derivative hashes recorded at intake. Medium QC copies retained locally.",
+      "group_ids": "Six distinct observations, observer groups, creators and accounts. No established individual animal identities.",
+      "duplicate_risk": "excluded records, names, exact pixels and near copies against three historical pools, aliases unresolved",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "verified_copies": 6,
+      "bytes": 747584,
+      "states": {
+        "Tamil Nadu": 2,
+        "Uttarakhand": 2,
+        "Karnataka": 1,
+        "Kerala": 1
+      },
+      "media_licenses": {
+        "CC-BY-4.0": 6
+      },
+      "record_licenses": {
+        "CC-BY-4.0": 6
+      },
+      "original_bytes": 9012099,
+      "original_snapshot_sha256": "2588388d3a1ab2743e73d397f402bf83d8f812c3fcfdf865d567304fd8323e28",
+      "flow": {
+        "reviewed": 785,
+        "metadata_pass": 97,
+        "known_record_or_photo": 0,
+        "contributor_overlap": 91,
+        "kept": 6
+      },
+      "medium_snapshot_sha256": "a0a9062f6350b9bcdc48a32f6cfb57f2db3ce5ffb717d21131a4c5e91c9b3f02"
     }
   ]
 }
