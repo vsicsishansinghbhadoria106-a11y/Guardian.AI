@@ -66,3 +66,5 @@ Separate aggregate evidence for a whole download batch from individual original-
 Group the two CODE releases together as an exposure risk. A catalogue-level checksum can flag potential reuse without proving or disproving patient identity. For both clinical domains, flag possible image matches assigned to different patients for local review. Hash similarities can occur by chance. Never silently merge patient identities.
 
 Validate each new India FP32 graph before calculating the bundle hash. Reuse the [existing graph check](training/field_eval.py) for known disconnected normalization constants. Abort on any connected extra input. Preserve one FP32 image input, validation-set parity checks and the existing production contract.
+
+Retain FP32 and both input sizes for a future matched tomato comparison. The [measured CPU cost](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) alone gives no reason to trade away image detail or introduce quantization. Require field validation and separate candidate measurements before changing defaults.

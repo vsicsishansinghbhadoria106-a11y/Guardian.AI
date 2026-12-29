@@ -169,10 +169,10 @@ These four pinned notebooks are executable **eligibility checks** right now. No 
 
 | Scanner | Pinned Colab notebook | What prevents training today |
 |---|---|---|
-| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/df559fd70a030fc866ceaafa08ed789b39f668e8/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
-| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/df559fd70a030fc866ceaafa08ed789b39f668e8/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
-| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/df559fd70a030fc866ceaafa08ed789b39f668e8/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
-| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/df559fd70a030fc866ceaafa08ed789b39f668e8/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
+| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
+| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
+| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
+| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
 
 After a source and split are approved, the intended public research workflow is **open the reviewed link → select a free T4 if available → Run all**. An approved study checks the archive, verifies content and assignment, and uses the automatically available device. CPU runs take longer. Do not purchase compute. Public nonclinical jobs can resume from feature chunks and per-epoch optimizer checkpoints in a surviving runtime. A discarded runtime loses temporary files. There is no Drive mount. The local clinical engine retains aggregate results only and disallows even a reviewed clinical job in Colab in this revision. Never put patient images into these notebooks.
 
@@ -206,3 +206,9 @@ For a local metadata-only scale check run `python -m training.india_tomato_geome
 Run `python -m training.india_wildlife_coverage` in the private research checkout to verify the eight published intake summaries against existing local QC copies and aggregate hashes without network access. The first 17 original receipts exist only in aggregate. The tool cannot reproduce their original hash from smaller copies. The report separates the other 47 individual receipts. Use it to find coverage gaps before a new search. Do not treat a QC observation as an independent animal.
 
 Use `python -m training.india_code_versions` to compare only the public JSON metadata for CODE v4 and v5. The script refuses redirects and non-JSON responses. Declared file overlaps require custodian review. It does not read clinical files or authorize use. The local linkage audit flags shared perceptual families across patients even in one role. Never share a linkage ledger.
+
+### Offline resolution benchmark · 29 December 2026
+
+Run `python -m training.india_size_bench` in the existing local **training** environment with psutil. It requires the two reviewed generic ImageNet weight files under `$KERAS_HOME/models` (default `.local/keras/models`). See the [filenames and SHA-256 pins](training/india_size_bench.py). A missing or mismatched file stops export. The script requires no downloads, real images, training or GPU. It creates temporary Keras and ONNX files and runs one CPU worker per configuration. It prints aggregate JSON rows and discards the temporary files on normal exit. A graph, parity or child-process failure stops the comparison. Use only a complete set of eight rows.
+
+The [target laptop results](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) measure one synthetic image. Repeat on permitted, representative inputs before any model decision.

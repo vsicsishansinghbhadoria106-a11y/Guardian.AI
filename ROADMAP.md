@@ -67,3 +67,5 @@ The crop intake now distinguishes published digests from actual verified archive
 Wildlife QC now covers 64 observations across 26 reported species. Target new contributors for underrepresented pairs. The live recheck of the first 17 did not change the count.
 
 Keep IEEE DataPort subscriber files closed. Verify patient and site linkage across CODE versions and related research. Never nominate the earlier release as an independent cohort.
+
+Both 160 and 224 px are feasible for a [development comparison on the laptop](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026). Obtain pathology-reviewed tomato photos from distinct farms with plant and session identifiers before fitting either resolution.

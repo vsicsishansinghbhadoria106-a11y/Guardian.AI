@@ -218,3 +218,24 @@ No new classifier training, patient evaluation or independent scores. The [sourc
 On 29 December the reptile review reached 64 photos. A separate verification repeated the initial 17 original checks without adding them a second time. No training, scoring or independent evaluation. See the [coverage limitations](INDIA_DATASET_RESEARCH.md#wildlife-contributor-review--29-december-2026).
 
 The [CODE publication comparison](INDIA_DATASET_RESEARCH.md#oral-release-overlap-and-clinical-privacy) found four matching file declarations. There is no new verified patient count, independent assessment or clinical classifier result.
+
+## Synthetic CPU sizing · 29 December 2026
+
+[Reproduction script](training/india_size_bench.py). Local engineering test on the target Windows 10 Home laptop with AMD A4-7210, 8 GB installed, about 6.91 GiB OS-visible. Python 3.12.4, NumPy 2.4.6, Pillow 12.2.0, psutil 7.1.3, Keras 3.14.1, TensorFlow 2.20.0, tf2onnx 1.17.0, ONNX 1.19.1, opset 17, ONNX Runtime 1.23.2. Local NumPy differs from the notebook pin (2.2.6). Single active FP32 graph per worker. The script uses the local generic ImageNet weights pinned by digest and seeded synthetic four-output heads. No task-specific training, user images, clinical inputs, protected tests, release candidates or model installation. These ImageNet weights have no India-only provenance.
+
+Each worker receives the same deterministic 1280 × 960 synthetic JPEG held in memory. The end-to-end timing includes decoding, orientation, RGB conversion, bilinear resize, brightness and contrast checks, validated ONNX inference and decision processing. It excludes file upload, camera UI, application startup and report rendering. Runtime-only timing includes the ONNX call and input/output validation. Initialization includes reading and hashing the temporary ONNX, session creation and first end-to-end run after imports. New process per row, no OS disk-cache flush. Each row has 10 additional warm-ups and 100 warm measurements. Peak increase in resident memory is sampled every 10 ms against the pre-load worker baseline and can miss short peaks.
+
+| Backbone | Pixels | Threads | Graph MiB | Init + first ms | End-to-end median / p95 ms | Runtime median / p95 ms | Peak increase MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MobileNetV3Small | 160 | 1 | 3.59 | 2689.18 | 72.36 / 98.55 | 14.09 / 16.48 | 31.04 |
+| MobileNetV3Small | 160 | 2 | 3.59 | 376.88 | 69.38 / 74.52 | 11.39 / 13.47 | 31.91 |
+| MobileNetV3Small | 224 | 1 | 3.59 | 313.73 | 93.66 / 126.5 | 27.59 / 43.3 | 32.57 |
+| MobileNetV3Small | 224 | 2 | 3.59 | 387.41 | 81.52 / 96.82 | 19.34 / 25.78 | 32.21 |
+| EfficientNetB0 | 160 | 1 | 15.33 | 690.51 | 151.78 / 162.87 | 94.18 / 101.97 | 60.05 |
+| EfficientNetB0 | 160 | 2 | 15.33 | 618.57 | 120.98 / 163.99 | 62.13 / 92.87 | 59.83 |
+| EfficientNetB0 | 224 | 1 | 15.33 | 919.72 | 250.06 / 283.46 | 187.98 / 222.46 | 57.6 |
+| EfficientNetB0 | 224 | 2 | 15.33 | 690.24 | 177.56 / 191.84 | 116.87 / 130.86 | 57.55 |
+
+The first attempt stopped at EfficientNetB0 when the CPU runtime detected two extra normalization inputs. Both were disconnected after constant folding. The table uses only the complete repeat with [checked export](training/india_runner.py). Keras loads its generic MobileNetV3Small 224 weights even for the 160 graph. The maximum absolute FP32 logit error against Keras across all eight checks was 4.77 × 10⁻⁷ (rounded). Each check used the same single synthetic image and both paths made the same synthetic decision.
+
+At two threads, changing from 160 to 224 px added 12.14 ms to the warm median for MobileNetV3Small and 56.58 ms for EfficientNetB0. Both 224 px configurations warrant a [matched field comparison](INDIA_MODEL_ROADMAP.md#resolution-comparison--29-december-2026). The measured graph sizes, sampled memory increases and warm times were inside the proposed [engineering budgets](MODEL_ACCEPTANCE_CRITERIA.md#offline-gate) in this run. Initialization varied widely, with 2.69 s for the first configuration. File caching, execution order, temperature, camera resolution and other applications can change the timings. Recheck every trained export with representative permitted inputs. No model accuracy, generalization, calibration or release decision follows from this test.

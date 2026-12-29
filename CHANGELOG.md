@@ -77,3 +77,5 @@
 - Added a metadata-only CODE version comparison, clinical fingerprint consistency checks and a restriction record for Maharashtra field masks.
 
 - Fixed the India EfficientNetB0 export path for disconnected normalization inputs. Kept strict rejection of unexpected or connected auxiliary inputs. Regenerated the four India research notebooks.
+
+- Benchmarked MobileNetV3Small and EfficientNetB0 FP32 on the target CPU with synthetic inputs, two image sizes and one or two threads. Recorded initialization time, warm latency, sampled memory and export parity.
