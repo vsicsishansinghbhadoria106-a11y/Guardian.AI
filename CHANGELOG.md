@@ -75,3 +75,5 @@
 - Verified six additional reptile photos, expanded the list by 19 candidate taxa and added offline coverage checks against batch digests.
 
 - Added a metadata-only CODE version comparison, clinical fingerprint consistency checks and a restriction record for Maharashtra field masks.
+
+- Fixed the India EfficientNetB0 export path for disconnected normalization inputs. Kept strict rejection of unexpected or connected auxiliary inputs. Regenerated the four India research notebooks.

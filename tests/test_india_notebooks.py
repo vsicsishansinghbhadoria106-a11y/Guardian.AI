@@ -37,6 +37,9 @@ class IndiaNotebooks(unittest.TestCase):
                                 continue
                             source = source.replace("Path('/content/guardian_india')", "Path("+repr(tmp)+")")
                             exec(compile(source, domain, "exec"), env)
+                    check = (Path(tmp)/domain/"training"/"field_eval.py").read_text(encoding="utf8")
+                    self.assertEqual(check.strip(), nb.graph_check())
+                    self.assertNotIn("independent_once", check)
                     self.assertFalse(env["completed"])
                     self.assertFalse(env["OPEN_LOCK"])
                     self.assertEqual(env["DOMAIN"], domain)

@@ -1,4 +1,5 @@
 """Generate four self-contained India research notebooks. No automatic permissions."""
+import ast
 import json
 from pathlib import Path
 
@@ -109,6 +110,14 @@ PLOTS = """if completed:
     files.download(str(archive))"""
 
 
+def graph_check():
+    """Embed the existing self-contained check without historical evaluation entry points."""
+    text = (ROOT/"training/field_eval.py").read_text(encoding="utf8")
+    check, = (n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef)
+              and n.name == "finalize_graph")
+    return ast.get_source_segment(text, check)
+
+
 def build(domain):
     cells = []
 
@@ -137,6 +146,7 @@ When authorized, the research pipeline uses the isolated Python environment, a v
     add("## Embedded project source\nOnly the India job entry point is executed.", "markdown")
     for name in CODE:
         add("%%writefile "+name+"\n"+(ROOT/name).read_text(encoding="utf8"))
+    add("%%writefile training/field_eval.py\n"+graph_check())
     for title, code in (("Source permission and privacy checks", PREFLIGHT),
                         ("Isolated environment and device detection", ENV),
                         ("Prepare data, train and verify FP32", TRAIN),

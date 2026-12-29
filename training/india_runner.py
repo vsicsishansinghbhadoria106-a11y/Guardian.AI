@@ -25,12 +25,22 @@ def package(domain, result, bundle, target, allow_model=False):
             raise ValueError("Result package verification failed")
 
 
+def export_fp32(base, params, cfg, bundle):
+    """Check fresh graphs before hashing, parity tests or packaging."""
+    from .export import write_float
+    from .field_eval import finalize_graph
+
+    forward = write_float(base, params, cfg, bundle)
+    finalize_graph(bundle/"model.onnx")
+    return forward
+
+
 def train_one(plan, root, cfg, selected, arm, architecture, folder):
     import numpy as np
     from guardian_ml.metrics import calibrate
     from guardian_ml.runtime import cpu_session, image_contract, run_logits, probabilities, decide
     from .data import split_hash
-    from .export import write_float, tensor
+    from .export import tensor
     from .fit import encoder, features, fit_head, dump
     from .india_policy import audit
     from .india_evaluation import validation_report, check_candidates
@@ -50,7 +60,7 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
     temp = calibration["temperature"]
     with TemporaryDirectory(dir=folder) as tmp:
         bundle = Path(tmp)
-        forward = write_float(base, dict(kernel=kernel, bias=bias), cfg, bundle)
+        forward = export_fp32(base, dict(kernel=kernel, bias=bias), cfg, bundle)
         dump(bundle/"labels.json", list(cfg.labels))
         model = (bundle/"model.onnx").read_bytes()
         meta = dict(schema=1, status="candidate", version="0.1.0", domain=cfg.domain, size=cfg.size,

@@ -34,3 +34,38 @@ class ExportPorts(TestCase):
                     with self.assertRaises(ValueError):
                         finalize_graph(path)
                     self.assertEqual(before, path.read_bytes())
+
+    def test_embedded_checker_is_self_contained(self):
+        import onnx
+        from training.build_india_notebooks import graph_check
+        module = {}
+        exec(graph_check(), module)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"model.onnx"
+            onnx.save(self.graph("model/normalization_1/Sub/y:0"), path)
+            module["finalize_graph"](path)
+            self.assertEqual([v.name for v in onnx.load(path).graph.input], ["rgb"])
+            onnx.save(self.graph("model/normalization_1/Sqrt/x:0", used=True), path)
+            with self.assertRaisesRegex(ValueError, "connected auxiliary"):
+                module["finalize_graph"](path)
+
+    def test_india_export_validates_graph_before_returning(self):
+        from unittest.mock import patch
+        import onnx
+        from training.india_runner import export_fp32
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/"model.onnx"
+            name = "model_1/normalization_1/Sub/y:0"
+            reference = object()
+
+            def write(base, params, cfg, bundle):
+                onnx.save(self.graph(name, used=base), bundle/"model.onnx")
+                return reference
+
+            with patch("training.export.write_float", side_effect=write):
+                self.assertIs(export_fp32(False, {}, None, root), reference)
+                self.assertEqual([v.name for v in onnx.load(path).graph.input], ["rgb"])
+                with self.assertRaisesRegex(ValueError, "connected auxiliary"):
+                    export_fp32(True, {}, None, root)
