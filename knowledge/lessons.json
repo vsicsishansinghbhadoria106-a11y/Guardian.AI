@@ -3,7 +3,7 @@
     "topic": "oral",
     "concepts": [
       "rinse rinsing wash gargle कुल्ला kulla kullaah dhona",
-      "toothpaste fluoride brushing brush teeth tooth फ्लोराइड ब्रश टूथपेस्ट दांत दाँत daant dant paste"
+      "toothpaste fluoride brushing brush teeth tooth फ्लोराइड ब्रश टूथपेस्ट दांत दाँत daant dant paste पेस्ट"
     ],
     "roman": "kulla kullaah dhona",
     "source": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
@@ -66,7 +66,7 @@
     "topic": "reptile",
     "concepts": [
       "near nearer closer close catch hold touch handle handling approach पकड़ पकड़ना पास छू छूना pakad pakdu paas chhu",
-      "snake snakes reptile lizard gecko cobra krait साँप सांप छिपकली saap saanp chipkali"
+      "snake snakes reptile lizard gecko cobra krait साँप सांप छिपकली saap saanp chipkali कोबरा करैत"
     ],
     "roman": "pakad pakdu paas chhu",
     "source": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
@@ -81,6 +81,318 @@
     "hinglish": [
       "Door rahein. Photo ke liye paas na jaayein aur jaanwar ko pakadne ki koshish na karein. Photo se safety confirm nahi hoti.",
       "Door se local wildlife expert se sampark karein. Kaatne ka shak ho to turant emergency medical help lein."
+    ]
+  },
+  "duration": {
+    "topic": "oral",
+    "concepts": [
+      "often long minutes minute duration times frequency twice कब बार मिनट देर समय कितनी kitni kitna der baar samay when time kab",
+      "brush brushes brushing toothbrush teeth ब्रश दाँत दांत daant dant"
+    ],
+    "roman": "der baar samay kitna kitni",
+    "source": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
+    "en": [
+      "Brush for about two minutes twice daily with fluoride toothpaste, including just before bed.",
+      "Clean the inside, outside and chewing surfaces. Spit out excess paste without rinsing immediately."
+    ],
+    "hi": [
+      "फ़्लोराइड वाले टूथपेस्ट से दिन में दो बार लगभग दो मिनट ब्रश करें। एक बार रात को सोने से ठीक पहले करें।",
+      "दाँतों की अंदर, बाहर और चबाने वाली सतहें साफ़ करें। बचा पेस्ट थूक दें और तुरंत कुल्ला न करें।"
+    ],
+    "hinglish": [
+      "Fluoride toothpaste se din mein do baar lagbhag do minute brush karein. Ek baar raat ko sone se theek pehle karein.",
+      "Andar, bahar aur chabaane wali surfaces saaf karein. Extra paste thook dein aur turant kulla na karein."
+    ]
+  },
+  "gum_bleeding": {
+    "topic": "oral",
+    "concepts": [
+      "bleed bleeding bleeds bled blood swollen sore खून ख़ून रक्त सूजन दर्द khoon khun sujan dard",
+      "gums gum मसूड़ा मसूड़े मसूड़ों मसूड़ों masude masudon masoodon masooday masooda"
+    ],
+    "roman": "masooday dard",
+    "source": "https://www.nhs.uk/conditions/gum-disease/",
+    "en": [
+      "If your gums bleed when you brush or eat, arrange a dental check. A chat cannot tell what caused the bleeding.",
+      "Tell the dentist when it started, what triggers it and whether your gums are swollen or sore. If bleeding is heavy or will not stop, get emergency help now."
+    ],
+    "hi": [
+      "ब्रश करते या खाते समय मसूड़ों से खून आता है तो दंत चिकित्सक से जाँच करवाएँ। चैट से कारण तय नहीं हो सकता।",
+      "बताएँ कि खून कब से और किस समय आता है और दर्द या सूजन है या नहीं। बहुत खून आ रहा है या रुक नहीं रहा तो तुरंत आपात सहायता लें।"
+    ],
+    "hinglish": [
+      "Brush karte ya khaate waqt masoodon se khoon aaye to dentist se check karayein. Chat se wajah tay nahi ho sakti.",
+      "Dentist ko batayein kab se aur kab khoon aata hai, dard ya sujan hai ya nahi. Bahut khoon aaye ya na ruke to turant emergency help lein."
+    ]
+  },
+  "ulcer": {
+    "topic": "oral",
+    "concepts": [
+      "ulcer ulcers sore sores छाला छाले छालों chhale chhala chaale chala",
+      "oral mouth tongue lip cheek मुँह मुंह जीभ होंठ गाल muh munh jeebh gaal"
+    ],
+    "roman": "chhale chhala chaale gaal",
+    "source": "https://www.nhs.uk/conditions/mouth-ulcers/",
+    "en": [
+      "A mouth ulcer lasting longer than three weeks needs a dentist or doctor. Seek a check sooner if it is unusual for you, bleeds or becomes more painful.",
+      "Note when you noticed it, its location and changes in size or pain. You do not need to wait three weeks to seek advice."
+    ],
+    "hi": [
+      "मुँह का छाला तीन हफ़्ते से अधिक रहे तो दंत चिकित्सक या डॉक्टर से जाँच करवाएँ। छाला अलग लगे, खून आए या दर्द बढ़े तो पहले ही दिखाएँ।",
+      "छाला कब और कहाँ दिखा, आकार या दर्द में क्या बदलाव हुआ, लिख लें। सलाह के लिए तीन हफ़्ते इंतज़ार करना ज़रूरी नहीं है।"
+    ],
+    "hinglish": [
+      "Munh ka chhala teen hafte se zyada rahe to dentist ya doctor ko dikhayein. Alag lage, khoon aaye ya dard badhe to pehle hi dikhayein.",
+      "Kab aur kahan dikha, size ya dard mein kya badla, note karein. Salah ke liye teen hafte rukna zaroori nahi hai."
+    ]
+  },
+  "tooth_pain": {
+    "topic": "oral",
+    "concepts": [
+      "hurts pain aching aches ache toothache दर्द दुख dard dukh",
+      "tooth teeth toothache दाँत दांत दाढ़ daant dant daadh"
+    ],
+    "roman": "daadh dukh",
+    "source": "https://www.nhs.uk/symptoms/toothache/",
+    "en": [
+      "Contact a dentist about tooth pain, especially if it lasts over two days, hurts when biting, or comes with fever or a swollen cheek.",
+      "Get emergency help now for swelling around the eye or neck, or difficulty breathing, swallowing or speaking. In India call 112."
+    ],
+    "hi": [
+      "दाँत के दर्द के लिए दंत चिकित्सक से मिलें, खासकर दो दिन से अधिक दर्द, चबाने में दर्द, बुखार या गाल पर सूजन हो तो।",
+      "आँख के आसपास या गर्दन में सूजन हो या साँस लेने, निगलने या बोलने में कठिनाई हो तो तुरंत आपात सहायता लें। भारत में 112 पर कॉल करें।"
+    ],
+    "hinglish": [
+      "Daant mein dard hai to dentist ko dikhayein, khaaskar do din se zyada dard, chabaane mein dard, bukhar ya gaal par sujan ho.",
+      "Aankh ke aas paas ya gardan mein sujan, saans lene, nigalne ya bolne mein dikkat ho to turant emergency help lein. India mein 112 par call karein."
+    ]
+  },
+  "sun": {
+    "topic": "skin",
+    "concepts": [
+      "sun sunlight sunshine sunny uv धूप सूरज पराबैंगनी dhoop dhup suraj",
+      "skin protect protection avoid outside outdoors त्वचा बचाव बचाऊँ बचाएं बचाएँ twacha bachav bachau bachaye"
+    ],
+    "roman": "dhoop dhup suraj bachav bachau bachaye",
+    "source": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+    "en": [
+      "Limit time in the midday sun. Seek shade, cover skin with clothing and wear a wide-brimmed hat.",
+      "Use broad-spectrum sunscreen on exposed skin. Sunscreen alone is no reason to stay in the sun longer."
+    ],
+    "hi": [
+      "दोपहर की धूप में समय कम रखें। छाया में रहें, त्वचा को कपड़ों से ढकें और चौड़े किनारे वाली टोपी पहनें।",
+      "खुली त्वचा पर ब्रॉड-स्पेक्ट्रम सनस्क्रीन लगाएँ। इसे लगाकर अधिक समय धूप में न रहें।"
+    ],
+    "hinglish": [
+      "Dopahar ki dhoop mein kam samay bitayein. Chhaon mein rahein, skin ko kapdon se dhakein aur chaude kinaare wali topi pehnein.",
+      "Khuli skin par broad-spectrum sunscreen lagayein. Isse laga kar dhoop mein zyada der na rahein."
+    ]
+  },
+  "mole": {
+    "topic": "skin",
+    "concepts": [
+      "changed changing grown bigger irregular shape colour color size bleeds bleeding itchy painful बदल बदला बढ़ बड़ा रंग आकार खून खुजली badal badla bada rang badh khujli khoon",
+      "mole moles तिल til"
+    ],
+    "roman": "til rang badh",
+    "source": "https://www.nhs.uk/conditions/moles/",
+    "en": [
+      "Have a doctor examine a mole that changes size, shape or colour, bleeds, hurts or itches. A clear photo cannot rule out a problem.",
+      "Note when you first noticed the change and take any earlier photos to the visit. Do not delay an examination to collect photos."
+    ],
+    "hi": [
+      "तिल का आकार, बनावट या रंग बदले, खून आए, दर्द या खुजली हो तो डॉक्टर को दिखाएँ। साफ़ तस्वीर से भी समस्या से इनकार नहीं कर सकते।",
+      "बदलाव कब दिखा, लिख लें। पुरानी तस्वीरें हों तो साथ ले जाएँ। तस्वीरों के लिए जाँच न टालें।"
+    ],
+    "hinglish": [
+      "Til ka size, shape ya rang badle, khoon aaye, dard ya khujli ho to doctor ko dikhayein. Clear photo se bhi problem ko rule out nahi kar sakte.",
+      "Badlav kab dikha, note karein. Purani photos hon to saath le jaayein. Photo ke liye checkup na taalein."
+    ]
+  },
+  "rash_review": {
+    "topic": "skin",
+    "concepts": [
+      "spreading spreads spread fever feverish blistering फैल फैलता फैलते बुखार phail fail phailta bukhar",
+      "rash rashes hives चकत्ता चकत्ते दाने त्वचा daane dane chakatte"
+    ],
+    "roman": "phailta bukhar dane",
+    "source": "https://www.nhs.uk/conditions/hives/",
+    "also": [
+      "https://medlineplus.gov/ency/article/003220.htm"
+    ],
+    "en": [
+      "Seek urgent medical advice for a spreading rash or a rash with fever. If breathing becomes difficult or the lips or throat swell, call 112 in India immediately.",
+      "Tell the clinician when it started, where it spread and about new medicines or exposures. Do not wait for a photo assessment."
+    ],
+    "hi": [
+      "चकत्ते फैल रहे हों या साथ में बुखार हो तो तुरंत डॉक्टर से सलाह लें। साँस लेने में दिक्कत हो या होंठ या गला सूजे तो भारत में तुरंत 112 पर कॉल करें।",
+      "डॉक्टर को बताएँ कब शुरू हुआ, कहाँ फैला और हाल में कोई नई दवा ली या नई चीज़ के संपर्क में आए। तस्वीर की जाँच का इंतज़ार न करें।"
+    ],
+    "hinglish": [
+      "Rash phail raha hai ya saath mein bukhar hai to turant doctor ki salah lein. Saans mein dikkat ya honth ya gala soojne par India mein turant 112 par call karein.",
+      "Doctor ko batayein kab shuru hua, kahan phaila aur koi nayi dawa ya exposure tha ya nahi. Photo check ka intezar na karein."
+    ]
+  },
+  "itch": {
+    "topic": "skin",
+    "concepts": [
+      "severe keeps recurring persistent everywhere pregnancy all persistent लगातार बार बहुत पूरे गर्भावस्था baar lagatar bahut poore",
+      "itch itching itchy खुजली khujli"
+    ],
+    "roman": "lagatar bahut poore",
+    "source": "https://www.nhs.uk/symptoms/itchy-skin/",
+    "en": [
+      "See a doctor if itching is severe, widespread, keeps returning, disrupts daily life or occurs during pregnancy. Many different conditions can cause it.",
+      "Note affected areas, when itching started and any new rash or swelling. Let the clinician know about other symptoms."
+    ],
+    "hi": [
+      "खुजली तेज़ हो, पूरे शरीर में हो, बार-बार लौटे, रोज़ के काम में बाधा दे या गर्भावस्था में हो तो डॉक्टर से मिलें। इसके कई कारण हो सकते हैं।",
+      "कहाँ और कब से खुजली है और क्या नए चकत्ते या सूजन हैं, लिख लें। डॉक्टर को दूसरे लक्षण भी बताएँ।"
+    ],
+    "hinglish": [
+      "Khujli bahut ho, poore sharir mein ho, baar baar aaye, roz ke kaam mein dikkat de ya pregnancy mein ho to doctor se milein. Kai wajah ho sakti hain.",
+      "Kahan aur kab se khujli hai, naye daane ya sujan hain ya nahi, note karein. Doctor ko baaki symptoms bhi batayein."
+    ]
+  },
+  "yellow": {
+    "topic": "crop",
+    "concepts": [
+      "yellow yellowing yellowed yellowish पीले पीली पीला पीलापन peele peela peeli pila pile pili peelapan",
+      "tomato tomatoes leaves leaf plants plant crop टमाटर पत्ते पत्ती पत्तियाँ पत्तियां पौधे फसल tamatar patte patti pattiyan paudhe fasal पत्तियों पत्ता paudha"
+    ],
+    "roman": "peele peela peeli pila pile pili peelapan",
+    "source": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html",
+    "also": [
+      "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_3.html",
+      "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_10.html",
+      "https://agritech.tnau.ac.in/kisan/kisan.html"
+    ],
+    "en": [
+      "Yellow leaves alone cannot establish a cause. On tomatoes, check whether the oldest leaves yellow first or if yellow surrounds brown spots. Which pattern do you see?",
+      "Record when it began, how many plants are affected and whether leaves are drooping. Show a whole-plant photo and both sides of a leaf to a local crop specialist."
+    ],
+    "hi": [
+      "सिर्फ़ पीले पत्तों से कारण तय नहीं होता। टमाटर में क्या पहले पुरानी पत्तियाँ पीली हुईं या भूरे धब्बों के चारों ओर पीलापन है? आपको कौन सा बदलाव दिखा?",
+      "कब से है, कितने पौधों पर दिखा और पत्तियाँ झुक रही हैं या नहीं, लिखें। स्थानीय कृषि विशेषज्ञ को पूरा पौधा और पत्ती के दोनों ओर की तस्वीरें दिखाएँ।"
+    ],
+    "hinglish": [
+      "Sirf peele patton se wajah tay nahi hoti. Tamatar mein pehle purane patte peele hue ya bhoore dhabbon ke aas paas peelapan hai? Aapko kya dikh raha hai?",
+      "Kab shuru hua, kitne paudhon mein dikha aur patte jhuk rahe hain ya nahi, note karein. Local krishi expert ko poore paudhe aur patte ke dono taraf ki photos dikhayein."
+    ]
+  },
+  "lower": {
+    "topic": "crop",
+    "concepts": [
+      "old oldest older lower bottom drooping wilt wilted wilting पुराने पुरानी नीचे निचले निचली मुरझा झुक purane purani neeche niche nichle murjha",
+      "tomatoes tomato plant leaves leaf टमाटर पत्तियाँ पत्ते पत्ती पौधे patte patti tamatar paudhe"
+    ],
+    "roman": "purane purani neeche niche nichle murjha",
+    "source": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_3.html",
+    "also": [
+      "https://agritech.tnau.ac.in/kisan/kisan.html"
+    ],
+    "en": [
+      "Check the younger leaves too. Note whether the lower leaves are yellowing, drooping or both. This pattern alone cannot confirm wilt or its cause.",
+      "Compare nearby plants and record when signs first appeared. Share those observations with a local crop specialist before choosing any treatment."
+    ],
+    "hi": [
+      "ऊपर की नई पत्तियाँ भी देखें। लिखें कि निचली पत्तियाँ पीली हैं, झुकी हैं या दोनों। सिर्फ़ इससे रोग या कारण तय नहीं होता।",
+      "पास के पौधों से तुलना करें और पहली बार बदलाव कब दिखा, लिखें। उपाय चुनने से पहले कृषि विशेषज्ञ को ये बातें बताएँ।"
+    ],
+    "hinglish": [
+      "Naye patte bhi dekhein. Neeche ke patte peele hain, jhuk rahe hain ya dono, note karein. Is pattern se bimari confirm nahi hoti.",
+      "Paas ke paudhon se tulna karein aur pehli baar badlav kab dikha, likhein. Koi upay chunne se pehle krishi expert ko batayein."
+    ]
+  },
+  "spots": {
+    "topic": "crop",
+    "concepts": [
+      "spots spot patches brown rings blight black lesions circles धब्बे धब्बों झुलसा भूरे काले गोल dhabbe dhabbon bhure bhoore kale jhulsa",
+      "tomato tomatoes blight टमाटर झुलसा tamatar jhulsa"
+    ],
+    "roman": "dhabbe dhabbon bhure bhoore kale jhulsa",
+    "source": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html",
+    "also": [
+      "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_4.html",
+      "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html"
+    ],
+    "en": [
+      "On tomatoes, early blight can show brown spots with rings and yellow edges. Late blight can show rapidly enlarging, dark, wet-looking patches. These signs can overlap other problems. A photo cannot confirm either.",
+      "Note whether the marks have rings, pale centres or wet-looking edges. Record how quickly they changed. Ask a local agricultural specialist to examine the plant."
+    ],
+    "hi": [
+      "टमाटर के अगेती झुलसे में गोल छल्लों और पीले किनारों वाले भूरे धब्बे दिख सकते हैं। पछेती झुलसे में गीले से दिखने वाले गहरे धब्बे तेज़ी से बढ़ सकते हैं। ऐसे लक्षण दूसरी समस्याओं में भी दिखते हैं। तस्वीर से पुष्टि नहीं होती।",
+      "धब्बों में छल्ले, हल्के रंग का बीच या गीले से किनारे दिखें तो लिखें। कितनी जल्दी बदलाव हुआ, बताएँ। स्थानीय कृषि विशेषज्ञ से पौधे की जाँच करवाएँ।"
+    ],
+    "hinglish": [
+      "Tamatar mein early blight mein gol rings aur peele kinaaron wale bhoore dhabbe dikh sakte hain. Late blight mein geele se kaale dhabbe tezi se badh sakte hain. Aise signs aur wajah se bhi ho sakte hain. Photo se pushti nahi hoti.",
+      "Rings, halka centre ya geele kinaare dikhte hain to note karein. Badlav kitni jaldi hua, likhein. Local krishi expert se paudha check karayein."
+    ]
+  },
+  "kisan": {
+    "topic": "crop",
+    "concepts": [
+      "helpline number contact call expert specialist extension advice संपर्क नंबर सलाह विशेषज्ञ हेल्पलाइन मदद salah madad kendra visheshagya help",
+      "crop crops farm farmer farmers kisan agriculture agricultural tomato फसल किसान खेत कृषि टमाटर krishi kisan fasal khet tamatar"
+    ],
+    "roman": "kisan krishi salah madad kendra visheshagya",
+    "source": "https://agritech.tnau.ac.in/kisan/kisan.html",
+    "en": [
+      "In India, call the Kisan Call Centre at 1800-180-1551 for agricultural advice in a local language. Guardian cannot place the call.",
+      "Have the crop name, location, growth stage, first changes and number of affected plants ready for the adviser. No need to send those details to chat."
+    ],
+    "hi": [
+      "भारत में खेती की सलाह स्थानीय भाषा में लेने के लिए किसान कॉल सेंटर के 1800-180-1551 पर कॉल करें। गार्डियन कॉल नहीं कर सकता।",
+      "सलाहकार के लिए फसल का नाम, क्षेत्र, बढ़वार की अवस्था, पहला बदलाव और प्रभावित पौधों की संख्या तैयार रखें। ये बातें चैट में भेजना ज़रूरी नहीं है।"
+    ],
+    "hinglish": [
+      "India mein apni bhasha mein kheti ki salah ke liye Kisan Call Centre ko 1800-180-1551 par call karein. Guardian call nahi kar sakta.",
+      "Fasal ka naam, ilaaka, growth stage, pehla badlav aur kitne paudhe affected hain, adviser ko batayein. Chat mein details bhejna zaroori nahi."
+    ]
+  },
+  "avoid": {
+    "topic": "reptile",
+    "concepts": [
+      "night outside shoes footwear torch prevent avoid walking boots walk dark fields रात जूते टॉर्च बचाव अंधेरा raat jute joote bachav andhera prevention",
+      "snakes snake cobra krait viper साँप सांप सर्प नाग कोबरा saap saanp sarp"
+    ],
+    "roman": "raat jute joote",
+    "source": "https://www.who.int/news-room/questions-and-answers/item/snakebite-envenoming",
+    "en": [
+      "Wear protective footwear and use a light when walking outside at night, even on short trips. Keep away from any snake you see.",
+      "Keep paths and play areas clear of clutter and tall grass when no snake is present. Never reach into a hiding place to look for a snake."
+    ],
+    "hi": [
+      "रात में थोड़ी दूर के लिए भी बाहर जाते समय बंद जूते पहनें और रोशनी का इस्तेमाल करें। साँप दिखे तो दूर रहें।",
+      "जब वहाँ साँप न हो तब रास्तों और खेल की जगह के पास घास छोटी रखें और कचरा जमा न होने दें। साँप ढूँढने के लिए छिपने की जगह में हाथ न डालें।"
+    ],
+    "hinglish": [
+      "Raat mein thodi door bhi baahar jaate waqt band joote pehnein aur torch lein. Saap dikhe to door rahein.",
+      "Jab saap na ho tab raaste aur khelne ki jagah ke paas ghaas chhoti rakhein aur kachra jama na hone dein. Saap dhoondhne ke liye haath na daalein."
+    ]
+  },
+  "home": {
+    "topic": "reptile",
+    "concepts": [
+      "house room indoors home garden kitchen inside bathroom yard घर कमरे कमरा अंदर रसोई बगीचे ghar kamre kamra andar rasoi",
+      "snake snakes cobra krait viper reptile साँप सांप सर्प कोबरा नाग saap saanp sarp"
+    ],
+    "roman": "ghar kamre kamra andar rasoi",
+    "source": "https://www.who.int/news-room/questions-and-answers/item/snakebite-envenoming",
+    "also": [
+      "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment"
+    ],
+    "en": [
+      "Move people and pets away from the snake. Keep your distance and contact a local wildlife professional. Do not corner it, try to remove it or get closer for a picture.",
+      "If a bite is possible, call 112 in India and get emergency hospital care immediately. For prevention later, keep paths clear and avoid piles of rubbish near the house."
+    ],
+    "hi": [
+      "लोगों और पालतू जानवरों को साँप से दूर रखें। दूर रहकर स्थानीय वन्यजीव विशेषज्ञ से संपर्क करें। साँप को घेरें नहीं, खुद न हटाएँ और तस्वीर के लिए पास न जाएँ।",
+      "काटने की आशंका हो तो भारत में 112 पर कॉल करें और तुरंत अस्पताल जाएँ। बाद में बचाव के लिए रास्ते साफ़ रखें और घर के पास कचरा जमा न होने दें।"
+    ],
+    "hinglish": [
+      "Logon aur pets ko saap se door rakhein. Door se local wildlife expert ko bulaayein. Saap ko gherein nahi, khud na hatayein aur photo ke liye paas na jaayein.",
+      "Bite ka shak ho to India mein 112 par call karein aur turant hospital jaayein. Baad mein bachav ke liye raaste saaf rakhein aur ghar ke paas kachra jama na hone dein."
     ]
   }
 }

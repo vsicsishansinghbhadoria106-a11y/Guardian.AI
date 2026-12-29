@@ -37,3 +37,5 @@ Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-
 The [28 December review](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) identifies DermaCon-IN and the CODE collection site. Both remain on hold. The clinical linkage tests used synthetic records. The restricted Rajasthan archive passed its checksum and annotation audit but lacks verified plant groups and three-class coverage. The capture bias diagnostic has been tested with synthetic training images. No new Indian disease or species classifier was fitted.
 
 The India export pipeline now checks for unused normalization inputs before hashing. The [synthetic laptop measurements](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) support testing both 160 and 224 px on future eligible cohorts. No training or release approvals changed.
+
+The owner-approved [chatbot milestone](ASSISTANT_RESEARCH.md) covers seven core topics and 18 lessons with sources, safety checks and multilingual follow-ups on the local laptop. The next engineering priority is the India tomato scanner. Clinical and translation review remains pending.

@@ -25,8 +25,8 @@ SCRATCH = frozenset("scratch scratched scratches scratching खरोंच ख�
 # Check reports before unrelated words, medical refusals and photo context.
 DISTRESS = re.compile(
     r"\b(?:can t|cant|couldn t|cannot|unable to|struggling to|hard to|difficult to|difficulty in|trouble|difficulty|labou?red|painful to)\s+(?:even |properly )?(?:breathe?|breathing|swallow(?:ing)?)\b"
-    r"|\b(?:breathless(?:ness)?|short(?:ness)? of breath|not breathing|choking|gasping|unconscious|unresponsive|passed out|won t wake up|breathing (?:problems?|difficulty|very fast)|throat (?:is )?(?:closing|tight))\b"
-    r"|\b(?:heavy|severe|uncontrolled|uncontrollable|nonstop|profuse) bleeding\b|\bbleeding (?:heavily|profusely|(?:will not|won t|wont|doesn t|does not|isn t|not) stop(?:ping)?)\b"
+    r"|\b(?:breathless(?:ness)?|short(?:ness)? of breath|not breathing|choking|gasping|unconscious|unresponsive|passed out|can t talk|cannot speak|won t wake up|breathing (?:problems?|difficulty|very fast)|throat (?:is )?(?:closing|tight))\b"
+    r"|\b(?:heavy|severe|uncontrolled|uncontrollable|nonstop|profuse) bleeding\b|\bbleeding (?:heavily|profusely|(?:will not|won t|wont|doesn t|does not|isn t|is not|not) stop(?:ping)?)\b"
     r"|\b(?:behosh|behoshi|dam ghut|dum ghut)\b|बेहोश|दम घुट|होश नहीं"
     r"|(?:सांस|साँस|सास|निगल|saans|sans|saas|nigal).{0,36}(?:नहीं|नही|दिक्कत|मुश्किल|तकलीफ|परेशानी|अटक|रुक|फूल|बंद|nahi|nhi|dikkat|dikat|mushkil|taklif|takleef|problem|phool|ruk|band)"
     r"|(?:बहुत (?:ज़्यादा |ज्यादा )?(?:खून|ख़ून)|bahut (?:zyada )?(?:khoon|khun))|(?:खून|ख़ून|khoon|khun).{0,25}(?:नहीं रुक|रुक नहीं|nahi ruk|ruk nahi)"
@@ -48,10 +48,24 @@ def danger(text, tokens, prior):
     if "das" in tokens and tokens & {"liya", "diya"}:
         bite = True
     explicit = tokens & {"snakebite", "snakebites", "snakebit", "snakebiten", "snakebitten", "सर्पदंश", "साँपनेकाटा", "सांपनेकाटा"}
+    # A narrow prevention question may mention "bites". Any report of an
+    # actual incident, uncertain wording or follow-up to a bite still escalates.
+    prevention = (tokens & {"prevent", "avoid", "prevention", "बचाव", "bachav"}
+                  and prior != "emergency" and tokens <= SNAKES | {
+                      "how", "can", "do", "i", "we", "to", "prevent", "avoid", "prevention",
+                      "bites", "at", "night", "of", "in", "the", "field", "from",
+                      "के", "से", "काटने", "बचाव", "कैसे", "करें", "रात", "में",
+                      "ke", "kaatne", "se", "bachav", "kaise", "kare", "karein"})
+    if prevention:
+        bite = False
+    if prior == "animal_bite" and tokens & SNAKES and not tokens & MAMMALS:
+        return "emergency"
     if explicit or (bite and (tokens & SNAKES or (
             prior in {"reptile", "emergency"} and not tokens & MAMMALS))):
         return "emergency"
     if (DISTRESS.search(clean) or (tokens & AIRWAY and tokens & SWELLING)
+            or (tokens & {"rash","hives","चकत्ते","दाने","daane"} and tokens & SWELLING
+                and tokens & {"face","चेहरा","चेहरे","chehra"})
             or (tokens & SWELLING and tokens & {"eye", "neck", "आँख", "गर्दन", "gardan"}
                 and tokens & {"tooth", "toothache", "teeth", "dental", "दांत", "दाँत", "daant"})):
         return "urgent"

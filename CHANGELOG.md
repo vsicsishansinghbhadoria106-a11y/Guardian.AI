@@ -81,3 +81,5 @@
 - Benchmarked MobileNetV3Small and EfficientNetB0 FP32 on the target CPU with synthetic inputs, two image sizes and one or two threads. Recorded initialization time, warm latency, sampled memory and export parity.
 
 - Prioritized suspected bites, breathing or swallowing difficulty and severe bleeding before routine education. Added multilingual emergency and follow-up regression cases.
+
+- Added 14 multilingual lessons, context-specific tomato referrals, offline reference lookup, spelling recovery and 588 authored development prompts. Added repeatable CPU and memory checks.

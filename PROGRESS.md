@@ -144,3 +144,5 @@ The [complete repeat on the AMD A4-7210](ML_RESULTS.md#synthetic-cpu-sizing--29-
 ## Guardian Chatbot · 29 December 2026
 
 Resumed from 6cc3f4c with the owner's authorization. Reproduced routine oral advice for breathing difficulty and a missed misspelled cobra bite. Added a separate multilingual escalation layer. Nineteen focused tests passed on each supported Python version. No interface or classifier changes.
+
+Pushed 712880b for emergency handling. Added 14 lessons across the four topics and a bounded local spelling index. The [588 prompts](tests/chat_cases.txt) initially had 69 mismatches. Fixed a missed emergency phrase, prevention and unsupported prompts, then two remaining Hinglish cases. The 26 focused tests passed on both Python versions, including a session with a crop follow-up and reset. [Local measurements](ASSISTANT_RESEARCH.md#development-checks) cover 2,940 warm replies per runtime. No new dependency for the app, classifier activation, deployment or UI edit.

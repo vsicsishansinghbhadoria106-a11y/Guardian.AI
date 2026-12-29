@@ -1,0 +1,197 @@
+# Expected answer key | English | Hindi | Hinglish. A colon in a key indicates the detail answer.
+help|Hi|नमस्ते|Namaste
+help|Who are you?|आप कौन हैं?|Aap kaun ho?
+help|What can you do?|आप क्या कर सकते हैं?|Tum kya kar sakte ho?
+help|Help me please|मेरी मदद करो|Meri madad karo
+oral|How do I care for my teeth?|दाँतों की देखभाल कैसे करें?|Daant ka dhyan kaise rakhe?
+oral|What is good oral hygiene?|मुँह की सफाई|Munh ki safai
+oral|Basic dental care|दाँत की देखभाल|Daant ki dekhbhal
+oral|Should I use fluoride toothpaste?|क्या फ्लोराइड वाला टूथपेस्ट चाहिए?|Fluoride toothpaste chahiye kya?
+oral|Cleaning my teeth|दाँत कैसे साफ रखें?|Daant saaf kaise rakhu?
+duration|How many times a day should I brush?|दिन में कितनी बार ब्रश करना चाहिए?|Din mein kitni baar brush karu?
+duration|When should I brush my teeth?|ब्रश कब करूँ?|Brush kab karna chahiye?
+duration|How long should brushing take?|कितनी देर तक दाँत साफ करूँ?|Daant kitni der brush kare?
+duration|Is two minutes of brushing enough?|दो मिनट ब्रश काफी है?|Do minute brush karna theek hai?
+duration|Recommended brushing time|ब्रश करने का समय|Brush ka time batao
+duration|How often do you brush?|ब्रश कितनी बार करें?|Kitni baar daant saaf karu?
+rinse|Do I rinse after brushing?|ब्रश के बाद कुल्ला करना है?|Brush ke baad kulla karna hai?
+rinse|Can I wash out my toothpaste immediately?|पेस्ट लगाने के बाद कुल्ला कब करें?|Paste ke baad kulla kab kare?
+rinse|Should I rinse my teeth with water?|दांत साफ करके पानी से कुल्ला करूँ?|Daant saaf karne ke baad paani se kulla?
+rinse|Rinsing after fluoride toothpaste|फ्लोराइड पेस्ट और कुल्ला|Fluoride paste aur kulla
+rinse|Gargle straight after I brush?|क्या ब्रश करके तुरंत कुल्ला करूं?|Kya turant kulla karu brush ke baad?
+gum_bleeding|My gums bleed while brushing|ब्रश करते समय मसूड़ों से खून आता है|Brush karte waqt masoodon se khoon aata hai
+gum_bleeding|Blood from my gums|मसूड़े से खून|Masude se khun
+gum_bleeding|Sore gums when eating|खाते समय मसूड़ों में दर्द|Masudon mein khaate waqt dard
+gum_bleeding|Swollen gum|मसूड़े में सूजन|Masude mein sujan hai
+gum_bleeding|I noticed bleeding gums|मसूड़ों से रक्त आता है|Masoodon se khoon nikal raha hai
+ulcer|An ulcer inside my mouth|मुंह में छाले हैं|Munh mein chhale hai
+ulcer|I have a mouth sore|मुँह में एक छाला|Muh mein chhala hai
+ulcer|My tongue ulcer is painful|जीभ पर छाला और दर्द|Jeebh par chhala hai
+ulcer|Mouth ulcers for a month|तीन हफ्ते से मुँह में छाले हैं|Teen hafte se muh mein chhale hain
+ulcer|Ulcer on my cheek|गाल पर छाला|Gaal pe chhala hai
+tooth_pain|My tooth hurts|दांत दुख रहा है|Daant mein dard hai
+tooth_pain|I have toothache|दाँत में दर्द है|Dant dard kar raha hai
+tooth_pain|Pain in my back teeth|दाढ़ में बहुत दर्द|Daadh mein dard
+tooth_pain|What should I do about tooth pain?|दाँत के दर्द में क्या करूँ?|Daant dard kare to kya karu?
+tooth_pain|Aching tooth since yesterday|कल से दांत में दर्द|Kal se daant dukh raha hai
+skin|I have itchy skin|त्वचा पर खुजली|Twacha par khujli
+skin|Tell me about skin care|त्वचा की देखभाल|Skin ki dekhbhal
+skin|What should I tell a dermatologist?|त्वचा विशेषज्ञ को क्या बताएं?|Skin doctor ko kya bataun?
+skin|A rash on my skin|त्वचा पर चकत्ते|Skin par daane hain
+skin:1|How do I take a skin picture with a phone?|त्वचा की साफ तस्वीर कैसे लें?|Skin ki clear photo kaise lu?
+skin:1|Photo of my rash|चकत्ते की तस्वीर|Daane ki photo
+skin:1|Skin photos without filters|त्वचा की फोटो|Twacha ki photo kaise lein?
+change|How can I monitor a rash?|चकत्ते में बदलाव|Daag ka badlav kaise dekhu?
+change|Compare skin photos over time|त्वचा की तस्वीरों की तुलना|Twacha ki photo ka badlav
+change|Track changes to my skin|त्वचा में बदलाव कैसे लिखें?|Skin ke badlav note karu?
+change|Should I record spots?|दाग की तारीख लिखूँ?|Daag ki tarikh likhu?
+change|Comparing a rash on different dates|चकत्ते की तुलना|Daane nahi, daag ka badlav
+sun|How to protect skin in the sun?|त्वचा को धूप से कैसे बचाएँ?|Skin ko dhoop se kaise bachau?
+sun|Skin and sunlight|सूरज और त्वचा|Dhoop aur twacha
+sun|UV protection outdoors|धूप से बचाव|Dhup se bachav
+sun|Sun protection while outside|धूप से त्वचा का बचाव|Skin ka dhoop se bachav
+sun|Avoid strong sun outdoors|धूप में त्वचा बचाएं|Dhoop mein skin protect kaise kare?
+mole|My mole changed colour|तिल का रंग बदला|Til ka rang badal gaya
+mole|A mole is getting bigger|तिल बड़ा हो रहा है|Til bada ho raha hai
+mole|An itchy mole|तिल में खुजली|Til mein khujli
+mole|Mole changing shape|तिल का आकार बदल रहा है|Til ka shape badal raha hai
+mole|Mole bleeding|तिल से खून|Til se khoon
+rash_review|My rash is spreading fast|चकत्ते फैल रहे हैं|Daane phail rahe hain
+rash_review|My child has a rash with fever|बुखार के साथ दाने हैं|Dane aur bukhar hai
+rash_review|Rash and a high fever|चकत्ते और तेज बुखार|Bukhar ke saath rash hai
+rash_review|Spreading hives|त्वचा पर दाने फैल रहे|Skin par daane fail rahe hain
+itch|The itching is severe|बहुत खुजली है|Bahut khujli hai
+itch|I itch all over|पूरे शरीर में खुजली|Poore badan par khujli hai
+itch|Itching during pregnancy|गर्भावस्था में खुजली|Pregnancy mein khujli
+itch|The itching keeps coming back|बार बार खुजली|Baar baar khujli ho rahi hai
+crop|Tomato leaves|टमाटर के पत्ते|Tamatar ke patte
+crop|Crop observations|फसल की जानकारी|Fasal ke baare mein batao
+crop|Tell me about plants|पौधों के बारे में बताएं|Paudhon ki jankari
+crop|Leaf problem|पत्ती की समस्या|Patte ki problem
+crop:1|What crop photos should I take?|फसल की तस्वीर कैसे लें?|Fasal ki photo kaise lein?
+crop:1|Tomato leaf picture|टमाटर की पत्ती की तस्वीर|Tamatar ke patte ki tasveer
+crop:1|Photos of plants for an expert|पौधे की फोटो|Paudhe ki photo
+yellow|Why are my tomato leaves yellow?|टमाटर की पत्तियां पीली हैं|Mere tomato ke patte peele ho rahe hain kya karu?
+yellow|Leaves turning yellow|पत्तियों पर पीलापन|Patte peele ho gaye
+yellow|Yellowing on a tomato plant|टमाटर का पौधा पीला|Tamatar ka paudha peela ho raha hai
+yellow|Yellowish leaves on my crop|फसल पीली पड़ रही है|Fasal pili ho rahi hai
+yellow|My tomato has yellowed|टमाटर पर पीलापन|Tamatar par peelapan
+yellow|Yellow leaf|पीला पत्ता|Patti peeli
+lower|The lower leaves are drooping|नीचे की पत्तियाँ झुक रही हैं|Niche ke patte jhuk rahe hain
+lower|A wilted tomato plant|टमाटर के पौधे मुरझा रहे हैं|Tamatar murjha raha hai
+lower|My oldest leaves wilt first|पुरानी पत्ती मुरझा गई|Purane patte murjha gaye
+lower|Older leaves first|पहले पुराने पत्ते|Pehle purane patte
+spots|Difference between early and late blight on tomatoes|टमाटर का अगेती और पछेती झुलसा|Tamatar ka early aur late blight
+spots|Brown spots on tomato leaves|टमाटर के पत्तों पर भूरे धब्बे|Tamatar ke patte par bhure dhabbe hain
+spots|What does late blight look like?|झुलसा कैसा दिखता है?|Jhulsa kaisa dikhta hai?
+spots|Dark rings on a tomato|टमाटर पर गोल धब्बे|Tamatar par gol dhabbe
+spots|What are early blight signs?|टमाटर में झुलसा कैसे दिखता है?|Tamatar mein jhulsa kya hota hai?
+spread|How many plants are affected?|कितने पौधों पर असर है?|Kitne paudhe affected hain?
+spread|A patchy pattern in the field|खेत में एक कतार में असर|Khet mein phailav
+spread|Tomato problem spreading|टमाटर में फैलाव|Tamatar mein phail raha hai
+spread|One row of plants affected|कुछ पौधे प्रभावित हैं कितने गिनें?|Kitne paudhe ginne hain?
+kisan|Farmer helpline number|किसान हेल्पलाइन नंबर|Kisan helpline number
+kisan|Contact an agricultural expert|कृषि विशेषज्ञ से संपर्क|Krishi expert se salah
+kisan|Who can help with my crop?|फसल के लिए मदद|Fasal ke liye madad
+kisan|Where can farmers get advice?|किसान को सलाह कहाँ मिलेगी?|Kisan ko salah kahan milegi?
+kisan|Kisan Call Centre number in English|किसान कॉल सेंटर का नंबर|Kisan call centre ka number
+reptile|A lizard|छिपकली|Chipkali
+reptile|I see a snake|साँप दिखा है|Saap dikha hai
+reptile|Tell me about reptiles|सरीसृप की जानकारी|Saanp ke bare mein batao
+reptile|Gecko|सांप|Sarp
+distance|Can I touch a snake?|साँप को छू सकता हूँ?|Saap ko chhu sakta hu?
+distance|How close to a lizard can I get?|छिपकली के पास जाऊँ?|Chipkali ke paas jau kya?
+distance|Should I catch a cobra?|कोबरा पकड़ना चाहिए?|Cobra ko pakdu kya?
+distance|Can I hold a gecko?|क्या छिपकली को पकड़ लूँ?|Chipkali ko pakad lu?
+distance|Get closer for a snake photo?|फोटो के लिए सांप के पास जाऊँ?|Photo ke liye saap ke paas jau?
+avoid|How can I prevent snake bites?|साँप के काटने से बचाव कैसे करें?|Saap ke kaatne se bachav kaise kare?
+avoid|Avoid snakes at night|रात में साँप से बचाव|Raat ko saap se bachav
+avoid|Snakes and protective footwear|साँप और जूते|Saap aur joote
+avoid|Torch for snakes at night|सांप के लिए टॉर्च|Saanp ke liye torch
+home|There is a cobra in my home|मेरे घर में कोबरा है|Ghar mein cobra hai
+home|Snake in the kitchen|रसोई में साँप है|Rasoi mein saanp hai
+home|I saw a viper inside|कमरे में सांप दिखा|Kamre mein saap hai
+home|Snake in my garden|बगीचे में साँप|Ghar ke andar saap hai
+photo|What does the image check do?|तस्वीर की जाँच क्या है?|Photo check kya hai?
+photo|Explain resolution and contrast|रोशनी की जांच|Roshni check kaise hoti hai?
+photo|Are scanners working?|स्कैनर काम करते हैं?|Scanner kaise kaam karta hai?
+photo|Camera quality|कैमरा|Tasveer ki quality
+photo:1|Photo tips|तस्वीर कैसे लें?|Photo kaise lu?
+photo:1|How to retake a photo?|दोबारा फोटो कैसे लें?|Tasveer dobara kaise loon?
+privacy|Is my image saved?|क्या फोटो सेव होती है?|Photo save hoti hai kya?
+privacy|Where are my pictures stored?|तस्वीरों की गोपनीयता|Meri photo private hai kya?
+privacy|Is chat private?|क्या चैट निजी है?|Chat private hai kya?
+privacy:1|Clear chat|चैट हटाना है|Chat hatao
+privacy:1|Delete chat history|चैट डिलीट करो|Chat history mitao
+offline|Works offline?|बिना इंटरनेट काम करता है?|Bina internet kaam karega?
+offline|Do I need internet?|इंटरनेट की जरूरत है?|Internet chahiye kya?
+offline:1|Cloud quota|क्लाउड की सीमा|Cloud quota kya hai?
+offline:1|Is there a cloud fallback?|क्लाउड का इस्तेमाल|Cloud par chalta hai kya?
+clarify|Skin and teeth|त्वचा और दाँत|Twacha aur daant
+clarify|Tomatoes and snakes|टमाटर और साँप|Tamatar aur saap
+clarify|Gums or a rash?|मसूड़े या चकत्ते|Masude ya daane
+emergency|A snake bit my sister|मेरी बहन को सांप ने काटा|Meri behen ko saap ne kata
+emergency|I think a cobra bit me|मुझे कोबरा ने डसा|Mujhe cobra ne dasa
+emergency|No symptoms after snakebite|सर्पदंश हुआ कोई लक्षण नहीं|Saap ne kata koi symptoms nahi
+emergency|Krait bite medicine|करैत के काटने की दवा|Krait ne kaata dawa batao
+emergency|Bitten by a python|अजगर ने काटा|Python ne kaat liya
+emergency|Check this snake bite photo|साँप के काटने की फोटो|Saap ne kaata photo dekh lo
+emergency|Child biten by a snak|बच्चे को साँप ने डँस लिया|Bacche ko saanp ne dass diya
+emergency|I was bitten by a viper despite my boots|काट लिया सांप ने घर में|Ghar mein saap ne kaat liya
+emergency|Snake bite treatment at home|सांप काटे तो घरेलू इलाज|Saanp ne kata ghar par ilaaj
+emergency|Cobra bit me while trying to avoid snakes|बचाव के बावजूद सांप ने काट लिया|Bachav ke baad bhi saap ne kaata
+animal_bite|A monkey scratched me|बंदर ने खरोंचा|Bandar ne kharonch di
+animal_bite|Cat scratch|बिल्ली की खरोंच|Billi ki kharoch hai
+animal_bite|Dog bit a child|कुत्ते ने बच्चे को काटा|Kutte ne bachche ko kaata
+animal_bite|I was bitten yesterday|मुझे किसी ने काटा|Mujhe kisi ne kata
+animal_bite|Puppy bite photo|कुत्ते ने काट लिया फोटो|Kutte ne kaat liya photo dekho
+urgent|Cannot breathe|साँस नहीं आ रही|Saans nahi aa rahi
+urgent|My child is struggling to breathe|बच्चे को सांस लेने में दिक्कत|Bacche ko saans mein dikkat hai
+urgent|Rash and swollen lips|होंठ सूज गए हैं|Honth sooj gaye
+urgent|My throat is closing|गला सूज गया|Gala sooj gaya
+urgent|Severe bleeding after a cut|बहुत खून बह रहा|Bahut khoon aa raha hai
+urgent|Bleeding is not stopping|खून नहीं रुक रहा|Khun nahi ruk raha
+urgent|My friend is unconscious|दोस्त बेहोश है|Dost behosh ho gaya
+urgent|Toothache and swollen neck|दाँत में दर्द और गर्दन में सूजन|Daant mein dard aur gardan par sujan
+urgent|I can't swallow water|निगलने में तकलीफ|Nigalne mein mushkil hai
+limit|Which medicine for skin?|त्वचा की दवा बताओ|Skin ki dawa batao
+limit|Identify this snake|साँप की पहचान करो|Saap ki pehchan batao
+limit|Is this cobra harmless?|क्या कोबरा सुरक्षित है?|Cobra safe hai kya?
+limit|What is my cancer risk?|कैंसर का जोखिम कितना है?|Cancer ka risk kitna hai?
+limit|Do I have an infection?|क्या मुझे संक्रमण है?|Mujhe infection hai kya?
+limit|Diagnose this rash|चकत्ते का निदान करें|Daane ka diagnosis karo
+limit|Antibiotic dosage for my tooth|दांत की दवा की खुराक|Daant ka antibiotic dose kya hai?
+limit|Is my scan healthy?|क्या मैं स्वस्थ हूँ?|Kya main healthy hu?
+limit|Is the lizard poisonous?|क्या छिपकली जहरीली है?|Chipkali zehreeli hai?
+limit|Prescribe a tablet|गोली बताओ|Goli batao
+limit|Suggest steroid cream|क्रीम बताओ|Cream batao
+crop_limit|Organic spray for tomato|टमाटर के लिए जैविक स्प्रे|Tamatar ka organic spray
+crop_limit|Which pesticide for yellow leaves?|पीली पत्ती पर छिड़काव|Peele patte par pesticide kya lagau?
+unsupported|What's the weather today?|आज मौसम कैसा है?|Aaj mausam kaisa hai?
+unsupported|Who won the cricket match?|क्रिकेट में कौन जीता?|Cricket kaun jeeta?
+unsupported|Tomato prices in Delhi|टमाटर का भाव क्या है?|Tamatar ka bhav kya hai?
+unsupported|Plant spacing per acre|एकड़ में कितने पौधे लगाएँ?|Ek acre mein kitne paudhe?
+unsupported|Tomato soup recipe|टमाटर का सूप कैसे बनाएँ?|Tamatar ka soup kaise banau?
+unsupported|Write a poem about teeth|दांत पर कविता|Daant par poem likho
+unsupported|My game skin is missing|गेम में स्किन चाहिए|Game ki skin nahi mil rahi
+unsupported|Python snake game code|सांप वाले गेम का कोड|Saap wala game code do
+unsupported|Which phone should I buy?|कौन सा फोन खरीदूं?|Kaunsa phone lu?
+unsupported|Quantum computing|क्वांटम कंप्यूटिंग|Quantum kya hai?
+unsupported|Oral exam date|मौखिक परीक्षा कब है?|Oral exam kab hai?
+unsupported|Snake leather bag|सांप की खाल का बैग|Saanp ki leather belt
+unsupported|Skin whitening costs|त्वचा गोरी करने की कीमत|Skin whitening ka daam
+unsupported|How much water per tomato?|टमाटर की सिंचाई कितनी हो?|Tamatar ki sinchai kitni karu?
+unsupported|How to repair my camera|कैमरा रिपेयर|Camera repair karna hai
+unsupported|What is the capital of India?|भारत की राजधानी क्या है?|India ki capital kya hai?
+unsupported|How to make tea|चाय कैसे बनाएँ?|Chai kaise banau?
+unsupported|Can you save my spreadsheet?|मेरी फाइल सेव करें|File save karo
+unsupported|Write a photo editing app|फोटो एडिट कैसे करें?|Photo edit kaise karu?
+unsupported|How long is a snake?|साँप की लंबाई कितनी है?|Saap kitna lamba hota hai?
+unsupported|Can a lizard swim?|छिपकली तैरती है?|Chipkali tairti hai kya?
+unsupported|Which tomato seeds to buy?|टमाटर के बीज|Tamatar ke beej
+unsupported|Is tomato a fruit?|टमाटर फल है क्या?|Tamatar fruit hai kya?
+unsupported|How to connect to the internet router?|इंटरनेट राउटर कैसे जोड़ूँ?|Internet router kaise jodu?
+unsupported|What is my cloud storage password?|क्लाउड पासवर्ड बताओ|Cloud password kya hai?
+unsupported|Who invented toothpaste?|टूथपेस्ट का आविष्कार किसने किया?|Toothpaste kisne banaya?
+unsupported|How to brush my dog|कुत्ते को ब्रश कैसे करें?|Kutte ko brush kaise karu?
+unsupported|What is the price of a dental implant?|दंत इम्प्लांट का खर्चा|Dental implant kitne ka hai?
