@@ -93,6 +93,20 @@ class IndiaInventory(unittest.TestCase):
         self.assertIn(f"{len(rows)} review entries", context)
         self.assertIn(f"{wildlife} wildlife and {tomato} tomato observations", context)
 
+    def test_repeated_clinical_packages_and_restricted_field_observations(self):
+        data = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
+        ledger = {item["id"]: item for item in data["datasets"]}
+        code = ledger["code"]
+        old = code["previous_version"]
+        self.assertEqual(old["matching_packages"], 4)
+        self.assertEqual(old["matching_bytes"] + old["additional_v5_bytes"], code["bytes"])
+        self.assertFalse(old["patient_overlap_known"])
+        self.assertEqual(code["subjects"], 704)
+        field = ledger["sangali-satara"]
+        self.assertEqual(field["license"], "BY-restricted")
+        self.assertEqual(field["verified_originals"], 0)
+        self.assertEqual(field["verified_independent_groups"], 0)
+
     def test_inventory_never_grants_access(self):
         inventory = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
         records = inventory["datasets"]

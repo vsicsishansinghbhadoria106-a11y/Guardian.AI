@@ -65,3 +65,5 @@ The [follow-up reptile search](INDIA_DATASET_RESEARCH.md#additional-inaturalist-
 The crop intake now distinguishes published digests from actual verified archives. Resolve legitimate file access and obtain the missing group evidence before proposing a split.
 
 Wildlife QC now covers 64 observations across 26 reported species. Target new contributors for underrepresented pairs. The live recheck of the first 17 did not change the count.
+
+Keep IEEE DataPort subscriber files closed. Verify patient and site linkage across CODE versions and related research. Never nominate the earlier release as an independent cohort.

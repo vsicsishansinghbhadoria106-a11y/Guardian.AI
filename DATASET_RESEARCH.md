@@ -233,3 +233,5 @@ The [28 December India update](INDIA_DATASET_RESEARCH.md#india-source-review--28
 The [additional reptile catalogues](INDIA_DATASET_RESEARCH.md#additional-occurrence-catalogues) account for 306 observations. None supplied images to the study. A separate iNaturalist check verified nine more originals for quality review.
 
 The [Mendeley follow-up](INDIA_DATASET_RESEARCH.md#indian-tomato-catalogue-recheck--29-december-2026) records publisher file digests for Sikkim and Maharashtra. Three further leads lack the required field provenance, class evidence or photo rights.
+
+See the [29 December additional source review](INDIA_DATASET_RESEARCH.md#sangali-and-satara). The paired Maharashtra field archive requires a subscription. CODE releases share file declarations and cannot supply separate independent cohorts.

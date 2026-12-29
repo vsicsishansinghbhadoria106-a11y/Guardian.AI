@@ -32,6 +32,26 @@ class ClinicalLinkage(unittest.TestCase):
         second_visit = dict(entry("c", "condition", "train"), patient=row["patient"])
         self.assertEqual(review([past, row, second_visit])["condition_participants"], "<10")
 
+    def test_same_pixels_require_consistent_perceptual_hash_across_tasks(self):
+        past = entry("history", "history", "exposed")
+        row = entry("current", "condition", "train")
+        with self.assertRaisesRegex(ValueError, "Inconsistent clinical pixels"):
+            review([past, row, dict(row, study="framing", dhash="0"*16)])
+
+    def test_near_copies_across_patients_within_one_role_require_review(self):
+        for domain in ("oral", "skin"):
+            past = dict(entry("prior", "history", "exposed"), domain=domain)
+            current = dict(entry("current", "condition", "train"), dhash="0"*16, domain=domain)
+            similar = dict(entry("related", "condition", "train"), dhash="0"*15+"f", domain=domain)
+            bridge = dict(entry("third", "condition", "train"), dhash="0"*14+"ff", domain=domain)
+            with self.subTest(domain=domain):
+                with self.assertRaisesRegex(ValueError, "spans patients") as error:
+                    review([past, current, similar, bridge])
+                self.assertNotIn(similar["patient"], str(error.exception))
+                report = review([past, current, dict(similar, patient=current["patient"])])
+                self.assertEqual(report["condition_participants"], "<10")
+                self.assertFalse(report["training_authorized"])
+
     def test_no_history_recycling_or_view_leakage(self):
         past = entry("a","history","exposed")
         proposed = entry("b","condition","locked")

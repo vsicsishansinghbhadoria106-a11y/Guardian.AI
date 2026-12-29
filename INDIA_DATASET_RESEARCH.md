@@ -4,7 +4,7 @@
 
 No reviewed Indian study can start fitting today. We verified files for **64 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 46 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 47 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -263,3 +263,17 @@ The eight intake folders now account for 64 photos, 26 species names and 16 stat
 Eleven species have only one image. Fourteen species appear in only one state or union territory, seven in two, three in three, one in five and one in ten. The most numerous species are Fowlea piscator (15) and Ptyas mucosa (8). Three Bungarus caeruleus and one Lycodon aulicus do not allow a reliable comparison. Prioritize new independent observers of existing species over adding more singletons. Do not infer abundance, safety or the number of individual animals from these observations.
 
 A separate live recheck on 29 December repeated the licence and observation checks on the initial 17 and compared original bytes with the batch evidence. All 17 passed, totalling 28,253,481 bytes and matching the earlier SHA-256 over the sorted original digests. This is a repeat of the first intake and adds zero observations. The other 47 were checked against stored receipts locally, including the six originals first fetched this session.
+
+## Maharashtra field photographs and clinical release checks · 29 December 2026
+
+### Sangali and Satara
+
+[Karande and Garg, Real Field Crop Image Dataset](https://doi.org/10.21227/5ytp-dr85) describes three Maharashtra sites in Sangali (publisher spelling) and Satara. The [IEEE DataPort listing](https://ieee-dataport.org/documents/real-field-crop-image-dataset) specifies tomato JPEGs at 764 × 640 and separate folders for originals, automatically created masks and extracted leaves with corresponding names. These representations share a parent. An automatic mask cannot provide a reviewed diagnosis. Keep the grape data, grape splits and algorithm outputs separate.
+
+The publisher lists the tomato ZIP at 151.37 MB and details CSV at 7.52 KB. The DOI lists CC BY 4.0. The publisher requires login and a subscription for dataset files. No file, paid service or subscription was used. Even with legitimate access, first verify which conditions, controls and unique photographed plants are represented. Capture groups and blight subtype counts are unknown. Conditional relevance is high for a paired background study, subject to rights, pathology and group checks. No approved cohort.
+
+### Oral release overlap and clinical privacy
+
+The [CODE v4 DOI](https://doi.org/10.6084/m9.figshare.30550889.v4) describes 503 participants and [v5](https://doi.org/10.6084/m9.figshare.30550889.v5) describes 704. **Do not add these counts.** Using only the [v4](https://api.figshare.com/v2/articles/30550889/versions/4) and [v5](https://api.figshare.com/v2/articles/30550889/versions/5) catalogue responses, the [comparison](training/india_code_versions.py) found four of four older files matching v5 on publisher-reported MD5 and length (10,701,690,962 bytes). V5 lists one additional file of 6,611,416,176 bytes. This flags package reuse. No clinical bytes were inspected and patient overlap cannot be inferred from sizes or checksums.
+
+Both DataCite records state CC BY 4.0. The Figshare licence values were null for both versions. Resolve secondary-use and consent scope with the custodian. [ORACLES-AI](https://doi.org/10.17605/osf.io/mvtw9) again identifies one spoke of the same Chennai-led network. Check clinical sites and patient linkage before proposing any independent population. The [DermaCon-IN v4 DOI](https://doi.org/10.7910/DVN/W7OUZM) continues to state CC BY-NC-SA 4.0 and reports approximately 3,000 patients and 240+ diagnoses. No change to its academic access restriction or earlier taxonomy reconciliation requirement.

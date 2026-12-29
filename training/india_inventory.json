@@ -635,10 +635,18 @@
       "expert": "Expert review reported in article",
       "camera": "OnePlus Nord CE4 Lite 5G, vivo Y33s, Xiaomi 11",
       "environment": "Outpatient and community screening, standardized positioning and light",
-      "access": "Five files in public v5 metadata. No clinical files accessed. CC BY 4.0 reported, version API licence values null on recheck. Reconcile before use.",
-      "integrity": null,
+      "access": "Five files in public v5 metadata. No clinical files accessed. DataCite reports CC BY 4.0 for both v4 and v5. Both Figshare version API licence objects lack licence URLs. Reconcile before use.",
+      "integrity": "Publisher metadata only. All four v4 packages match v5 on declared size and MD5. No clinical payload verification.",
+      "previous_version": {
+        "doi": "10.6084/m9.figshare.30550889.v4",
+        "subjects_reported": 503,
+        "matching_packages": 4,
+        "matching_bytes": 10701690962,
+        "additional_v5_bytes": 6611416176,
+        "patient_overlap_known": false
+      },
       "group_ids": "Participant linkage reported. Custodian reconciliation across SMITA studies required.",
-      "duplicate_risk": "Annotated and unannotated views, multiple photos per person and related SMITA cohorts",
+      "duplicate_risk": "Do not pool v4 and v5. Annotated and unannotated views, multiple photos per person and related SMITA cohorts.",
       "training_ready": false,
       "independent_ready": false,
       "allowed_roles": [],
@@ -1706,6 +1714,35 @@
         "kept": 6
       },
       "medium_snapshot_sha256": "a0a9062f6350b9bcdc48a32f6cfb57f2db3ce5ffb717d21131a4c5e91c9b3f02"
+    },
+    {
+      "domain": "crop",
+      "id": "sangali-satara",
+      "name": "Real Field Crop Image Dataset",
+      "publisher": "Shital Karande and Bindu Garg / IEEE DataPort",
+      "url": "https://doi.org/10.21227/5ytp-dr85",
+      "doi": "10.21227/5ytp-dr85",
+      "country": "IN",
+      "region": "Sangali (publisher spelling) and Satara, Maharashtra",
+      "license": "BY-restricted",
+      "decision": "subscription restricted",
+      "blocker": "Publisher requires subscriber login. No paid access. Tomato classes and farm, plant, session and parent linkage unverified.",
+      "reported_photos": null,
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "Automatically generated segmentation masks. No verified pathology labels.",
+      "expert": null,
+      "camera": null,
+      "environment": "Three field locations reported. Tomato JPEGs 764 by 640.",
+      "access": "Public page and DOI only. Standard dataset with subscription required. Publisher lists 151.37 MB tomato ZIP and 7.52 KB details CSV. No files retrieved.",
+      "integrity": null,
+      "group_ids": "Matching filenames for original, automatic mask and leaf extraction reported. No verified plant keys.",
+      "duplicate_risk": "All three representations share a parent. Separate grape materials and evaluation archive must not be pooled.",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": []
     }
   ]
 }

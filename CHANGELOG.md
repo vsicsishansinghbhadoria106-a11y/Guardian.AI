@@ -73,3 +73,5 @@
 - Added a training-only tomato annotation audit for duplicate boxes, overlap and four input resolutions.
 
 - Verified six additional reptile photos, expanded the list by 19 candidate taxa and added offline coverage checks against batch digests.
+
+- Added a metadata-only CODE version comparison, clinical fingerprint consistency checks and a restriction record for Maharashtra field masks.
