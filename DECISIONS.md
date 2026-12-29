@@ -76,3 +76,5 @@ Handle possible bites and emergency symptoms before educational matches. Keep sa
 Use bounded multilingual concept matching with conservative one-edit spelling candidates and explicit refusals. A neural retrieval model would add weights and runtime costs to this small library. Only an authored response can supply context or a citation. Keep the 588 example queries in development. Evaluate independently with unfamiliar phrasing and reviewers before wider use.
 
 Compare resolution within each architecture and source arm before selecting any configuration. Resample farms in pairs and include every validation photo in coverage accounting. Do not interpret an undefined interval or uniformly rejected outputs as evidence of reliability. Preserve the existing Colab revision while all real cohorts are ineligible.
+
+Use matching filenames and byte lengths to flag possible reused photographs during intake. Neither a matching pair nor a different pair proves byte identity or photographic independence. Require source, farm and plant records before any field comparison.

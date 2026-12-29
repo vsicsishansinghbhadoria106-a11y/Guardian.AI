@@ -73,3 +73,5 @@ Both 160 and 224 px are feasible for a [development comparison on the laptop](ML
 The [chatbot development checks](ASSISTANT_RESEARCH.md#development-checks) now cover 588 prompts and additional conversation tests. Keep specialist and fluent-speaker review open. Next work on Indian tomato field evidence and the matched resolution comparison.
 
 The paired comparison is implemented behind the existing dataset review. Obtain natural field evidence for early blight, late blight, healthy and unsupported plants across distinct farms and capture groups. Keep previous field probes and the Rajasthan training-only audit separate.
+
+Exclude repackaged collections and growth stages from the tomato disease evidence. Prioritize checksummed Sikkim field photos and the controlled Maharashtra comparison.

@@ -87,3 +87,5 @@
 - Tested the distinction between routine brushing guidance and tooth pain requiring dental review, including translated emergency follow-up.
 
 - Added a guarded 160 and 224 px Indian tomato study with matched training arms, paired farm resampling and explicit quality failures. No dataset or classifier was activated.
+
+- Checked tomato catalogue overlap against the pinned historical PlantVillage index. Documented the TNAU count discrepancy and digital twin provenance risk.

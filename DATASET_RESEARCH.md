@@ -235,3 +235,5 @@ The [additional reptile catalogues](INDIA_DATASET_RESEARCH.md#additional-occurre
 The [Mendeley follow-up](INDIA_DATASET_RESEARCH.md#indian-tomato-catalogue-recheck--29-december-2026) records publisher file digests for Sikkim and Maharashtra. Three further leads lack the required field provenance, class evidence or photo rights.
 
 See the [29 December additional source review](INDIA_DATASET_RESEARCH.md#sangali-and-satara). The paired Maharashtra field archive requires a subscription. CODE releases share file declarations and cannot supply separate independent cohorts.
+
+The [Tamil Nadu catalogue review](INDIA_DATASET_RESEARCH.md#tamil-nadu-and-field-catalogue-overlap--29-december-2026) flags 7,304 PlantVillage name and length matches in the Dindigul prefix. No fresh Indian field cohort from these listings.

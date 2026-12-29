@@ -154,3 +154,7 @@ Pushed 60ca385 for the offline lessons, source retrieval and 588 development pro
 Pushed faa8ef3 for the dental regression correction. The [paired study](training/india_crop_pair.py) now runs a closed preflight. The live command returned no approved farm and plant cohort and created no work directory. The [catalogue follow-up](INDIA_DATASET_RESEARCH.md#tomato-field-catalogue-follow-up--29-december-2026) screened metadata for 266 DataCite results and 75 Crossref results. OpenAlex rate-limited a second search. No new eligible photos or independent groups. No real model training or evaluation.
 
 Six synthetic tests covered matched settings, distinct resolutions, eligibility, missing denominators, farm pairing, quality failures, validation membership, input integrity and a mocked 12-fit workflow. After the earlier dental test failure, final discovery passed 197 tests on Python 3.12.4 and 197 on 3.13.13, zero failures or skips. Both dependency checks passed. The 13 notebooks, frontend and classifier runtime were unchanged. Next verify accessible Indian field originals for both blights, reviewed healthy and unsupported controls with farm, plant, session and parent links. No owner GPU action needed.
+
+## Tomato provenance checks · 29 December 2026
+
+After 3ff29be, verified the full TNAU metadata and a bounded Dindigul prefix. Found extensive historical catalogue overlap. Reviewed the GITAM and Rajasthan mirror rights. Added four held entries to the [inventory](training/india_inventory.json). No downloadable training cohort from these listings.
