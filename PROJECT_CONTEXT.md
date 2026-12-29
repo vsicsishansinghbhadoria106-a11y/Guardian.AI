@@ -45,3 +45,5 @@ The [paired tomato study](ML_GUIDE.md#paired-indian-tomato-validation) now has a
 The paired tomato report retains all photo metrics and adds [farm sensitivity](ML_GUIDE.md#farm-sensitivity-in-paired-tomato-reports). A synthetic case demonstrated a reversal from repeated views. No resolution or model was selected.
 
 Two [CC BY crop archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) are verified locally. The 82 Sikkim and 106 Dapoli tomato files are additional source audits, separate from the nine unlabelled GBIF observations. Farm and plant linkage remains unverified. No crop job, held-out evaluation or release authorized.
+
+The [Sikkim timing review](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) found seven close pairs across 14 photos within 30 seconds. A private blank evidence worksheet covers all 82. No farm, session or plant IDs have been inferred.

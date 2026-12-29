@@ -239,3 +239,9 @@ python -m training.india_tomato_qc all
 ```
 
 The first command contacts the DOI and publisher, checks the CC BY 4.0 listing and pinned file details, then verifies or acquires each exact archive. Interrupted transfers retain their partial file. A resumed response must supply the expected range or match the entire saved prefix. A failed checksum cannot create the verified cache entry. Keep blocked files closed. The second command runs offline, verifies the cached archives again and reports aggregate file, image quality and overlap counts. Each command also accepts `sikkim` or `dapoli` individually. The reader streams one photo at a time. Exact duplicate checks use file and decoded RGB SHA-256, with dHash distance at most four for possible near duplicates. Frames larger than 16 megapixels stay out of pixel analysis. No plant IDs, split or model are generated.
+
+### Sikkim provenance review
+
+After archive verification, run `python -m training.india_sikkim_review` locally. It emits [aggregate timing counts](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) only. The optional `--worksheet` creates the ignored `.local/india-catalogues/sikkim-v3/review.json` exactly once. Each entry has the original file digest and direct peers within 30 seconds using the same camera model tag. This window prioritizes manual review. It has no role in model decisions, duplicate grouping or split selection.
+
+Keep the worksheet private. Farm, plant, parent, session, reference label, capture evidence and pathology review start empty. Use source-backed pseudonymous identities and documented review evidence only. The worksheet contains no times, devices, image paths, labels from filenames or photos. A filled worksheet cannot authorize training. Recheck the source review and full India policy separately.

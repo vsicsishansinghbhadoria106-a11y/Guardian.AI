@@ -311,3 +311,18 @@ All 188 tomato entries passed the current minimum dimensions, brightness and con
 Python 3.12.4 and 3.13.13 returned matching source summaries. Across the two collections, 188 decoded images yielded zero shared byte hashes, zero shared pixel hashes and zero cross-source candidate families at dHash distance at most four. Within Sikkim there were no such candidate families. In Maharashtra four families containing ten photos require review, all within folders. A family connects images through a chain of matching pairs. Repeated backgrounds can produce false positives. Cropped or rotated leaf views can escape this screen. Do not silently remove, relabel or assign the ten photos to separate roles.
 
 **Decision** — Sikkim is the strongest acquired natural-field lead for the current task. Only 41 files fall into the three target folders. The 41 other tomato files warrant review for confounding conditions. The [publisher instructions](https://data.mendeley.com/datasets/4wz7zbk635/3) refer to a Tomato_BellPepper_Field_Dataset folder. The verified ZIP uses Tomato_Pepper_Field_Dataset and has the same combined counts. The potato spreadsheet does not validate tomato appearances. Seek image-linked reference assessments and stable farm, plant, parent and session identifiers. Treat uncertain or mixed labels as unresolved. The Dapoli backdrop is controlled and its taxonomy does not align with this task. No verified independent plant groups, eligible training photos, calibration examples or new independent tests in either collection. Archive entries and distinct hashes are not counts of independently captured originals.
+
+## Sikkim capture timing review
+
+[Local metadata analysis](training/india_sikkim_review.py) of the verified [v3 archive](https://doi.org/10.17632/4wz7zbk635.3) found a readable original capture timestamp and camera-model tag for 17 of 82 tomato entries. All 17 share one recorded calendar date and one model tag. For the other 65 this comparison is unavailable. The analysis ignores file modification times. It uses the camera's local clock without assuming its accuracy.
+
+| Maximum separation | Direct pairs with matching model tag | Photos in those pairs | Pairs across different folders |
+|---|---:|---:|---:|
+| 5 seconds | 2 | 4 | 0 |
+| 30 seconds | 7 | 14 | 4 |
+| 120 seconds | 26 | 17 | 15 |
+| 600 seconds | 91 | 17 | 64 |
+
+The windows overlap. Never sum them. At 30 seconds the seven pairs involve 14 photos even though the original visual hash screen found no close families. Inspect potentially related views together when requesting provenance. Two phones can share a model and unrelated plants can be photographed seconds apart. A plant can also appear over many days. Timing cannot prove duplication, disease, a labelling mistake or an independent plant. Zero identity assignments resulted.
+
+A follow-up author search of DataCite datasets covering tomato with Khan (32 records) and solanaceae with Chettri (4 records) found only the existing concept and version DOIs for the two author groups. Crossref also indexed a [Chettri field study](https://doi.org/10.1007/s10343-026-01430-x) and a [Khan and Narvekar study of natural backgrounds](https://doi.org/10.1016/j.jksuci.2020.09.006). Neither catalogue entry established the exact relationship to the two archives. The first publisher request returned 503 and the second resolved to a linking page. No new image rights, labels or groups inferred from shared authorship.

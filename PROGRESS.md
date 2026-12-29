@@ -168,3 +168,7 @@ Pushed 2c15a84 for farm sensitivity. [The Sikkim and Dapoli audit](INDIA_DATASET
 The Python 3.12 source summaries and repeat under 3.13 agree. 82 Sikkim and 106 Dapoli tomato files decoded. Ten Dapoli files form four possible near-duplicate families. No duplicate families across collections. Zero verified independent plants. The next data requirement is expert review and farm, plant, session and parent evidence for the 41 Sikkim target-folder files plus additional independent Indian fields. No eligible fit, test access or app release.
 
 Full discovery passed 211 tests on Python 3.12.4 and 211 on 3.13.13 with zero failures or skips. Both dependency checks passed. The Sikkim publisher explicitly disclaims verified plant-level independent partitions. The private archives remain ignored by Git.
+
+Pushed b960432 for private archive acquisition and QC. On both Python versions the [Sikkim timing screen](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) found seven pairs within 30 seconds, including four across condition folders. The private worksheet passed local checks for 82 unique keys, seven reciprocal links and empty evidence fields. No upload, external contact, training or partitioning.
+
+After adding three capture-review tests, full discovery passed 214 tests each on Python 3.12.4 and 3.13.13. No failures or skips. Both dependency checks passed. Verified the four aggregate timing rows against the local archive. The related author search located no separate released farm groups.

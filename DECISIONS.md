@@ -82,3 +82,5 @@ Use matching filenames and byte lengths to flag possible reused photographs duri
 Retain photo-weighted performance for the expected photo stream. Also compare equal contributions per plant and farm within each class and check leave-one-farm-out sensitivity. Investigate disagreements before choosing a resolution. Reject contradictory capture relationships before fitting.
 
 Sikkim folder labels cannot substitute for tomato pathology review. Do not treat the potato annotation sheet as evidence for tomato. Keep Dapoli Alternaria, mixed damage and leaf miner separate. No automatic mapping to early blight, healthy or generic unknown. Archive checks and quality passes establish neither plant independence nor diagnostic accuracy.
+
+Use original capture times with matching camera model tags to prioritize provenance enquiries only. Preserve direct links, avoid transitive assumptions, and never infer plant identity, disease or independence from timestamps.

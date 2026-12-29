@@ -75,3 +75,5 @@ The [chatbot development checks](ASSISTANT_RESEARCH.md#development-checks) now c
 The paired comparison is implemented behind the existing dataset review. Obtain natural field evidence for early blight, late blight, healthy and unsupported plants across distinct farms and capture groups. Keep previous field probes and the Rajasthan training-only audit separate.
 
 Exclude repackaged collections and growth stages from the tomato disease evidence. The Sikkim and Maharashtra archives now pass checksums. First recover source-backed farm, plant, capture and parent links plus independent review of the 41 Sikkim target-folder entries. Seek additional natural sites and unrelated controls before fitting.
+
+Start Sikkim source linkage review with the seven temporally close pairs. Retain all other photos for equal scrutiny, including 65 without usable capture tags.
