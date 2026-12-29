@@ -28,7 +28,7 @@ The [Assam archive](DATASET_RESEARCH.md#real-world-sources--25-december-follow-u
 
 ## Current scope · India only
 
-New task-specific inputs must be verified Indian originals with permissions, capture evidence, reviewed labels and disjoint groups. This supersedes historical international experiment recommendations. Generic ImageNet provenance is separate. The four models take priority in the order tomato, reptiles, skin and oral. The chatbot continues offline without expansion. See the [India status](INDIA_MODEL_ROADMAP.md), [source inventory](INDIA_DATASET_RESEARCH.md) and [acceptance proposals](MODEL_ACCEPTANCE_CRITERIA.md). No training cohort or application release is approved.
+New task-specific inputs must be verified Indian originals with permissions, capture evidence, reviewed labels and disjoint groups. This supersedes historical international experiment recommendations. Generic ImageNet provenance is separate. The owner approved completing the bounded offline chatbot first, then returning to Indian tomato research. Reptiles, skin and oral follow. See the [India status](INDIA_MODEL_ROADMAP.md), [source inventory](INDIA_DATASET_RESEARCH.md) and [acceptance proposals](MODEL_ACCEPTANCE_CRITERIA.md). No training cohort or application release is approved.
 
 ## India automation status
 

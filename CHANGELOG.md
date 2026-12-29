@@ -79,3 +79,5 @@
 - Fixed the India EfficientNetB0 export path for disconnected normalization inputs. Kept strict rejection of unexpected or connected auxiliary inputs. Regenerated the four India research notebooks.
 
 - Benchmarked MobileNetV3Small and EfficientNetB0 FP32 on the target CPU with synthetic inputs, two image sizes and one or two threads. Recorded initialization time, warm latency, sampled memory and export parity.
+
+- Prioritized suspected bites, breathing or swallowing difficulty and severe bleeding before routine education. Added multilingual emergency and follow-up regression cases.

@@ -50,7 +50,7 @@ Rehearse without internet on the laptop using authorized examples. Document limi
 
 ## Active sequence · India-only models
 
-[India model roadmap](INDIA_MODEL_ROADMAP.md) supersedes earlier training suggestions. First obtain tomato-only counts and group linkage from Sikkim and controlled-farm metadata from Maharashtra, then confirm distinct natural-scene sites. In parallel seek new reptile observers, audited clinical sites and patient overlap decisions. The next gate is data review. Do not start Colab, reopen a reserve or resume interface or assistant development.
+[India model roadmap](INDIA_MODEL_ROADMAP.md) supersedes earlier training suggestions. First obtain tomato-only counts and group linkage from Sikkim and controlled-farm metadata from Maharashtra, then confirm distinct natural-scene sites. In parallel seek new reptile observers, audited clinical sites and patient overlap decisions. The next gate is data review. Complete the [offline assistant](ASSISTANT_RESEARCH.md) first, then return to the tomato scanner. Keep Colab training, independent tests and frontend development paused.
 
 ## Automation milestone
 

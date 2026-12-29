@@ -140,3 +140,7 @@ Pushed 34ea663 for the clinical conflict checks. During a local synthetic timing
 Pushed fc2a5fe for the India exporter and verified all four notebook files byte for byte on GitHub before updating the [Colab links](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026). A local comparison of historical notebooks initially flagged Windows line endings. With CRLF normalized, all nine matched the original Git content. All 13 passed schema checks and cell compilation. The full suite including the [benchmark](training/india_size_bench.py) passed 181 tests on Python 3.12.4 and 181 on 3.13.13. Zero failures and skips. Both dependency checks passed.
 
 The [complete repeat on the AMD A4-7210](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) measured 800 warm calls with synthetic inputs and no task training. At 224 px, two-thread median times were 81.52 ms for MobileNetV3Small and 177.56 ms for EfficientNetB0. Both are feasible research options. No model qualifies for integration. Next seek naturally photographed tomatoes with farm, plant, session and diagnostic evidence, and new observers for the underrepresented Indian reptile pairs. No Colab action, clinical transfer, frontend change or expenditure.
+
+## Guardian Chatbot · 29 December 2026
+
+Resumed from 6cc3f4c with the owner's authorization. Reproduced routine oral advice for breathing difficulty and a missed misspelled cobra bite. Added a separate multilingual escalation layer. Nineteen focused tests passed on each supported Python version. No interface or classifier changes.
