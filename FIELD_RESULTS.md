@@ -309,3 +309,7 @@ The table projects the shorter rectangle side under uniform square resizing. For
 | 320 | 0 | 5 | 5 | 1 |
 
 Small markings may lose detail at 160 px. This does not explain the prior external F1 by itself. The prior classifier and these detection annotations come from different studies. A 224 px input has 1.96 times the pixel count of 160 px. Measure actual CPU latency and peak memory before considering a change. No threshold, image transform or deployed input has changed.
+
+## Paired comparison readiness · 29 December 2026
+
+The standalone [paired comparison](training/india_crop_pair.py) returned `ready=false` before accessing a development package. There is no approved field cohort. No new training or measured field accuracy. The [source review](INDIA_DATASET_RESEARCH.md#tomato-field-catalogue-follow-up--29-december-2026) added no eligible images. Preserve the earlier external macro F1 and the [synthetic CPU results](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) as distinct forms of evidence.

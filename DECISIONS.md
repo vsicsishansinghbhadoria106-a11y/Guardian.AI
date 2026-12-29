@@ -74,3 +74,5 @@ Retain FP32 and both input sizes for a future matched tomato comparison. The [me
 Handle possible bites and emergency symptoms before educational matches. Keep safety rules independent of approximate topic matching. Use only the most recent recognized assistant answer for context, with no stored user profile or network. Return to the India tomato scanner after the bounded assistant milestone.
 
 Use bounded multilingual concept matching with conservative one-edit spelling candidates and explicit refusals. A neural retrieval model would add weights and runtime costs to this small library. Only an authored response can supply context or a citation. Keep the 588 example queries in development. Evaluate independently with unfamiliar phrasing and reviewers before wider use.
+
+Compare resolution within each architecture and source arm before selecting any configuration. Resample farms in pairs and include every validation photo in coverage accounting. Do not interpret an undefined interval or uniformly rejected outputs as evidence of reliability. Preserve the existing Colab revision while all real cohorts are ineligible.

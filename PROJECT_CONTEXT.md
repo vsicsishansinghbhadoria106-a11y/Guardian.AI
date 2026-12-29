@@ -39,3 +39,5 @@ The [28 December review](INDIA_DATASET_RESEARCH.md#india-source-review--28-decem
 The India export pipeline now checks for unused normalization inputs before hashing. The [synthetic laptop measurements](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) support testing both 160 and 224 px on future eligible cohorts. No training or release approvals changed.
 
 The owner-approved [chatbot milestone](ASSISTANT_RESEARCH.md) covers seven core topics and 18 lessons with sources, safety checks and multilingual follow-ups on the local laptop. The next engineering priority is the India tomato scanner. Clinical and translation review remains pending.
+
+The [paired tomato study](ML_GUIDE.md#paired-indian-tomato-validation) now has a local development entry point. No reviewed crop job or split exists. Four India notebooks remain readiness checks.

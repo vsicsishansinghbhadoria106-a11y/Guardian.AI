@@ -85,3 +85,5 @@
 - Added 14 multilingual lessons, context-specific tomato referrals, offline reference lookup, spelling recovery and 588 authored development prompts. Added repeatable CPU and memory checks.
 
 - Tested the distinction between routine brushing guidance and tooth pain requiring dental review, including translated emergency follow-up.
+
+- Added a guarded 160 and 224 px Indian tomato study with matched training arms, paired farm resampling and explicit quality failures. No dataset or classifier was activated.

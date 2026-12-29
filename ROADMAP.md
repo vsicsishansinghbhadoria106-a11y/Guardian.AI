@@ -71,3 +71,5 @@ Keep IEEE DataPort subscriber files closed. Verify patient and site linkage acro
 Both 160 and 224 px are feasible for a [development comparison on the laptop](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026). Obtain pathology-reviewed tomato photos from distinct farms with plant and session identifiers before fitting either resolution.
 
 The [chatbot development checks](ASSISTANT_RESEARCH.md#development-checks) now cover 588 prompts and additional conversation tests. Keep specialist and fluent-speaker review open. Next work on Indian tomato field evidence and the matched resolution comparison.
+
+The paired comparison is implemented behind the existing dataset review. Obtain natural field evidence for early blight, late blight, healthy and unsupported plants across distinct farms and capture groups. Keep previous field probes and the Rajasthan training-only audit separate.

@@ -74,3 +74,7 @@ Sikkim and Maharashtra now have verified publisher file listings. Actual downloa
 Prioritize freely accessible natural field originals with tomato diagnoses. The [Sangali and Satara](INDIA_DATASET_RESEARCH.md#sangali-and-satara) masks would require shared parent groups, but subscription access is outside budget. Treat CODE versions 4 and 5 as overlapping sources. Resolve any near-matching clinical image families assigned to different patients locally.
 
 The [synthetic CPU comparison](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) supports retaining both resolutions in the development plan. At 224 px with two threads the measured warm p95 was 96.82 ms for MobileNetV3Small and 191.84 ms for EfficientNetB0. Recheck each trained candidate with typical phone files and the intended label count. No input size has been selected.
+
+## Paired validation implementation · 29 December 2026
+
+The [local comparison](training/india_crop_pair.py) uses the approved India engine for two resolutions on each of three matched training arms and both lightweight backbones. A real study needs a reviewed job, exact plan pin and explicit resolution comparison selection. No real job has been opened. Use the [protocol](ML_GUIDE.md#paired-indian-tomato-validation) before requesting a GPU. Independent evaluation stays locked.
