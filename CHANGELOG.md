@@ -89,3 +89,5 @@
 - Added a guarded 160 and 224 px Indian tomato study with matched training arms, paired farm resampling and explicit quality failures. No dataset or classifier was activated.
 
 - Checked tomato catalogue overlap against the pinned historical PlantVillage index. Documented the TNAU count discrepancy and digital twin provenance risk.
+
+- Added equal-plant and equal-farm validation summaries, single-farm sensitivity checks and capture identity consistency checks to the paired tomato runner.

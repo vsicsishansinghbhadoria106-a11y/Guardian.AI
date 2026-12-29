@@ -41,3 +41,5 @@ The India export pipeline now checks for unused normalization inputs before hash
 The owner-approved [chatbot milestone](ASSISTANT_RESEARCH.md) covers seven core topics and 18 lessons with sources, safety checks and multilingual follow-ups on the local laptop. The next engineering priority is the India tomato scanner. Clinical and translation review remains pending.
 
 The [paired tomato study](ML_GUIDE.md#paired-indian-tomato-validation) now has a local development entry point. No reviewed crop job or split exists. Four India notebooks remain readiness checks.
+
+The paired tomato report retains all photo metrics and adds [farm sensitivity](ML_GUIDE.md#farm-sensitivity-in-paired-tomato-reports). A synthetic case demonstrated a reversal from repeated views. No resolution or model was selected.

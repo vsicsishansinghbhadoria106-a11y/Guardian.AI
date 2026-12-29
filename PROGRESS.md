@@ -158,3 +158,5 @@ Six synthetic tests covered matched settings, distinct resolutions, eligibility,
 ## Tomato provenance checks · 29 December 2026
 
 After 3ff29be, verified the full TNAU metadata and a bounded Dindigul prefix. Found extensive historical catalogue overlap. Reviewed the GITAM and Rajasthan mirror rights. Added four held entries to the [inventory](training/india_inventory.json). No downloadable training cohort from these listings.
+
+Pushed 2550a07 after correcting a partial-page fixture and passing all 15 catalogue, inventory and publisher tests on both runtimes. The paired comparison now reports plant and farm sensitivity and checks capture consistency before fitting. Eight paired tests passed on Python 3.12 and 3.13. A real preflight stopped without fitting because no reviewed crop cohort is available.

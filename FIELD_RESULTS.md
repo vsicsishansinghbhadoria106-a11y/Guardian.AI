@@ -313,3 +313,7 @@ Small markings may lose detail at 160 px. This does not explain the prior extern
 ## Paired comparison readiness · 29 December 2026
 
 The standalone [paired comparison](training/india_crop_pair.py) returned `ready=false` before accessing a development package. There is no approved field cohort. No new training or measured field accuracy. The [source review](INDIA_DATASET_RESEARCH.md#tomato-field-catalogue-follow-up--29-december-2026) added no eligible images. Preserve the earlier external macro F1 and the [synthetic CPU results](ML_RESULTS.md#synthetic-cpu-sizing--29-december-2026) as distinct forms of evidence.
+
+## Paired study robustness check
+
+A synthetic fixture with six early-blight views across three plants on two farms produced opposite comparisons. At 160 pixels four views of the same plant were correct. At 224 pixels only the other farm's sole plant was correct. Photo-weighted recall fell from 4/6 to 1/6, while equal-plant and equal-farm recall rose from 1/4 to 1/2. Dropping one farm reversed the comparison. The test verifies [how the report handles sampling imbalance](ML_GUIDE.md#farm-sensitivity-in-paired-tomato-reports). These are constructed decisions, with no trained model or measured Indian performance.

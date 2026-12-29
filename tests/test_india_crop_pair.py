@@ -53,6 +53,9 @@ class TomatoPair(unittest.TestCase):
         self.assertAlmostEqual(large["final"]["accepted_accuracy"]["rate"],5/6)
         self.assertAlmostEqual(large["final"]["false_rejection"]["rate"],1/6)
         self.assertEqual(report["paired"]["metrics"]["false_acceptance"]["delta"],.5)
+        unknown = report["farm_sensitivity"]["classes"]["__unknown__"]
+        self.assertEqual(unknown["false_acceptance"], [0., .5])
+        self.assertEqual(unknown["highest_farm_false_acceptance"], [0., 1.])
         self.assertEqual(report["paired"]["metrics"]["recall_early_blight"]["delta"],-.5)
         self.assertEqual(report["paired"]["metrics"]["supported_coverage"]["delta"],0.)
         self.assertNotIn(early,json.dumps(report, allow_nan=False))
@@ -162,3 +165,50 @@ class TomatoPair(unittest.TestCase):
                 self.assertEqual(report["independent_test"],"locked")
                 self.assertNotIn(next(iter(sample[160])),file.read_text(encoding="utf8"))
             self.assertFalse(list(Path(tmp).rglob("*.onnx")))
+
+    def test_burst_can_reverse_photo_weighted_comparison(self):
+        from test_india_policy import digest
+        plan = study()
+        a, b = [row for row in plan["rows"] if row["split"] == "validation"
+                and row["label"] == "early_blight"]
+        for n in range(4):
+            # Three more photos from one plant and a distinct plant on the same farm.
+            plan["rows"].append(dict(a, sha256=digest(f"photo-{n}"), pixels=digest(f"px-{n}"),
+                                     parent=digest(f"original-{n}"), dhash=digest(f"d-{n}")[:16],
+                                     plant=a["plant"] if n < 3 else digest("second plant")))
+        answers = synthetic(plan)
+        answers[160][b["sha256"]] = None
+        answers[160][plan["rows"][-1]["sha256"]] = None
+        for row in plan["rows"]:
+            if row["farm"] == a["farm"]:
+                answers[224][row["sha256"]] = None
+        with pin(plan), patch.object(pair, "DRAWS", 30):
+            report = pair.compare(plan, answers, {160:1., 224:1.})
+            plan["rows"].reverse()
+            reverse = pair.compare(plan, answers, {160:1., 224:1.})
+        self.assertAlmostEqual(report["paired"]["metrics"]["recall_early_blight"]["delta"], -.5)
+        sensitivity = report["farm_sensitivity"]
+        self.assertEqual(sensitivity, reverse["farm_sensitivity"])
+        entry = sensitivity["classes"]["early_blight"]
+        self.assertEqual((entry["photos"], entry["plants"], entry["farms"]), (6, 3, 2))
+        self.assertEqual(entry["recall"], [.25, .5])
+        self.assertEqual(entry["coverage"], entry["recall"])
+        self.assertEqual(entry["largest_farm_photo_share"], 5/6)
+        self.assertAlmostEqual(sensitivity["delta"], 1/12)
+        self.assertTrue(sensitivity["opposite_directions"])
+        self.assertNotIn(a["farm"], json.dumps(report, allow_nan=False))
+
+    def test_contradictory_nesting_stops_arms_before_fitting(self):
+        for field in ("plant", "session", "parent"):
+            plan = study()
+            a, b = [r for r in plan["rows"] if r["split"] == "validation"
+                    and r["label"] == "early_blight"]
+            b[field] = a[field]
+            with pin(plan), self.assertRaisesRegex(ValueError, "Inconsistent"):
+                pair._study_arms(plan)
+        plan = study()
+        plan["sources"]["sample"]["states"].append("TN")
+        rows = [r for r in plan["rows"] if r["split"] == "validation"]
+        rows[1].update(state="TN", farm=rows[0]["farm"])
+        with pin(plan), self.assertRaisesRegex(ValueError, "farm to state"):
+            pair._study_arms(plan)

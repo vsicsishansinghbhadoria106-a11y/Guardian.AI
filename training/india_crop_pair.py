@@ -74,9 +74,75 @@ def _paired(farms):
                 method="paired validation farm percentile bootstrap", metrics=result)
 
 
+def _study_arms(plan):
+    arms = matched_arms(plan)
+    # Independence across splits is checked by audit(). Also require coherent
+    # nesting inside each development split before treating farms as clusters.
+    links = {}
+    for row in plan["rows"]:
+        if row["split"] == "locked":
+            continue
+        for child, parent in (("farm", "state"), ("plant", "farm"), ("session", "farm"),
+                              ("parent", "plant"), ("parent", "session")):
+            key = child, row[child], parent
+            if links.setdefault(key, row[parent]) != row[parent]:
+                raise ValueError(f"Inconsistent {child} to {parent} grouping")
+    return arms
+
+
+def _balance(rows, outcomes):
+    """Equal plant within farm, then equal farm within each reference class."""
+    result = {}
+    supported = []
+    for truth, label in enumerate(LABELS):
+        farms = {}
+        counts = Counter()
+        for row in rows:
+            if row["label"] != label:
+                continue
+            counts[row["farm"]] += 1
+            plants = farms.setdefault(row["farm"], {})
+            hits = plants.setdefault(row["plant"], np.zeros((2, len(LABELS)), dtype=int))
+            for index, size in enumerate(SIZES):
+                hits[index, outcomes[size][row["sha256"]]] += 1
+        if len(farms) < 2:
+            raise ValueError("Insufficient farms for sensitivity analysis")
+        rates = {}
+        for farm, plants in sorted(farms.items()):
+            hist = np.stack([plants[k] for k in sorted(plants)])
+            rates[farm] = (hist / hist.sum(axis=-1, keepdims=True)).mean(axis=0)
+        averages = np.stack(list(rates.values()))
+        entry = dict(photos=counts.total(), plants=sum(map(len, farms.values())), farms=len(farms),
+                     largest_farm_photo_share=max(counts.values()) / counts.total())
+        if truth == len(LABELS)-1:
+            entry["false_acceptance"] = (1 - averages[:, :, -1]).mean(axis=0).tolist()
+            entry["highest_farm_false_acceptance"] = (1 - averages[:, :, -1]).max(axis=0).tolist()
+        else:
+            recalls = averages[:, :, truth]
+            entry.update(recall=recalls.mean(axis=0).tolist(),
+                         lowest_farm_recall=recalls.min(axis=0).tolist(),
+                         coverage=(1 - averages[:, :, -1]).mean(axis=0).tolist())
+            supported.append({farm: matrix[:, truth] for farm, matrix in rates.items()})
+        result[label] = entry
+
+    # Omit each whole supported farm once, including all its represented labels.
+    totals = [np.stack(list(by_farm.values())).sum(axis=0) for by_farm in supported]
+    macro = np.mean([s / len(f) for s, f in zip(totals, supported)], axis=0)
+    deltas = []
+    for farm in sorted(set().union(*supported)):
+        without = [(s - f.get(farm, 0)) / (len(f) - int(farm in f))
+                   for s, f in zip(totals, supported)]
+        a, b = np.mean(without, axis=0)
+        deltas.append(float(b - a))
+    return dict(sizes=list(SIZES), classes=result, supported_macro_recall=macro.tolist(),
+                delta=float(macro[1] - macro[0]), supported_farms=len(deltas),
+                leave_one_farm_out_delta_range=[min(deltas), max(deltas)],
+                opposite_directions=min(deltas) < -1e-12 and max(deltas) > 1e-12)
+
+
 def compare(plan, outputs, temperatures):
     """Accept only complete validation logits, with a separate calibrated temperature per size."""
-    matched_arms(plan)
+    _study_arms(plan)
     if set(outputs) != set(SIZES) or set(temperatures) != set(SIZES):
         raise ValueError("Both predeclared resolutions are required")
     rows = [r for r in plan["rows"] if r["split"] == "validation"]
@@ -85,7 +151,7 @@ def compare(plan, outputs, temperatures):
     matrices = np.zeros((len(keys), 2, len(LABELS), len(LABELS)), dtype=np.int64)
     reports = {}
     changes = Counter()
-    previous = {}
+    outcomes = {size: {} for size in SIZES}
     for index, size in enumerate(SIZES):
         scores = outputs[size]
         report = validation_report(plan, scores, temperature=temperatures[size])
@@ -100,12 +166,13 @@ def compare(plan, outputs, temperatures):
                     j = LABELS.index(decision.label)
             matrices[indices[row["farm"]],index,i,j] += 1
             if index:
-                changes[f"{previous[key]}_to_{j}"] += 1
-            previous[key] = j
+                changes[f"{outcomes[SIZES[0]][key]}_to_{j}"] += 1
+            outcomes[size][key] = j
         if matrices[:,index].sum(axis=0).tolist() != report["final"]["confusion"]:
             raise ValueError("Inconsistent final confusion matrix")
     return dict(stage="development", independent_test="locked", labels=list(LABELS),
-                validation=reports, transitions=dict(changes), paired=_paired(matrices))
+                validation=reports, transitions=dict(changes), paired=_paired(matrices),
+                farm_sensitivity=_balance(rows, outcomes))
 
 
 def _predict(plan, root, cfg, selected, assets, architecture, temperature):
@@ -154,7 +221,7 @@ def run(work):
         root.mkdir()
         plan = unpack(download(job, temp), "crop", root)
         pin = verify_development(plan, root)["plan_sha256"]
-        arms = matched_arms(plan)
+        arms = _study_arms(plan)
         code = {p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")}
         experiment = split_hash([pin, job["sha256"], code, tf.__version__, np.__version__])
         directory = work/("resolution-"+uuid4().hex)

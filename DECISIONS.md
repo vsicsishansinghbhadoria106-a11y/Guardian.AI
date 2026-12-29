@@ -78,3 +78,5 @@ Use bounded multilingual concept matching with conservative one-edit spelling ca
 Compare resolution within each architecture and source arm before selecting any configuration. Resample farms in pairs and include every validation photo in coverage accounting. Do not interpret an undefined interval or uniformly rejected outputs as evidence of reliability. Preserve the existing Colab revision while all real cohorts are ineligible.
 
 Use matching filenames and byte lengths to flag possible reused photographs during intake. Neither a matching pair nor a different pair proves byte identity or photographic independence. Require source, farm and plant records before any field comparison.
+
+Retain photo-weighted performance for the expected photo stream. Also compare equal contributions per plant and farm within each class and check leave-one-farm-out sensitivity. Investigate disagreements before choosing a resolution. Reject contradictory capture relationships before fitting.
