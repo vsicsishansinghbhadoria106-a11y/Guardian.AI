@@ -8,12 +8,37 @@ from .data import components, split_hash
 from .india_policy import audit, verify_development
 
 
+def _interleave(items):
+    """One plant per farm per round until the smaller farms are exhausted."""
+    ranks = {}
+    ordered = []
+    for row in sorted(items, key=lambda r: split_hash(["india-tomato-01", r["sha256"]])):
+        farm = row["farm"]
+        rank = ranks.get(farm, 0)
+        ranks[farm] = rank + 1
+        ordered.append((rank, row))
+    # Stable order preserves deterministic hash ties within each round.
+    return [row for _, row in sorted(ordered, key=lambda x: x[0])]
+
+
+def _check_lineage(rows):
+    """Even within one role, contradictory groups cannot count as independent."""
+    links = {}
+    for row in rows:
+        for child, parent in (("farm", "state"), ("plant", "farm"), ("session", "farm"),
+                              ("parent", "plant"), ("parent", "session")):
+            key = child, row[child], parent
+            if links.setdefault(key, row[parent]) != row[parent]:
+                raise ValueError(f"Inconsistent {child} to {parent} grouping")
+
+
 def matched_arms(plan):
     """Balance at the plant level with identical unsupported training examples."""
     summary = audit(plan)
     if summary["domain"] != "crop":
         raise ValueError("Expected a tomato plan")
     rows = [r for r in plan["rows"] if r["split"] != "locked"]
+    _check_lineage(rows)
     sources = plan["sources"]
     units, farms = {}, defaultdict(set)
     train = []
@@ -36,8 +61,8 @@ def matched_arms(plan):
         row = min(family, key=lambda x: x["sha256"])
         _, setting, label = units[row["plant"]]
         buckets[setting, label].append(row)
-    for items in buckets.values():
-        items.sort(key=lambda r: split_hash(["india-tomato-01", r["sha256"]]))
+    for bucket, items in buckets.items():
+        buckets[bucket] = _interleave(items)
     supported = LABELS[:-1]
     n = min(len(buckets[s, label]) for s in ("controlled", "field") for label in supported)
     n -= n % 2
@@ -48,8 +73,14 @@ def matched_arms(plan):
     for name, fraction in (("controlled", 0), ("field", n), ("mixed", n//2)):
         selected = negatives[:n].copy()
         for label in supported:
-            selected.extend(buckets["field", label][:fraction])
-            selected.extend(buckets["controlled", label][:n-fraction])
+            field = buckets["field", label][:fraction]
+            paper = buckets["controlled", label][:n-fraction]
+            # With two units, the first field and controlled plants can share a
+            # farm even when both full arms have two farms. Use the other site.
+            if n == 2 and fraction == 1 and field[0]["farm"] == paper[0]["farm"]:
+                paper = buckets["controlled", label][1:2]
+            selected.extend(field)
+            selected.extend(paper)
         if any(len({r["farm"] for r in selected if r["label"] == label}) < 2 for label in LABELS):
             raise ValueError("Single farm dominates a training class")
         arms[name] = sorted(r["sha256"] for r in selected)

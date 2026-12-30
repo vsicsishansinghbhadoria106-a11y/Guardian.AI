@@ -79,3 +79,5 @@ Exclude repackaged collections and growth stages from the tomato disease evidenc
 Start Sikkim source linkage review with the seven temporally close pairs. Retain all other photos for equal scrutiny, including 65 without usable capture tags.
 
 Check for source-confirmed capture locations and anonymous field groups behind Digital Green submissions. Keep search results, enhanced duplicates and unseparated TriCrop photos outside all experiments.
+
+Obtain source evidence before fitting any field model. Once approved, keep stretch as the baseline, investigate full-frame aspect-preserving resize at 224 px, and report coverage, false acceptance and worst-farm recall together. Validate each transform in training, export and offline use before any product change.

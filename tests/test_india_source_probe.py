@@ -63,6 +63,21 @@ class SourceProbe(unittest.TestCase):
             for row in plan["rows"]:
                 if row["split"] == "train":
                     row["session"] = digest("one shared capture session")
+            with pin(plan), self.assertRaisesRegex(ValueError, "session to farm"):
+                run(plan, root)
+
+    def test_paired_farms_cannot_remove_a_whole_class(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = training_only(root)
+            # Valid individual sessions, but each early-blight pair spans
+            # both farms. Holding either pair out leaves no training pair.
+            for source in ("sample", "paper"):
+                rows = [r for r in plan["rows"] if r["split"] == "train"
+                        and r["label"] == "early_blight" and r["source"] == source]
+                rows.sort(key=lambda r: r["sha256"], reverse=source == "paper")
+                for i, row in enumerate(rows):
+                    row["farm"] = digest("farm " + str(i))
             with pin(plan), self.assertRaisesRegex(ValueError, "related farms"):
                 run(plan, root)
 

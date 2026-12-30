@@ -97,3 +97,6 @@
 - Checked Sikkim capture timing and generated a private, write-once review worksheet with no automatic group or label assignments.
 
 - Added a metadata audit of farmer-submitted tomato annotations and three ZIP directories. Flagged repeated reviews and historical overlap.
+
+- Interleaved training plants by farm before sampling and extended within-split lineage checks to all tomato training paths. Updated the shared sampler embedded in the four India notebooks.
+- Added a full-frame geometry audit and matched-coverage validation diagnostics with fixed rejection safeguards.

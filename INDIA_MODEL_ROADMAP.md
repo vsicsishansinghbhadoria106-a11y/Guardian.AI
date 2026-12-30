@@ -82,3 +82,9 @@ The [local comparison](training/india_crop_pair.py) uses the approved India engi
 ### Sikkim and Maharashtra intake
 
 [Checksum and image audits](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) are complete. Still blocked at group and label verification. Use Sikkim as the priority natural-background lead for source-backed reviews of early blight, late blight, controls and possible mimics. Dapoli is a controlled source with different labels. It cannot supply the missing natural independent farms. Keep development and any future independent source in different collections and states.
+
+### Tomato training and evaluation readiness · 30 December 2026
+
+The sampler now interleaves plants across farms before taking class quotas in each training setting. A single farm still fails. Validation and calibration stay on disjoint field groups. The paired development runner reports both the original operating points and the largest common positive supported coverage achievable without relaxing either one. Artificial, field and controlled validation outcomes cannot establish independent release evidence.
+
+[Framing measurements](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) justify comparing the current transform to a full-frame 224 px alternative after cohort review. The current stretch contract, validation lock and production configuration remain unchanged.

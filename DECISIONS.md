@@ -86,3 +86,9 @@ Sikkim folder labels cannot substitute for tomato pathology review. Do not treat
 Use original capture times with matching camera model tags to prioritize provenance enquiries only. Preserve direct links, avoid transitive assumptions, and never infer plant identity, disease or independence from timestamps.
 
 Farmer registration cannot establish a photo's capture state. Count distinct photo IDs before reviews and retain mixed conditions or expert disagreement explicitly. Never infer healthy controls or independent units from pooled listings.
+
+## 30 December 2026 · Indian tomato validation
+
+Sample distinct available farms before taking additional plants from the same farm. Keep equal numbers per condition and identical field negatives across experiments. Validate group relationships before matching. Do not discard a field collection because the first two plants in hash order happen to be from one farm.
+
+Compare the two input sizes at the largest positive supported count both can attain using only stricter confidence cuts or their original cut. Never split a confidence tie to hit a target. Retain the complete original reports. This validation diagnostic cannot choose a deployment threshold. No access to independent labels or images.

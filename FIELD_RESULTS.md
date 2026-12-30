@@ -321,3 +321,27 @@ A synthetic fixture with six early-blight views across three plants on two farms
 ## Indian source quality checks · 29 December 2026
 
 [Archived photos](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) show why the next study needs source-aware review. All 188 JPEGs met the basic quality thresholds at both sizes. In Sikkim the long-to-short side ratio reached 1.5 on 5/14 early-blight entries, 0/17 late-blight entries and 0/10 healthy entries. The current square resize would distort elongated frames more. The difference could reflect capture, editing or chance. Inspect the original capture protocol and compare aspect-preserving preprocessing on future approved validation farms. Do not infer disease from shape, tune on these folders or attribute the historical generalization gap to this observation.
+
+## Tomato framing and farm sampling · 30 December 2026
+
+The [input audit](training/india_crop_framing.py) used only the 82 tomato JPEGs from [Chettri et al., Sikkim v3](https://doi.org/10.17632/4wz7zbk635.3), CC BY 4.0. The local, in-memory audit applies EXIF orientation, measures the current square stretch and compares it with bilinear resizing to fit the whole frame with neutral grey padding. No image or per-file measurement was retained by the tool. The second Python environment reproduced all aggregates.
+
+| Whole-frame measurement | 160 px | 224 px |
+|---|---:|---:|
+| Minimum short edge of actual content | 91 px | 127 px |
+| Median short edge of actual content | 137 px | 192 px |
+| Frames with fewer than 128 content pixels on the short edge | 26 | 1 |
+| Median padded area | 14.38% | 14.29% |
+| Brightness and contrast passes, stretched / content / padded | 82 / 82 / 82 | 82 / 82 / 82 |
+
+The 128-pixel reference is descriptive. It has no role in rejection. Direct stretch changes relative axis scales by a median 1.17× and up to 1.76×. A centred square cut would discard a median 14.4% of source area. At least a quarter is lost in 19 frames and at least a third in eight, including five of the 14 early-blight folder entries. Area loss alone does not reveal whether the lost area contains a lesion. Padding can create artificial contrast, as the flat-colour test demonstrates. Check photo content separately from any padding in a future transform study. Input geometry cannot establish a preferable classifier.
+
+**Synthetic sampling experiment.** In each of 1,000 trials, take four plants from 16 candidate plants on three farms with 12, 3 and 1 plants. Set each synthetic SHA to `split_hash([trial, farm, plant])` with zero-based indices. Compare sorting by `split_hash(["india-tomato-01", sha])` with [farm interleaving](training/india_crop.py). Both Python versions reproduced the results.
+
+| Farms represented | Original ordering | Interleaved |
+|---|---:|---:|
+| One | 280 | 0 |
+| Two | 598 | 0 |
+| Three | 122 | 1,000 |
+
+The original one-farm subsets would have caused preflight to abort. Interleaving improves site coverage in this fixture. It cannot make an inadequate collection representative. No real cohort was fitted or scored.

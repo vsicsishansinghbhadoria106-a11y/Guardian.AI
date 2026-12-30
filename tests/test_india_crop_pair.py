@@ -205,10 +205,50 @@ class TomatoPair(unittest.TestCase):
                     and r["label"] == "early_blight"]
             b[field] = a[field]
             with pin(plan), self.assertRaisesRegex(ValueError, "Inconsistent"):
-                pair._study_arms(plan)
+                pair.matched_arms(plan)
         plan = study()
         plan["sources"]["sample"]["states"].append("TN")
         rows = [r for r in plan["rows"] if r["split"] == "validation"]
         rows[1].update(state="TN", farm=rows[0]["farm"])
         with pin(plan), self.assertRaisesRegex(ValueError, "farm to state"):
-            pair._study_arms(plan)
+            pair.matched_arms(plan)
+
+    def test_stricter_coverage_replay_keeps_unsupported_and_quality_failures(self):
+        plan = study()
+        answers = synthetic(plan)
+        # 160 accepts six supported and one unsupported. 224 withholds two.
+        keys = list(answers[160])
+        for i, key in enumerate(keys):
+            answers[160][key] = (np.array(answers[160][key]) * ((12-i)/12)).tolist()
+        answers[160][keys[3]] = [11,0,0,0]
+        answers[224][keys[0]] = None
+        answers[224][keys[1]] = [0,0,0,0]
+        with pin(plan), patch.object(pair,"DRAWS",20):
+            r = pair.compare(plan, answers, {160:1.,224:1.})
+        self.assertEqual(r["validation"]["160"]["final"]["supported_coverage"]["count"],6)
+        paired = r["matched_coverage"]
+        self.assertTrue(paired["available"])
+        self.assertEqual(paired["supported_accepted"],4)
+        smaller, larger = (paired["validation"][n] for n in ("160","224"))
+        self.assertGreater(smaller["threshold"], .75)
+        self.assertEqual(larger["threshold"], .75)
+        self.assertEqual(smaller["final"]["accepted_accuracy"]["rate"], 4/5)
+        self.assertEqual(smaller["final"]["false_acceptance"]["count"], 1)
+        self.assertEqual(larger["decisions"]["quality"], 1)
+        for entry in (smaller, larger):
+            self.assertEqual(entry["final"]["supported_coverage"]["rate"], 4/6)
+            self.assertEqual(entry["final"]["false_rejection"]["count"], 2)
+
+    def test_matched_coverage_never_breaks_ties_or_rewards_reject_all(self):
+        plan = study()
+        answers = synthetic(plan)
+        with pin(plan), patch.object(pair,"DRAWS",20):
+            report = pair.compare(plan, answers, {160:1.,224:1.})
+            self.assertEqual(report["matched_coverage"]["supported_accepted"],6)
+            answers[160][next(iter(answers[160]))] = None
+            report = pair.compare(plan, answers, {160:1.,224:1.})
+            self.assertFalse(report["matched_coverage"]["available"])
+            answers[160] = dict.fromkeys(answers[160])
+            report = pair.compare(plan, answers, {160:1.,224:1.})
+            self.assertFalse(report["matched_coverage"]["available"])
+            self.assertIsNone(report["validation"]["160"]["final"]["accepted_accuracy"]["rate"])

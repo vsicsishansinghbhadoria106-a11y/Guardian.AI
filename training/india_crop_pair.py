@@ -74,22 +74,6 @@ def _paired(farms):
                 method="paired validation farm percentile bootstrap", metrics=result)
 
 
-def _study_arms(plan):
-    arms = matched_arms(plan)
-    # Independence across splits is checked by audit(). Also require coherent
-    # nesting inside each development split before treating farms as clusters.
-    links = {}
-    for row in plan["rows"]:
-        if row["split"] == "locked":
-            continue
-        for child, parent in (("farm", "state"), ("plant", "farm"), ("session", "farm"),
-                              ("parent", "plant"), ("parent", "session")):
-            key = child, row[child], parent
-            if links.setdefault(key, row[parent]) != row[parent]:
-                raise ValueError(f"Inconsistent {child} to {parent} grouping")
-    return arms
-
-
 def _balance(rows, outcomes):
     """Equal plant within farm, then equal farm within each reference class."""
     result = {}
@@ -140,9 +124,47 @@ def _balance(rows, outcomes):
                 opposite_directions=min(deltas) < -1e-12 and max(deltas) > 1e-12)
 
 
+def _matched_coverage(plan, outputs, temperatures, reports, accepted):
+    """Compare only attainable coverage. Never weaken either reviewed setting."""
+    thresholds = {}
+    for size in SIZES:
+        # Reject ties as a block when making the cut stricter. Unsupported
+        # examples never choose the threshold, but still count against precision.
+        grouped = Counter(accepted[size])
+        cuts = {}
+        count = 0
+        for confidence in sorted(grouped, reverse=True):
+            count += grouped[confidence]
+            cuts[count] = confidence
+        if count:
+            cuts[count] = reports[str(size)]["threshold"]
+        thresholds[size] = cuts
+    choices = set.intersection(*(set(cuts) for cuts in thresholds.values()))
+    if not choices:
+        return dict(available=False, reason="No common positive coverage without splitting ties")
+    limit = max(choices)
+    comparisons = {}
+    for size in SIZES:
+        previous = reports[str(size)]
+        cut = thresholds[size][limit]
+        if cut == previous["threshold"]:
+            metrics = previous
+        else:
+            metrics = validation_report(plan, outputs[size], temperature=temperatures[size],
+                                        threshold=cut, margin=previous["margin"])
+        final = metrics["final"]
+        if final["supported_coverage"]["count"] != limit:
+            raise ValueError("Mismatched coverage after replay")
+        comparisons[str(size)] = dict(threshold=cut, margin=metrics["margin"], final=final,
+                                      confident_errors=metrics["confident_errors"],
+                                      decisions=metrics["decisions"])
+    return dict(available=True, supported_accepted=limit, validation=comparisons,
+                purpose="descriptive development comparison only")
+
+
 def compare(plan, outputs, temperatures):
     """Accept only complete validation logits, with a separate calibrated temperature per size."""
-    _study_arms(plan)
+    matched_arms(plan)
     if set(outputs) != set(SIZES) or set(temperatures) != set(SIZES):
         raise ValueError("Both predeclared resolutions are required")
     rows = [r for r in plan["rows"] if r["split"] == "validation"]
@@ -152,6 +174,7 @@ def compare(plan, outputs, temperatures):
     reports = {}
     changes = Counter()
     outcomes = {size: {} for size in SIZES}
+    accepted = {size: [] for size in SIZES}
     for index, size in enumerate(SIZES):
         scores = outputs[size]
         report = validation_report(plan, scores, temperature=temperatures[size])
@@ -164,6 +187,8 @@ def compare(plan, outputs, temperatures):
                 decision = decide(p, LABELS, report["threshold"], report["margin"])
                 if decision.label:
                     j = LABELS.index(decision.label)
+                    if i != len(LABELS)-1:
+                        accepted[size].append(float(p[j]))
             matrices[indices[row["farm"]],index,i,j] += 1
             if index:
                 changes[f"{outcomes[SIZES[0]][key]}_to_{j}"] += 1
@@ -172,7 +197,8 @@ def compare(plan, outputs, temperatures):
             raise ValueError("Inconsistent final confusion matrix")
     return dict(stage="development", independent_test="locked", labels=list(LABELS),
                 validation=reports, transitions=dict(changes), paired=_paired(matrices),
-                farm_sensitivity=_balance(rows, outcomes))
+                farm_sensitivity=_balance(rows, outcomes),
+                matched_coverage=_matched_coverage(plan, outputs, temperatures, reports, accepted))
 
 
 def _predict(plan, root, cfg, selected, assets, architecture, temperature):
@@ -221,7 +247,7 @@ def run(work):
         root.mkdir()
         plan = unpack(download(job, temp), "crop", root)
         pin = verify_development(plan, root)["plan_sha256"]
-        arms = _study_arms(plan)
+        arms = matched_arms(plan)
         code = {p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")}
         experiment = split_hash([pin, job["sha256"], code, tf.__version__, np.__version__])
         directory = work/("resolution-"+uuid4().hex)

@@ -49,3 +49,5 @@ Two [CC BY crop archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archi
 The [Sikkim timing review](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) found seven close pairs across 14 photos within 30 seconds. A private blank evidence worksheet covers all 82. No farm, session or plant IDs have been inferred.
 
 The [farmer submission review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) isolated 46 tomato IDs associated with Indian registrations. No additional verified photo locations or plant groups resulted.
+
+[Tomato sampling and input checks](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) now cover farm representation and image distortion. Local paired validation also compares candidates at equal supported coverage. No training, deployment or release switch changed.

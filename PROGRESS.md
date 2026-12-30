@@ -176,3 +176,7 @@ After adding three capture-review tests, full discovery passed 214 tests each on
 ## Tomato evidence · 30 December 2026
 
 Continued from a2c4e42. Verified Digital Green's release card and annotation table and three exact archive directory ranges without requesting photographs. Added three held sources to the inventory. [Source results](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) leave the crop preflight closed. No new eligible farm groups or independent data.
+
+Pushed 48e5f00 for the registration and reuse audit. The five new catalogue tests and six inventory tests passed on both Python versions. The [framing audit](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) and 1,000 synthetic plant-selection trials agreed across Python versions. Updated sampling and capture consistency checks for all future crop arms. Added matched-coverage replay in the standalone paired comparison. No threshold was lowered.
+
+Regenerated the original notebook first, then the field notebooks and India notebooks. Verified that the nine historical notebooks are unchanged and each India notebook differs only in the shared tomato selection cell. All four ran the no-install preflight in both test environments. The release registry, India jobs and plan pins are still empty.
