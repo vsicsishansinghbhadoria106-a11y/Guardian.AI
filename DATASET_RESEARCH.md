@@ -239,3 +239,5 @@ See the [29 December additional source review](INDIA_DATASET_RESEARCH.md#sangali
 The [Tamil Nadu catalogue review](INDIA_DATASET_RESEARCH.md#tamil-nadu-and-field-catalogue-overlap--29-december-2026) flags 7,304 PlantVillage name and length matches in the Dindigul prefix. No fresh Indian field cohort from these listings.
 
 Both [Indian tomato archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) now match their publisher SHA-256 pins. Sikkim v3 has 82 field tomato entries. Maharashtra v1 has 106 paper-background entries. Keep these separate and outside training.
+
+The [30 December review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) distinguishes farmer registration from capture location, separates raw and enhanced files and flags reused tomato catalogue entries.

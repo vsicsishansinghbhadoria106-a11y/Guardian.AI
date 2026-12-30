@@ -32,7 +32,7 @@ New task-specific inputs must be verified Indian originals with permissions, cap
 
 ## India automation status
 
-Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) use explicit source permissions and deterministic grouped splits. All currently stop at preflight. No clinical cloud run is authorized. The [source ledger](training/india_inventory.json) contains 51 review entries. The 64 wildlife and 9 tomato observations are quality-review material only. New model training and the independent lock remain closed.
+Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) use explicit source permissions and deterministic grouped splits. All currently stop at preflight. No clinical cloud run is authorized. The [source ledger](training/india_inventory.json) contains 54 review entries. The 64 wildlife and 9 tomato observations are quality-review material only. New model training and the independent lock remain closed.
 
 The [28 December review](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) identifies DermaCon-IN and the CODE collection site. Both remain on hold. The clinical linkage tests used synthetic records. The restricted Rajasthan archive passed its checksum and annotation audit but lacks verified plant groups and three-class coverage. The capture bias diagnostic has been tested with synthetic training images. No new Indian disease or species classifier was fitted.
 
@@ -47,3 +47,5 @@ The paired tomato report retains all photo metrics and adds [farm sensitivity](M
 Two [CC BY crop archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) are verified locally. The 82 Sikkim and 106 Dapoli tomato files are additional source audits, separate from the nine unlabelled GBIF observations. Farm and plant linkage remains unverified. No crop job, held-out evaluation or release authorized.
 
 The [Sikkim timing review](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) found seven close pairs across 14 photos within 30 seconds. A private blank evidence worksheet covers all 82. No farm, session or plant IDs have been inferred.
+
+The [farmer submission review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) isolated 46 tomato IDs associated with Indian registrations. No additional verified photo locations or plant groups resulted.

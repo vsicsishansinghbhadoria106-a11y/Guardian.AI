@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "scope": "IN only, research only. Null means unverified. Counts are publisher reports unless marked verified. No record here authorizes ingestion.",
   "terms": {
     "GBIF-record": "Open occurrence metadata only. No verified media permission. No photo access, commercial use or redistribution by this project.",
@@ -2146,6 +2146,194 @@
       "allowed_roles": [],
       "parent": "tomato-village",
       "upstream": "https://www.kaggle.com/datasets/mamtag/tomato-village"
+    },
+    {
+      "domain": "crop",
+      "id": "digital-green",
+      "name": "Crop Disease Expert Annotations",
+      "publisher": "Digital Green / Farmer.Chat",
+      "url": "https://huggingface.co/datasets/DigiGreen/Crop_Disease_Images/tree/2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+      "doi": null,
+      "country": null,
+      "region": "Registration in 14 Indian states plus one foreign record. No image-level location proof.",
+      "license": "BY",
+      "decision": "hold",
+      "blocker": "Do not transfer registration to capture location. No farm, plant, session or parent keys. No image use.",
+      "reported_photos": 989,
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "Agronomist review. Multi-diagnosis and repeated reviews retained separately.",
+      "expert": "Agronomists reported",
+      "camera": null,
+      "environment": "Smallholder field photos submitted to Farmer.Chat, December 2024 through March 2025 per card.",
+      "access": "CC BY 4.0 card and annotation CSV. Media excluded from this review.",
+      "integrity": {
+        "README.md": {
+          "size": 6100,
+          "sha256": "a7869358657cb7a7652766368cdb737a27814c649758418f600b8aafe4449be2"
+        },
+        "annotations.csv": {
+          "size": 365776,
+          "sha256": "dafe1504aeae926e304f1ae852692a8d4bc48a764a5d5ff4bb6d66983d766657"
+        }
+      },
+      "group_ids": null,
+      "duplicate_risk": "Multiple reviews of 37 photos. Sequential IDs do not map to independent plants.",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "revision": "2b18be861bddeb525c83cf2d7e07eb7f649dfed9",
+      "registration_audit": {
+        "annotations": 1026,
+        "different_crop_or_diagnosis": 28,
+        "india_registration": 988,
+        "multiple_reviews": 37,
+        "photo_records": 989,
+        "tomato_labels": {
+          "Early Blight": 2,
+          "Healthy": 11,
+          "Late Blight": 2,
+          "mixed_blight": 2,
+          "other_mixed": 8,
+          "other_single": 21
+        },
+        "tomato_records": 46,
+        "tomato_registration_states": {
+          "Andhra Pradesh": 11,
+          "Bihar": 32,
+          "Jharkhand": 2,
+          "Odisha": 1
+        },
+        "tomato_reviews": 47,
+        "training_authorized": false,
+        "verified_capture_locations": 0,
+        "verified_plant_groups": 0
+      }
+    },
+    {
+      "domain": "crop",
+      "id": "agroguard",
+      "name": "Pota-Toma-To leaf disease images dataset",
+      "publisher": "Sinha et al. / Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/354fsxwccb/1",
+      "doi": "10.17632/354fsxwccb.1",
+      "country": null,
+      "region": "Institution in Madhya Pradesh. Capture origin unknown.",
+      "license": "BY",
+      "decision": "hold",
+      "blocker": "Search-named folders, photo rights and collection locality unresolved. No image use.",
+      "reported_photos": 435,
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "Folder names. No confirmed potato or tomato pathology review.",
+      "expert": null,
+      "camera": null,
+      "environment": "Unverified backgrounds and processed copies.",
+      "access": "CC BY 4.0 record. Only ZIP directory inspected.",
+      "integrity": "Directory digest only. No image bytes verified.",
+      "group_ids": null,
+      "duplicate_risk": "Raw and enhanced files reuse subjects. Unresolved source overlap.",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "directories": {
+        "agroguard": {
+          "listed_bytes": 68318675,
+          "directory_bytes": 149515,
+          "directory_sha256": "c7386e57c2f5355535d2f0e6f0ce02425291017ca974c53996b2d45ed83034d5",
+          "distinct_crc_size": 600,
+          "folder_entries": {
+            "Tomato Early Blight Leaf - Google Search": 210,
+            "Tomato Healthy Leaf - Google Search": 220,
+            "Tomato Late Blight Leaf - Google Search": 192
+          },
+          "historical_crc_size_matches": {},
+          "image_entries": 870,
+          "search_named_entries": {
+            "Advanced_Processed_Dataset": 311,
+            "Raw_Dataset": 311
+          },
+          "tomato_entries": 622,
+          "training_authorized": false,
+          "verified_originals": 0
+        }
+      }
+    },
+    {
+      "domain": "crop",
+      "id": "tricrop",
+      "name": "TriCrop-Field",
+      "publisher": "Jain and Nain / Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/m4m6j2tjfj/5",
+      "doi": "10.17632/m4m6j2tjfj.5",
+      "country": null,
+      "region": "Rajasthan institutions. No resolved per-image location.",
+      "license": "BY",
+      "decision": "hold",
+      "blocker": "Field, internet and third-party material mixed. No confirmed blight folders or individual rights. No image use.",
+      "reported_photos": null,
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "Tomato fruit categories and healthy, Septoria or wilt leaf folders. Item-level evidence unresolved.",
+      "expert": "Kota and Rajasthan agricultural experts reported",
+      "camera": null,
+      "environment": "Mixed source. Variable light and background reported.",
+      "access": "CC BY 4.0 listing. Public ZIP directories only.",
+      "integrity": "Directory hashes only. No payload or plant count verified.",
+      "group_ids": null,
+      "duplicate_risk": "Large ZIP includes 172 tomato CRC and length matches against PlantVillage. Do not pool archives.",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "directories": {
+        "tricrop-small": {
+          "listed_bytes": 199396470,
+          "directory_bytes": 1285676,
+          "directory_sha256": "31989d4cae59943af9e7fa64420cd8e0bc731eaeeb9e1e08648bfd46abdc19e1",
+          "distinct_crc_size": 4161,
+          "folder_entries": {
+            "Disease Tomato": 209,
+            "Healthy Tomato": 325,
+            "Tomato healthy leaf": 1378,
+            "Tomato septoria leaf spot": 1617,
+            "Tomato verticulium wilt": 673
+          },
+          "historical_crc_size_matches": {},
+          "image_entries": 9541,
+          "search_named_entries": {},
+          "tomato_entries": 4202,
+          "training_authorized": false,
+          "verified_originals": 0
+        },
+        "tricrop-large": {
+          "listed_bytes": 1816515578,
+          "directory_bytes": 1478445,
+          "directory_sha256": "63abc23195fbdf9666bc8f0868076971f7452bf5d296cfd1cd4de97362e57bd9",
+          "distinct_crc_size": 3864,
+          "folder_entries": {
+            "Disease Tomato": 209,
+            "Healthy Tomato": 25,
+            "Tomato healthy leaf": 1378,
+            "Tomato septoria leaf spot": 1617,
+            "Tomato verticulium wilt": 673
+          },
+          "historical_crc_size_matches": {
+            "Tomato healthy leaf": 57,
+            "Tomato septoria leaf spot": 115
+          },
+          "image_entries": 9416,
+          "search_named_entries": {},
+          "tomato_entries": 3902,
+          "training_authorized": false,
+          "verified_originals": 0
+        }
+      }
     }
   ]
 }

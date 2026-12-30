@@ -95,3 +95,5 @@
 - Added resumable publisher-verified crop acquisition, in-memory ZIP and 7z source checks, duplicate screening and aggregate input quality reports. No changes to the app.
 
 - Checked Sikkim capture timing and generated a private, write-once review worksheet with no automatic group or label assignments.
+
+- Added a metadata audit of farmer-submitted tomato annotations and three ZIP directories. Flagged repeated reviews and historical overlap.
