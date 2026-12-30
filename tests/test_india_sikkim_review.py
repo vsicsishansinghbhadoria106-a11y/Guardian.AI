@@ -61,3 +61,89 @@ class SikkimCapture(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 sk.review(out)
             self.assertEqual(raw, out.read_text(encoding="utf8"))
+
+
+class EvidenceCheck(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.form = Path(tmp.name) / "review.json"
+        self.folder = Path(tmp.name) / "evidence"
+        self.folder.mkdir()
+        self.digest = lambda x: sk.sha256(x.encode()).hexdigest()
+        a, b = self.digest("a"), self.digest("b")
+        mocked = patch.object(sk, "_snapshot", return_value=({}, {a:[b], b:[a]}))
+        self.addCleanup(mocked.stop)
+        mocked.start()
+        sk.review(self.form)
+        self.raw = self.form.read_bytes()
+        self.record = json.loads(self.raw)
+        self.rows = self.record["requests"]
+
+    def submit(self, row):
+        doc = b"Synthetic capture and pathology document"
+        key = sk.sha256(doc).hexdigest()
+        (self.folder / key).write_bytes(doc)
+        row.update(plant=self.digest("plant"), farm=self.digest("farm"),
+                   session=self.digest("session"), parent=self.digest("parent"),
+                   reference_label="healthy", pathology_review=key, capture_evidence=key)
+
+    def check(self):
+        self.form.write_text(json.dumps(self.record), encoding="utf8")
+        return sk.check(self.form)
+
+    def test_aggregate_only_and_never_self_approves(self):
+        self.assertEqual(sk.check(self.form)["pending"], 2)
+        self.assertEqual(self.form.read_bytes(), self.raw)
+        self.submit(self.rows[0])
+        self.assertEqual(self.check()["pending"], 1)
+        self.submit(self.rows[1])
+        result = self.check()
+        self.assertEqual(result["submitted_counts"]["healthy"], dict(photos=2, plants=1, farms=1))
+        self.assertEqual(result["documents"], 1)
+        self.assertFalse(result["training_authorized"] or result["verified_plant_groups"])
+        self.assertNotIn(self.digest("plant"), json.dumps(result))
+        self.assertNotIn(self.rows[0]["pathology_review"], json.dumps(result))
+
+    def test_source_peers_and_file_set_bound_to_archive(self):
+        for change in (dict(source="another"), dict(archive_sha256="0"*64),
+                       dict(requests=self.rows[:1]), dict(requests=self.rows*2)):
+            self.form.write_text(json.dumps(dict(self.record, **change)), encoding="utf8")
+            with self.assertRaises(ValueError):
+                sk.check(self.form)
+        self.form.write_text('{"source":"first","source":"other"}', encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Duplicate worksheet"):
+            sk.check(self.form)
+        for change in (dict(split="train"), dict(review_alongside=[]),
+                       dict(sha256=self.digest("extra")), dict(person="private")):
+            self.record["requests"] = [self.rows[0], dict(self.rows[1], **change)]
+            with self.assertRaises(ValueError):
+                self.check()
+
+    def test_only_bound_evidence_and_pseudonymous_groups(self):
+        self.submit(self.rows[0])
+        for change in (dict(farm="private"), dict(plant=None), dict(pathology_review=None),
+                       dict(capture_evidence="../../file"), dict(reference_label="uncertain"),
+                       dict(capture_evidence=self.rows[1]["sha256"])):
+            self.record["requests"] = [dict(self.rows[0], **change), self.rows[1]]
+            with self.assertRaises(ValueError):
+                self.check()
+        self.record["requests"] = self.rows
+        path = self.folder / self.rows[0]["pathology_review"]
+        path.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            self.check()
+        self.rows[0].update(capture_evidence=self.digest("missing"),
+                            pathology_review=self.digest("missing"))
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_contradictions_stop_reconciliation(self):
+        for row in self.rows:
+            self.submit(row)
+        self.rows[1]["reference_label"] = "early_blight"
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            self.check()
+        self.rows[1].update(reference_label="healthy", farm=self.digest("other"))
+        with self.assertRaisesRegex(ValueError, "Inconsistent"):
+            self.check()

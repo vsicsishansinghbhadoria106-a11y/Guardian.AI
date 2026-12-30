@@ -29,7 +29,15 @@
         "https://doi.org/10.17632/4wz7zbk635.2",
         "https://doi.org/10.17632/4wz7zbk635.3"
       ],
-      "version_review": "Both DataCite records refer to the same concept, state Sikkim and list CC BY 4.0. V3 confirms the same combined counts. Its published ZIP digest is pinned separately. Do not sum versions or infer plant independence.",
+      "version_review": "All three DataCite records list Sikkim and CC BY 4.0. The three publisher manifests share one file identifier, name, byte length and SHA-256. Only the v3 payload was needed. Count once.",
+      "same_archive_versions": [1, 2, 3],
+      "publisher_file_id": "23a902c9-9fea-4113-97db-8fee07632abd",
+      "related_study": {
+        "doi": "10.1007/s10343-026-01430-x",
+        "field_photos_reported_across_crops": 206,
+        "release_linkage_verified": false,
+        "note": "Passi and Dikchu cited in the study. Do not assign either locality, farm or expert annotation to any deposited file."
+      },
       "country": "IN",
       "region": "Sikkim",
       "license": "BY",

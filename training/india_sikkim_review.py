@@ -60,12 +60,16 @@ def screen(rows):
     return report, flags
 
 
-def review(worksheet=None):
-    spec = RELEASES["sikkim"]
+def _snapshot(spec):
     path = CACHE/"sikkim-v3"/spec.name
     verify_local(path, spec)
     rows = [_observation(folder, raw) for folder, raw in _sikkim(path)]
-    report, flags = screen(rows)
+    return screen(rows)
+
+
+def review(worksheet=None):
+    spec = RELEASES["sikkim"]
+    report, flags = _snapshot(spec)
     if worksheet is not None:
         requests = [dict(sha256=key, review_alongside=sorted(peers),
                          farm=None, plant=None, session=None, parent=None,
@@ -77,12 +81,96 @@ def review(worksheet=None):
     return report
 
 
+def _unique(pairs):
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise ValueError("Duplicate worksheet field")
+    return values
+
+
+def check(worksheet=REVIEW):
+    """Reconcile private source evidence. No approval, split or image-level output."""
+    from guardian_ml.runtime import read_bounded
+    from .cohorts import LABELS
+    from .farm_audit import IDENTITIES, _hex
+    from .india_crop import _check_lineage
+
+    spec = RELEASES["sikkim"]
+    form = json.loads(read_bounded(worksheet, 1_000_000), object_pairs_hook=_unique)
+    if (not isinstance(form, dict) or set(form) != {"source", "archive_sha256", "requests"}
+            or form["source"] != spec.doi or form["archive_sha256"] != spec.sha256
+            or not isinstance(form["requests"], list)):
+        raise ValueError("Expected the private Sikkim v3 worksheet")
+
+    _, flags = _snapshot(spec)
+    seen, evidence = set(), set()
+    linked, complete = [], []
+    labels = {}
+    required = {"sha256", "review_alongside", *IDENTITIES, "reference_label",
+                "pathology_review", "capture_evidence"}
+    for row in form["requests"]:
+        if not isinstance(row, dict) or set(row) != required:
+            raise ValueError("Unexpected evidence fields")
+        key = row["sha256"]
+        if (not _hex(key) or key not in flags or key in seen
+                or row["review_alongside"] != sorted(flags[key])):
+            raise ValueError("Changed photograph or peer list")
+        seen.add(key)
+        label = row["reference_label"]
+        if label is not None and label not in LABELS:
+            raise ValueError("Unresolved labels must remain empty")
+        if (label is None) != (row["pathology_review"] is None):
+            raise ValueError("A reference label requires its pathology record")
+        for field in ("capture_evidence", "pathology_review"):
+            ref = row[field]
+            if ref is not None:
+                if not _hex(ref) or ref in flags or ref == spec.sha256:
+                    raise ValueError("Invalid source evidence reference")
+                evidence.add(ref)
+        if any(row[k] is not None for k in IDENTITIES) or row["capture_evidence"] is not None:
+            if row["capture_evidence"] is None or not all(_hex(row[k]) for k in IDENTITIES):
+                raise ValueError("Need all pseudonymous capture groups and supporting record")
+            linked.append(dict(row, state="SK"))
+            if label is not None:
+                if labels.setdefault(row["plant"], label) != label:
+                    raise ValueError("Conflicting references for one plant")
+                complete.append(row)
+    if seen != set(flags):
+        raise ValueError("Missing worksheet photographs")
+    _check_lineage(linked)
+
+    # These documents are opaque. A digest match cannot assess their contents.
+    directory = worksheet.parent / "evidence"
+    if evidence and directory.resolve() != worksheet.parent.resolve() / "evidence":
+        raise ValueError("Evidence must stay beside the private worksheet")
+    for ref in sorted(evidence):
+        data = read_bounded(directory / ref, 8_000_000)
+        if sha256(data).hexdigest() != ref:
+            raise ValueError("Evidence checksum mismatch")
+    counts = {}
+    for label in LABELS:
+        subset = [r for r in complete if r["reference_label"] == label]
+        counts[label] = dict(photos=len(subset), plants=len({r["plant"] for r in subset}),
+                             farms=len({r["farm"] for r in subset}))
+    return dict(files=len(seen), linked_captures=len(linked), documents=len(evidence),
+                with_reference=sum(r["reference_label"] is not None for r in form["requests"]),
+                complete_records=len(complete), pending=len(seen)-len(complete),
+                submitted_counts=counts, verified_plant_groups=0, training_authorized=False)
+
+
 if __name__ == "__main__":
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--worksheet", action="store_true",
-                     help="Create a private, unlabelled evidence request once. Never overwrites.")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--worksheet", action="store_true",
+                      help="Create a private, unlabelled evidence request once. Never overwrites.")
+    mode.add_argument("--check", action="store_true",
+                      help="Read the local worksheet and evidence. Report aggregate completeness only.")
+    args = cli.parse_args()
     try:
-        print(json.dumps(review(REVIEW if cli.parse_args().worksheet else None), sort_keys=True))
+        result = check() if args.check else review(REVIEW if args.worksheet else None)
+        print(json.dumps(result, sort_keys=True))
     except FileExistsError:
         raise SystemExit("Preserved existing review. Omit --worksheet to rerun counts.") from None
+    except (OSError, ValueError, RecursionError):
+        raise SystemExit("Check the local source archive, worksheet and evidence. No records approved.") from None

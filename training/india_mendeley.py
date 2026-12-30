@@ -4,7 +4,7 @@ K. Chettri et al., doi:10.17632/4wz7zbk635.3 and S. Khan et al.,
 doi:10.17632/rv3kxfv47y.1, Mendeley Data, CC BY 4.0. No file download,
 archive extraction, independent outcomes or classification.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import file_digest
 import json
 from pathlib import Path
@@ -101,8 +101,7 @@ def verify_local(path, spec):
             raise ValueError("Publisher SHA-256 mismatch")
 
 
-def review(name, root=CACHE):
-    spec = RELEASES[name]
+def _catalogue(spec):
     check_record(spec, _read("https://api.datacite.org/dois/" + spec.doi))
     url = f"{ROOT}/public-api/datasets/{spec.key}/"
     accept = "application/vnd.mendeley-public-dataset.1+json"
@@ -110,6 +109,21 @@ def review(name, root=CACHE):
     files = {key: _read(url + f"files?folder_id={key}&version={spec.version}", accept)
              for key in ("root", *spec.folders)}
     check_files(spec, files)
+
+
+def sikkim_versions():
+    """All DOI and file listings must still point to exactly the same release."""
+    spec = RELEASES["sikkim"]
+    versions = list(range(1, spec.version + 1))
+    for version in versions:
+        _catalogue(replace(spec, version=version))
+    return dict(same_archive_versions=versions, publisher_file_id=spec.file_id,
+                published_sha256=spec.sha256, training_authorized=False)
+
+
+def review(name, root=CACHE):
+    spec = RELEASES[name]
+    _catalogue(spec)
     local = root / f"{name}-v{spec.version}" / spec.name
     if local.exists() or local.is_symlink():
         verify_local(local, spec)
@@ -124,11 +138,12 @@ def review(name, root=CACHE):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", choices=[*RELEASES, "all"])
+    parser.add_argument("source", choices=[*RELEASES, "all", "sikkim-versions"])
     args = parser.parse_args()
     for source in RELEASES if args.source == "all" else [args.source]:
         try:
-            print(json.dumps(review(source), sort_keys=True), flush=True)
+            report = sikkim_versions() if source == "sikkim-versions" else review(source)
+            print(json.dumps(report, sort_keys=True), flush=True)
         except (ValueError, OSError, KeyError, TypeError) as error:
             raise SystemExit(f"{source} metadata or byte check failed ({type(error).__name__}). "
                              "Keep this source closed and review the publisher listing.") from None

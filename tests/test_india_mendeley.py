@@ -92,6 +92,26 @@ class CropCatalogue(unittest.TestCase):
             with self.assertRaises(ValueError):
                 md.check_files(spec, files)
 
+    def test_same_release_versions_cannot_be_counted_as_new_farms(self):
+        spec = md.RELEASES["sikkim"]
+        records = []
+        for version in (1, 2, 3):
+            record, folders, files = listing(replace(spec, version=version))
+            records.extend([record, folders, files["root"]])
+        with patch.object(md, "_read", side_effect=records) as get:
+            result = md.sikkim_versions()
+            self.assertEqual(get.call_count, 9)
+            self.assertNotIn("file_downloaded", str(get.call_args_list))
+        data = json.loads(Path("training/india_inventory.json").read_text(encoding="utf8"))
+        row = next(item for item in data["datasets"] if item["id"] == "sikkim")
+        for field in ("publisher_file_id", "same_archive_versions"):
+            self.assertEqual(result[field], row[field])
+        self.assertFalse(row["related_study"]["release_linkage_verified"])
+        self.assertFalse(result["training_authorized"])
+        records[5][0]["content_details"]["sha256_hash"] = "0"*64
+        with patch.object(md, "_read", side_effect=records), self.assertRaisesRegex(ValueError, "digest"):
+            md.sikkim_versions()
+
     def test_partial_or_changed_file_never_matches(self):
         original = b"synthetic"
         spec = replace(md.RELEASES["sikkim"], size=len(original), sha256=sha256(original).hexdigest())

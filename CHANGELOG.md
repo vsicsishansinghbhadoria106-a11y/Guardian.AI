@@ -100,3 +100,5 @@
 
 - Interleaved training plants by farm before sampling and extended within-split lineage checks to all tomato training paths. Updated the shared sampler embedded in the four India notebooks.
 - Added a full-frame geometry audit and matched-coverage validation diagnostics with fixed rejection safeguards.
+
+- Verified the shared Sikkim archive across three releases. Added a read-only check of private review records, per-photo evidence and capture relationships. Updated all four India readiness links to the verified sampler revision.

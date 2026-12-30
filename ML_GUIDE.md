@@ -165,14 +165,16 @@ All notebook links above are historical research references. No India-only GPU r
 
 ## Run All notebooks for the India track · 25 December 2026
 
+Updated 30 December 2026. All four links use revision `8d90871`, verified against the GitHub files.
+
 These four pinned notebooks are executable **eligibility checks** right now. No approved Indian study is registered. Running them today prints the specific missing evidence before installing packages or fetching any images. No need to select a GPU. A newer reviewed revision is required to train, never edit the approval list yourself.
 
 | Scanner | Pinned Colab notebook | What prevents training today |
 |---|---|---|
-| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
-| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
-| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
-| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/fc2a5fe96331079e8a6d3f7f19e1f2c52e3be684/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
+| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8d90871a1d8a206c82bd28d8a6f8d310d211a40c/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
+| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8d90871a1d8a206c82bd28d8a6f8d310d211a40c/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
+| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8d90871a1d8a206c82bd28d8a6f8d310d211a40c/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
+| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8d90871a1d8a206c82bd28d8a6f8d310d211a40c/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
 
 After a source and split are approved, the intended public research workflow is **open the reviewed link → select a free T4 if available → Run all**. An approved study checks the archive, verifies content and assignment, and uses the automatically available device. CPU runs take longer. Do not purchase compute. Public nonclinical jobs can resume from feature chunks and per-epoch optimizer checkpoints in a surviving runtime. A discarded runtime loses temporary files. There is no Drive mount. The local clinical engine retains aggregate results only and disallows even a reviewed clinical job in Colab in this revision. Never put patient images into these notebooks.
 
@@ -223,6 +225,8 @@ The local reports include the original parity-checked scores before quality scre
 
 The paired difference is 224 minus 160. The [comparison](training/india_crop_pair.py) samples the same validation farms with replacement for both sizes, 10,000 times with seed 2026. Each selected farm contributes all its validation photographs. Intervals are descriptive percentiles for the development cohort. A missing denominator in any draw or identical bounds suppresses the interval. These results cannot substitute for the predeclared final test or an independent reviewer. The utility nominates no winner and registers no model.
 
+The local comparison retains the original validation reports. Its additional `matched_coverage` section compares resolutions at the largest positive number of accepted supported photographs both can achieve by keeping or tightening their confidence thresholds. No tied score is split. The margin stays at 0.15. Unsupported examples do not set the cutoff and still count against accuracy if accepted. Quality failures remain in the denominator for coverage. When there is no common positive count the comparison is unavailable. These cutoffs describe development data only.
+
 ### Farm sensitivity in paired tomato reports
 
 Use the `farm_sensitivity` section alongside the original photo-weighted metrics. Each metric array is ordered 160 then 224. Within each reference class the analysis gives equal weight to views of a plant, then equal weight to plants on the same farm, then equal weight to farms where the class occurs. Withheld supported photos count as missed, including quality failures. Unknowns use false acceptance. Report the lowest supported farm recall, highest unsupported farm acceptance, photo counts, plant counts, farm counts and largest farm share.
@@ -245,3 +249,13 @@ The first command contacts the DOI and publisher, checks the CC BY 4.0 listing a
 After archive verification, run `python -m training.india_sikkim_review` locally. It emits [aggregate timing counts](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-review) only. The optional `--worksheet` creates the ignored `.local/india-catalogues/sikkim-v3/review.json` exactly once. Each entry has the original file digest and direct peers within 30 seconds using the same camera model tag. This window prioritizes manual review. It has no role in model decisions, duplicate grouping or split selection.
 
 Keep the worksheet private. Farm, plant, parent, session, reference label, capture evidence and pathology review start empty. Use source-backed pseudonymous identities and documented review evidence only. The worksheet contains no times, devices, image paths, labels from filenames or photos. A filled worksheet cannot authorize training. Recheck the source review and full India policy separately.
+
+### Rechecking tomato field evidence
+
+- Run `python -m training.india_mendeley sikkim-versions` for the three publisher listings and DOI records. Run `python -m training.india_tomato_sources` for the [annotation and archive checks](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026). The latter requires the existing pinned PlantVillage directory index. Both commands request public metadata only.
+- Run `python -m training.india_crop_framing` offline for [the geometry audit](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) after checking the Sikkim archive. It compares the current resize with the dimensions and brightness of proportionally fitted inputs. The production image preprocessing and classifier settings stay unchanged.
+- Run `python -m training.india_sikkim_review --check` to reconcile the private worksheet with the verified archive. The command reads the original files and prints counts only. It never edits the worksheet. [All current records still lack review evidence](INDIA_DATASET_RESEARCH.md#sikkim-version-identity-and-annotation-evidence--30-december-2026).
+
+For private intake, retain the original rows, file hashes and peer lists. Leave missing values null. Capture records require all four source-backed pseudonyms as lowercase 64-character hexadecimal digests and a `capture_evidence` digest. Supply a confirmed `reference_label` together with a `pathology_review` digest. Use `early_blight`, `late_blight`, `healthy` or a positively reviewed unsupported example (`__unknown__`). Leave ambiguous and mixed cases unresolved pending adjudication.
+
+Each document digest refers to a local file named by its SHA-256 in the adjacent ignored `evidence` directory, up to 8,000,000 bytes each. Keep direct identifiers and contact data out. This step verifies integrity and consistency only. A human reviewer must still verify what the documents establish. Submitted counts confer no eligibility or authority to train.
