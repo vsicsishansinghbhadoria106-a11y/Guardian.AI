@@ -90,10 +90,31 @@ def matched_arms(plan):
     return arms
 
 
+def field_overlap(plan):
+    """Count source overlap without publishing locations or reading reserve labels."""
+    audit(plan)
+    if plan["domain"] != "crop":
+        raise ValueError("Expected a tomato plan")
+    rows = [r for r in plan["rows"] if r["split"] != "locked"]
+    _check_lineage(rows)
+    result = {}
+    for role in ("train", "validation", "calibration"):
+        field = [row for row in rows if row["split"] == role
+                 and plan["sources"][row["source"]]["setting"] == "field"]
+        levels = {}
+        for level in ("farm", "state"):
+            sites = [{row[level] for row in field if row["label"] == label} for label in LABELS]
+            total = Counter(key for group in sites for key in group)
+            levels[level] = dict(total=len(total), single_label=sum(n == 1 for n in total.values()),
+                                 shared=[[len(a & b) for b in sites] for a in sites])
+        result[role] = levels
+    return dict(label_order=list(LABELS), roles=result)
+
 def preflight(plan, root):
     summary = verify_development(plan, root)
     arms = matched_arms(plan)
-    summary.update(arm_hashes={k: split_hash(v) for k,v in arms.items()},
+    summary.update(field_overlap=field_overlap(plan),
+                   arm_hashes={k: split_hash(v) for k,v in arms.items()},
                    arm_sizes={k: len(v) for k,v in arms.items()},
                    arms_per_file_histogram=dict(Counter(Counter(x for a in arms.values() for x in a).values())))
     return summary

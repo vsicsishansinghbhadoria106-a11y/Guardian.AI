@@ -345,3 +345,18 @@ The 128-pixel reference is descriptive. It has no role in rejection. Direct stre
 | Three | 122 | 1,000 |
 
 The original one-farm subsets would have caused preflight to abort. Interleaving improves site coverage in this fixture. It cannot make an inadequate collection representative. No real cohort was fitted or scored.
+
+## Sparse tomato farm partitions · 30 December 2026
+
+I compared the original random assignment at `a68b71c` with the [whole-group search](training/india_partition.py) on a [synthetic fixture](tests/test_india_partition.py). For each farm count, vary the hashed identifiers with trial indices 0 through 23. Give each of the four labels its own field farms with one plant per site. Two additional controlled sites each provide one plant per supported condition. Keep the synthetic reserve separate. Count a success only when proposal, audit and all three matched study arms succeed with a temporary test pin.
+
+| Field farms per label | Earlier successful layouts / 24 | Revised successful layouts / 24 |
+|---|---:|---:|
+| 6 | 0 | 24 |
+| 7 | 0 | 24 |
+| 8 | 7 | 24 |
+| 10 | 18 | 24 |
+
+The old process failed to propose an assignment in 70 cases. One more assignment failed during study arm matching. Both Python versions reproduced 25/96 versus 96/96. This measures the ability to find structurally feasible layouts. It says nothing about tomato classification accuracy. The new search is bounded and can still miss a solution. If it fails, review the linked groups without subdividing any of them.
+
+All these synthetic field farms were exclusive to one label. The new overlap report exposed that limitation even though each role included all four labels from one state. A real experiment needs review of how condition, site, capture setting and device interact. The three other domains retained identical assignments on their existing synthetic fixtures.

@@ -81,3 +81,5 @@ Start Sikkim source linkage review with the seven temporally close pairs. Retain
 Check for source-confirmed capture locations and anonymous field groups behind Digital Green submissions. Keep search results, enhanced duplicates and unseparated TriCrop photos outside all experiments.
 
 Obtain source evidence before fitting any field model. Once approved, keep stretch as the baseline, investigate full-frame aspect-preserving resize at 224 px, and report coverage, false acceptance and worst-farm recall together. Validate each transform in training, export and offline use before any product change.
+
+Check the per-role overlap of field labels on the same farms before starting a free GPU run. A layout with disjoint but entirely condition-specific sites cannot resolve a farm effect.

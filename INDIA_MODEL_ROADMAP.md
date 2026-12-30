@@ -88,3 +88,7 @@ The [local comparison](training/india_crop_pair.py) uses the approved India engi
 The sampler now interleaves plants across farms before taking class quotas in each training setting. A single farm still fails. Validation and calibration stay on disjoint field groups. The paired development runner reports both the original operating points and the largest common positive supported coverage achievable without relaxing either one. Artificial, field and controlled validation outcomes cannot establish independent release evidence.
 
 [Framing measurements](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) justify comparing the current transform to a full-frame 224 px alternative after cohort review. The current stretch contract, validation lock and production configuration remain unchanged.
+
+### Check farm and label overlap before fitting
+
+Review the new [split comparison](FIELD_RESULTS.md#sparse-tomato-farm-partitions--30-december-2026) alongside the original sampling plan. Inspect the farm and state matrices for the same early, late, healthy and unsupported combinations across sources. Prioritize farms that supply more than one condition and independent sites outside development. Extra views of one plant cannot satisfy missing coverage.

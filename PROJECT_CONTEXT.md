@@ -51,3 +51,5 @@ The [Sikkim timing review](INDIA_DATASET_RESEARCH.md#sikkim-capture-timing-revie
 The [farmer submission review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) isolated 46 tomato IDs associated with Indian registrations. No additional verified photo locations or plant groups resulted.
 
 [Tomato sampling and input checks](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) now cover farm representation and image distortion. Local paired validation also compares candidates at equal supported coverage. No training, deployment or release switch changed.
+
+The [tomato partition search](training/india_partition.py) now counts field plants and preserves capacity for whole farms. Check class overlap within farms and states before interpreting any future validation score. Approval and release gates remain closed.

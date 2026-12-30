@@ -92,3 +92,9 @@ Farmer registration cannot establish a photo's capture state. Count distinct pho
 Sample distinct available farms before taking additional plants from the same farm. Keep equal numbers per condition and identical field negatives across experiments. Validate group relationships before matching. Do not discard a field collection because the first two plants in hash order happen to be from one farm.
 
 Compare the two input sizes at the largest positive supported count both can attain using only stricter confidence cuts or their original cut. Never split a confidence tie to hit a target. Retain the complete original reports. This validation diagnostic cannot choose a deployment threshold. No access to independent labels or images.
+
+## 30 December 2026 · Sparse field sites
+
+Partition connected tomato development groups by distinct field plants per class. Keep all controlled captures and their connected groups in training. Reserve capacity for at least two field farms per label in each development role, including the unsupported label. A 60/20/20 target remains approximate. Sampling weights never justify breaking a site or assigning an old holdout to a new role.
+
+A layout can meet the counts while every farm represents just one label. Check pairwise overlap in the new aggregate farm and state tables. Such confounding limits interpretation, even if the classes are balanced. A feasible assignment still requires source approval, a separate reserve, matched training arms and an exact review pin.
