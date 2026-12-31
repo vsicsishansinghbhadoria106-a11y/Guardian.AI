@@ -51,3 +51,31 @@ class SourceCatalogue(unittest.TestCase):
         self.assertEqual(result["5"],dict(blocks=1,largest=3,mixed_labels=1))
         with self.assertRaises(ValueError):
             temporal_probe({"undated.jpg":"Tomato_Healthy"})
+
+    def test_truncated_http_chunk_resumes_at_existing_boundary(self):
+        from http.client import IncompleteRead
+        from io import BytesIO
+        from unittest.mock import patch
+        from training.india_icvdd import acquire_reviewed
+
+        class Range(BytesIO):
+            status = 206
+
+            headers = {"Content-Range":"bytes 2-6/7"}
+
+            def read(self, size=-1):
+                if self.getvalue() == b"xt":
+                    raise IncompleteRead(b"xt", 3)
+                return super().read(size)
+
+        spec = (1, "archive", 7, hashlib.md5(b"fixture", usedforsecurity=False).hexdigest())
+        url = BASE + "1/files/archive/content"
+        with TemporaryDirectory() as tmp, patch("training.india_icvdd.time.sleep"), patch(
+                "training.india_icvdd.urlopen",
+                side_effect=[BytesIO(b"{}"), Range(b"xt"), Range(b"xture")]) as fetch:
+            root = Path(tmp)
+            (root / "archive.partial").write_bytes(b"fi")
+            path = acquire_reviewed(spec, root, lambda record, spec: url)
+            self.assertEqual([c.args[0].get_header("Range") for c in fetch.call_args_list[1:]],
+                             ["bytes=2-6", "bytes=2-6"])
+            self.assertEqual(path.read_bytes(), b"fixture")

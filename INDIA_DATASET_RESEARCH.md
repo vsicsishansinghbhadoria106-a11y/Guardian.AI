@@ -1,10 +1,10 @@
 # Indian datasets for Guardian.AI
 
-29 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
+31 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
 
 No reviewed Indian study can start fitting today. We verified files for **64 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 54 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 56 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -346,3 +346,31 @@ The [version check](training/india_mendeley.py) matched the published manifests 
 The [publisher preview of Chettri et al.](https://link.springer.com/article/10.1007/s10343-026-01430-x) now resolves. The authors acknowledge field annotation support and farm access in Passi and Dikchu. Their abstract reports 206 expert-annotated field photographs alongside PlantDoc and PlantVillage, while the data availability statement reports no datasets. The archive contains 194 tomato and pepper files together and 168 potato files. The paper provides no verified mapping from its field subset to our 82 tomato files in the available material. Leave every per-photo location below state level, farm identity and annotation decision unresolved.
 
 The [local evidence check](training/india_sikkim_review.py) matched all 82 private worksheet rows to their archive digests and timing peers. There are zero linked capture records and zero submitted pathology records. **All 82 remain pending.** The next useful evidence is a source-backed mapping from each photo digest to anonymous farm, plant, session and parent keys, documented location and original status, and a plant pathologist's reviewed reference including mixed or uncertain cases. Require a separate source for independent testing. No private worksheet or photographs were sent externally.
+
+## Gujarat non-target leaves and Kokrajhar tomato evidence · 30 December 2026
+
+Expanded the public [DataCite description search](https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADataset%20AND%20descriptions.description%3A%28tomato%20AND%20%28blight%20OR%20%28disease%20AND%20%28leaves%20OR%20leaf%29%29%29%20AND%20%28photos%20OR%20images%20OR%20photographs%20OR%20image%29%29) to tomato symptoms and image terms, with a [second search](https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADataset%20AND%20%28titles.title%3A%28crop%20OR%20plant%20OR%20tomato%20OR%20vegetable%29%20AND%20descriptions.description%3A%28%28India%20OR%20Indian%29%20AND%20%28disease%20OR%20blight%29%20AND%20%28images%20OR%20photographs%20OR%20photos%29%29%29) for Indian multi-crop material. Retrieved 127 and 36 records, 157 distinct DOI strings after six overlaps. These include version and concept identifiers. [Rai and Singh](https://doi.org/10.5281/zenodo.24195419) and [Nayak](https://doi.org/10.5281/zenodo.25662337) supply derived study materials without new images. No Barak Valley photos were accessed.
+
+The [Kokrajhar paper](https://doi.org/10.1016/j.compeleceng.2023.108995) reports a single tomato farm in Assam from January through April 2021. The study mixes local photos with PlantVillage and uses augmentation. The accessible article text does not identify a permitted standalone release with pre-augmentation counts, expert labels, plant and capture groups. No acquisition. Require source separation and an explicit check against the quarantined collection before any use.
+
+### KhetLeaf v1.0
+
+A. Chaudhari and K. Jani, [KhetLeaf, six crops in Gujarat](https://doi.org/10.5281/zenodo.22937994), Zenodo, 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Related [paper by Chaudhari, Jani and Patel](https://doi.org/10.1109/ICCCNT56998.2023.10307170). GujPlants is the earlier name for this collection. Copyright attribution and change notices apply to the licensed images and metadata. The private archive is unchanged. The following are derived aggregate checks.
+
+The authors describe ordinary field backgrounds in Surat and Sabarkantha, Gujarat, using one Pixel 3a XL model in 2021–22. Labels reflect visible symptoms. They report removing embedded coordinates, resizing 3,320 files to 256 × 256 and retaining 66 at camera resolution. An original resolution does not establish independent plants. No verified farm, plant, session or source-parent keys. The publisher split is stratified by label. Preserve all publisher validation and test images without opening them.
+
+The [private audit](training/india_khetleaf.py) checks publisher permissions on acquisition, the archive length and both digests, then reconciles all 17 folder labels with the class counts and split manifest. The [inventory](training/india_inventory.json) records class counts and hashes. Grouped by crop below.
+
+| Crop | Listed photos | Publisher training photos |
+|---|---:|---:|
+| Brinjal | 169 | 101 |
+| Castor bean | 468 | 279 |
+| Cotton | 688 | 411 |
+| Indian flat beans | 814 | 486 |
+| Long bean | 408 | 244 |
+| Okra | 839 | 502 |
+| Total | 3,386 | 2,023 |
+
+Brinjal is of particular interest for unsupported plant rejection. An image marked healthy for any of these species must never become a healthy tomato example. The single camera and possible resizing cues could let a classifier learn the source. No split is admitted for training, negative calibration, scoring or independent evaluation. Require original images with verified grouping and comparable devices before inclusion.
+
+The local download matched 344,180,673 bytes, publisher MD5 and recorded SHA-256. All 3,386 membership entries matched the archive with distinct CRC32 and byte-length pairs. In the publisher training portion, 2,023 JPEGs decoded with distinct file and RGB hashes. Four photos formed two possible near-copy families at dHash distance up to four, each confined to one class. All 2,023 passed brightness and contrast checks at 160 and 224 pixels. This cannot verify focus, condition labels, camera diversity or independent plants. No classifier was used. No publisher evaluation photographs were decoded.

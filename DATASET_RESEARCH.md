@@ -241,3 +241,5 @@ The [Tamil Nadu catalogue review](INDIA_DATASET_RESEARCH.md#tamil-nadu-and-field
 Both [Indian tomato archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-archives--29-december-2026) now match their publisher SHA-256 pins. Sikkim v3 has 82 field tomato entries. Maharashtra v1 has 106 paper-background entries. Keep these separate and outside training.
 
 The [30 December review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) distinguishes farmer registration from capture location, separates raw and enhanced files and flags reused tomato catalogue entries.
+
+The [Gujarat and Kokrajhar review](INDIA_DATASET_RESEARCH.md#gujarat-non-target-leaves-and-kokrajhar-tomato-evidence--30-december-2026) covers one verified non-target archive and one single-farm study without a verified image grant. Keep KhetLeaf and GujPlants together as one source.

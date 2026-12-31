@@ -190,3 +190,11 @@ Final checks for this change passed 233 tests on each of Python 3.12.4 and 3.13.
 ## Tomato field splits · 30 December 2026
 
 Continued from a68b71c. Reproduced a split problem on sparse synthetic sites. A random 128-trial search and matched arm checks succeeded in 25 of 96 layouts. The [new allocation and overlap checks](FIELD_RESULTS.md#sparse-tomato-farm-partitions--30-december-2026) handled all 96 while exposing label isolation at every site. The proposal cannot authorize training. Both Python environments passed the crop partition and notebook tests. Regenerated all three notebook sets in order. Only the two embedded study modules in each India notebook changed.
+
+## Field evidence and offline integration · 31 December 2026
+
+Pushed 8e862be and verified all four India notebook blobs against the fetched revision and GitHub raw files. The nine original notebooks stayed unchanged. [Synthetic integration](ML_RESULTS.md#synthetic-indian-tomato-integration-check--31-december-2026) passed using both cached encoders, both resolutions and 32 FP32 comparisons on eight generated validation images. No real disease training.
+
+Expanded the inventory from 54 to 56 entries. [KhetLeaf](INDIA_DATASET_RESEARCH.md#khetleaf-v10) contributed 2,023 non-target training photos for private QC, including 101 brinjal photos. No new eligible field groups. An interrupted ZIP directory request succeeded on a smaller range. The shared downloader now retries an incomplete HTTP chunk without appending unverified bytes. The first retry fixture modelled the wrong response attribute. Corrected it and reran both Python versions. The separate local Sikkim worksheet remains unchanged. No researcher contact, patient data transfer, public deployment or release.
+
+Final regression passed 244 tests on Python 3.12.4 and 244 on Python 3.13.13 with zero failures or skips. Both dependency checks passed. Verified 338 local links, 13 notebooks and the empty release configuration. The offline integration test ran separately on 3.12. The next step needs written source evidence for rights, disjoint plant and farm identities, reference labels and capture history. No Colab run is ready. The frontend, main branch and independent lock stayed unchanged. Expenditure was ₹0.

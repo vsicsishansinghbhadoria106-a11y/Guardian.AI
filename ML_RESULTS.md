@@ -243,3 +243,16 @@ At two threads, changing from 160 to 224 px added 12.14 ms to the warm median fo
 The [Indian archive audit](FIELD_RESULTS.md#indian-source-quality-checks--29-december-2026) measures basic input compatibility only. No new fit, accuracy estimate or replacement for the earlier external result.
 
 The [tomato geometry and sampling study](FIELD_RESULTS.md#tomato-framing-and-farm-sampling--30-december-2026) includes measured input dimensions and a synthetic selection comparison only. The historical external F1 is unchanged and there are no new classifier scores.
+
+## Synthetic Indian tomato integration check · 31 December 2026
+
+On 30 December we ran the [offline integration test](tests/smoke_india_tomato.py) with generated JPEG textures on CPU using Python 3.12.4. The synthetic assignment retained eight training representatives in the field arm, eight calibration inputs and eight validation inputs. The reserve contained metadata only. All four graphs were distinct and yielded the same decisions as their native reference on all eight validation textures each.
+
+| Frozen ImageNet encoder | Input | Largest absolute FP32 logit error |
+|---|---:|---:|
+| MobileNetV3Small | 160 | 0.000001392 |
+| MobileNetV3Small | 224 | 0.000001528 |
+| EfficientNetB0 | 160 | 0.000003338 |
+| EfficientNetB0 | 224 | 0.000012517 |
+
+Values rounded upward to nine decimal places. The four export and paired comparison checks together took about 992 seconds on this run. Keras reported its existing graph reset warning and used the default 224 pretrained weights for the 160 MobileNet input. These measurements cover the software path. There is no trained Indian disease candidate or estimate of real-world accuracy. No model, test data or calibration state was retained.

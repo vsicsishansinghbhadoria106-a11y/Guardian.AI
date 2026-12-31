@@ -104,3 +104,8 @@
 - Verified the shared Sikkim archive across three releases. Added a read-only check of private review records, per-photo evidence and capture relationships. Updated all four India readiness links to the verified sampler revision.
 
 - Improved sparse tomato farm allocation and added farm and state overlap tables to detect site-specific label patterns. Regenerated the four shared India notebooks.
+
+## 31 December 2026
+
+- Verified the KhetLeaf non-target archive and checked only publisher training images. Added recovery for truncated HTTP chunks while preserving completed ranges.
+- Exercised both encoder exports at 160 and 224 px with an offline synthetic study. Pinned the four India preflight links to the tested farm allocation code.

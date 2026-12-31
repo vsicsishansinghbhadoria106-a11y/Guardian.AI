@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from datetime import datetime
 from hashlib import md5, sha256
+from http.client import IncompleteRead
 from io import StringIO
 import json
 from pathlib import Path, PurePosixPath
@@ -74,7 +75,9 @@ def acquire_reviewed(spec, root, check_record):
                     if len(raw) != end-offset:
                         raise OSError("Incomplete download")
                     break
-                except OSError as exc:
+                except (OSError, IncompleteRead) as exc:
+                    # A truncated HTTP chunk has no verified range. Retry
+                    # from the unchanged file boundary and discard partial bytes.
                     if getattr(exc, "code", 0) in (401,403,404,429) or attempt == 2:
                         raise
                     time.sleep(3**attempt)
