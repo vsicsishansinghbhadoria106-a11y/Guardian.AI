@@ -75,8 +75,12 @@ PLOTS = """if completed:
     import matplotlib.pyplot as plt
     folder = Path(result['run'])
     for item in result['reports']:
-        v = item['validation']
+        model = item['validation']
+        v = item['offline_validation'] if DOMAIN == 'crop' else model
         print(item['arm'], item['architecture'], 'best epoch', item['best_epoch'])
+        if DOMAIN == 'crop':
+            print('Before camera checks', model['final']['supported_coverage'])
+            print('Camera retakes', item['retake_reasons'], 'Scored', v['scored'], 'of', v['n'])
         print('Validation metrics', {k:v['final'][k] for k in (
             'supported_macro_f1','accepted_accuracy','supported_coverage','false_acceptance','false_rejection')})
         print('Per class', v['final']['per_class'])
@@ -88,7 +92,7 @@ PLOTS = """if completed:
         axes[0].set(xlabel='Epoch', title='Validation history', ylim=(0,1))
         axes[0].legend()
         for ax, stage in zip(axes[1:], ('raw','final')):
-            matrix = v[stage]['confusion']
+            matrix = (model if stage == 'raw' else v)[stage]['confusion']
             names = v['labels']
             ax.imshow(matrix, cmap='Blues')
             ax.set(xticks=range(len(names)), yticks=range(len(names)), yticklabels=names,

@@ -360,3 +360,18 @@ I compared the original random assignment at `a68b71c` with the [whole-group sea
 The old process failed to propose an assignment in 70 cases. One more assignment failed during study arm matching. Both Python versions reproduced 25/96 versus 96/96. This measures the ability to find structurally feasible layouts. It says nothing about tomato classification accuracy. The new search is bounded and can still miss a solution. If it fails, review the linked groups without subdividing any of them.
 
 All these synthetic field farms were exclusive to one label. The new overlap report exposed that limitation even though each role included all four labels from one state. A real experiment needs review of how condition, site, capture setting and device interact. The three other domains retained identical assignments on their existing synthetic fixtures.
+
+## Tomato photo overlap and camera checks · 1 January 2027
+
+A synthetic development original reflected into validation, rotated into calibration or flipped against a catalogue-only reserve fingerprint passed the previous split audit. The new [development verifier](training/india_policy.py) groups direct and orientation hashes transitively at the existing four-bit dHash distance. The protected side contributes only its existing anonymous fingerprints. It opens no reserve imagery. Review any cross-partition match or conflict in plant, farm, label or capture setting before a new pin.
+
+In a separate local check, 64 seeded synthetic RGB textures (seeds 2026–2089, 25 × 18 samples enlarged to 344 × 260, JPEG quality 95) each had three transformed copies resized to 236 × 174 and encoded at quality 79. Direct hashes flagged 0/64 mirrors, 0/64 quarter turns and 0/64 half turns. Including orientation hashes flagged 64/64 of each. Neither method flagged any of the 63 consecutive pairs of distinct synthetic originals. These fixtures say little about crops, heavy edits, different viewpoints or real false matches.
+
+Ran `python -m training.india_crop_copies` on the verified [Sikkim](https://doi.org/10.17632/4wz7zbk635.3) tomato archive and [KhetLeaf](INDIA_DATASET_RESEARCH.md#khetleaf-v10) publisher training files. Only aggregate counts were retained.
+
+| Source | Files checked | Direct candidate families | With orientations | Files in expanded families |
+|---|---:|---:|---:|---:|
+| Sikkim tomato | 82 | 0 | 0 | 0 |
+| KhetLeaf non-tomato | 2,023 | 2 | 5 | 10 |
+
+All five pairs were confined to one folder each. No pair crossed sources. Similar hashes are review prompts. They cannot establish a common plant or certify independence. No labels, groups, training eligibility or holdouts changed.

@@ -85,3 +85,5 @@ Obtain source evidence before fitting any field model. Once approved, keep stret
 Check the per-role overlap of field labels on the same farms before starting a free GPU run. A layout with disjoint but entirely condition-specific sites cannot resolve a farm effect.
 
 Resolve anonymous plant, farm, parent and session evidence with the Rajasthan and Sikkim source owners. Independently verify permitted use, original labels and overlap before considering either for development. Keep Gujarat non-target QC separate.
+
+Before a tomato run, resolve any transformed matches against the source records. Use the camera-screened report for coverage, rejection and accepted accuracy. Keep model-only metrics alongside it to isolate capture losses.

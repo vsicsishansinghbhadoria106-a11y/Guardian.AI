@@ -12,6 +12,24 @@ from .field_metrics import calibration_quality, interval
 from .india_policy import audit, CLINICAL
 
 
+def crop_validation_input(path, size):
+    """Prepare the parity input and separately record the offline retake reason."""
+    from PIL import Image, ImageStat
+    from guardian_ml.runtime import preprocess
+
+    with Image.open(path) as image:
+        small = min(image.size) < size
+        batch = preprocess(image, size)
+    if small:
+        return batch, "resolution"
+    stats = ImageStat.Stat(Image.fromarray(batch[0].astype("uint8")).convert("L"))
+    if not 45 <= stats.mean[0] <= 220:
+        return batch, "exposure"
+    if stats.stddev[0] < 12:
+        return batch, "contrast"
+    return batch, None
+
+
 def check_candidates(entries):
     """Check private candidate bundles against their audited plans before comparison."""
     hashes = set()

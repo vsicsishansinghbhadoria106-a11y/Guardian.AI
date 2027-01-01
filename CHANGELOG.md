@@ -109,3 +109,8 @@
 
 - Verified the KhetLeaf non-target archive and checked only publisher training images. Added recovery for truncated HTTP chunks while preserving completed ranges.
 - Exercised both encoder exports at 160 and 224 px with an offline synthetic study. Pinned the four India preflight links to the tested farm allocation code.
+
+## 1 January 2027
+
+- Added orientation-aware overlap checks to Indian tomato development intake and tested them against two permitted catalogues.
+- Fixed the India crop notebook's final confusion matrix and coverage estimates to include offline camera retakes. Preserved the original model-only measurements.

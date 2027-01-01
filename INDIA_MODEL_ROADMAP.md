@@ -92,3 +92,7 @@ The sampler now interleaves plants across farms before taking class quotas in ea
 ### Check farm and label overlap before fitting
 
 Review the new [split comparison](FIELD_RESULTS.md#sparse-tomato-farm-partitions--30-december-2026) alongside the original sampling plan. Inspect the farm and state matrices for the same early, late, healthy and unsupported combinations across sources. Prioritize farms that supply more than one condition and independent sites outside development. Extra views of one plant cannot satisfy missing coverage.
+
+### Verify image overlap and camera losses
+
+Run the [orientation check](training/india_crop_copies.py) on the two pinned catalogues for repeatable QC. A reviewed tomato package must also pass development verification after unpacking. Inspect the raw and camera-screened reports together and break down resolution, exposure and contrast losses before comparing sources. The [current checks](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) found no new verified plant groups.

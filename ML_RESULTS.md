@@ -256,3 +256,7 @@ On 30 December we ran the [offline integration test](tests/smoke_india_tomato.py
 | EfficientNetB0 | 224 | 0.000012517 |
 
 Values rounded upward to nine decimal places. The four export and paired comparison checks together took about 992 seconds on this run. Keras reported its existing graph reset warning and used the default 224 pretrained weights for the 160 MobileNet input. These measurements cover the software path. There is no trained Indian disease candidate or estimate of real-world accuracy. No model, test data or calibration state was retained.
+
+## Tomato validation checks · 1 January 2027
+
+The India notebook previously displayed results before the offline camera checks. It now keeps all validation frames for FP32 parity and raw confusion, then applies the scanner's resolution, exposure and contrast rules to the final report. The paired study uses the same checks. In a synthetic runner test all four small images required a retake. All four still counted for parity, supported coverage was zero and accepted accuracy was undefined. The generated plot used all four entries in both matrices. This was a software test with simulated logits. No disease model was trained or evaluated.

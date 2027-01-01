@@ -8,13 +8,12 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 import numpy as np
-from PIL import Image, ImageStat
 
-from guardian_ml.runtime import cpu_session, decide, preprocess, probabilities, run_logits
+from guardian_ml.runtime import cpu_session, decide, probabilities, run_logits
 from .cohorts import LABELS
 from .data import split_hash
 from .india_crop import matched_arms
-from .india_evaluation import validation_report
+from .india_evaluation import crop_validation_input, validation_report
 from .india_jobs import JOBS, download, readiness, unpack
 from .india_policy import verify_development
 from .india_runner import train_one
@@ -216,13 +215,8 @@ def _predict(plan, root, cfg, selected, assets, architecture, temperature):
         if row["split"] != "validation":
             continue
         key = row["sha256"]
-        with Image.open(root/key) as image:
-            if min(image.size) < cfg.size:
-                scores[key] = None
-                continue
-            batch = preprocess(image, cfg.size)
-        stats = ImageStat.Stat(Image.fromarray(batch[0].astype("uint8")).convert("L"))
-        if not 45 <= stats.mean[0] <= 220 or stats.stddev[0] < 12:
+        batch, retake = crop_validation_input(root/key, cfg.size)
+        if retake:
             scores[key] = None
             continue
         scores[key] = run_logits(session, batch, meta)[0]

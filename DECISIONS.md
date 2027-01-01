@@ -98,3 +98,7 @@ Compare the two input sizes at the largest positive supported count both can att
 Partition connected tomato development groups by distinct field plants per class. Keep all controlled captures and their connected groups in training. Reserve capacity for at least two field farms per label in each development role, including the unsupported label. A 60/20/20 target remains approximate. Sampling weights never justify breaking a site or assigning an old holdout to a new role.
 
 A layout can meet the counts while every farm represents just one label. Check pairwise overlap in the new aggregate farm and state tables. Such confounding limits interpretation, even if the classes are balanced. A feasible assignment still requires source approval, a separate reserve, matched training arms and an exact review pin.
+
+## 1 January 2027 · Tomato leakage and retakes
+
+Horizontal flips are available during training. Screen transformed copies before fitting, including against existing outcome-free reserve hashes. Stop on conflicting groups and send candidates for review. Never assign identity from visual similarity. Keep the model-only report for comparison and include every offline retake in the end-to-end report. No change to operating thresholds.

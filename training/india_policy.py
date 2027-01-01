@@ -8,7 +8,7 @@ import re
 from types import MappingProxyType
 
 from guardian_ml.runtime import validate_labels
-from .cohorts import LABELS
+from .cohorts import LABELS, variants
 from .data import components, fingerprint, split_hash
 from .farm_audit import DEVELOPMENT, IDENTITIES, OLD, _hex, _token
 
@@ -124,12 +124,28 @@ def audit(plan):
                 groups={k: len(v) for k, v in units.items()}, group_unit=primary)
 
 
+def _check_crop_views(views):
+    """Screen connected photo families, including alternate orientations."""
+    for family in components(views):
+        if len({r["split"] for r in family}) > 1:
+            raise ValueError("Cross-partition transformed photo candidate. Review originals.")
+        if family[0]["split"] != "locked" and len({
+                (r["plant"], r["farm"], r["label"], r["setting"]) for r in family}) > 1:
+            raise ValueError("Conflicting transformed photo candidate. Review grouping and labels.")
+
+
 def verify_development(plan, root):
     """Verify only the unmodified development originals in a private content store."""
     summary = audit(plan)
     root = Path(root).resolve(strict=True)
+    crop = plan["domain"] == "crop"
+    views = []
     for row in plan["rows"]:
         if row["split"] == "locked":
+            # Reuse only outcome-free catalogue hashes. No reserve images or labels.
+            if crop:
+                views.append(dict(group=row["sha256"], pixels=row["pixels"],
+                                  dhash=int(row["dhash"], 16), split="locked"))
             continue
         path = (root/row["sha256"]).resolve(strict=True)
         if path.parent != root or path.name != row["sha256"] or not 0 < path.stat().st_size <= 32_000_000:
@@ -139,6 +155,14 @@ def verify_development(plan, root):
             raise ValueError("Changed original")
         if fingerprint(BytesIO(data)) != (row["pixels"], int(row["dhash"], 16)):
             raise ValueError("Changed pixel fingerprint")
+        if crop:
+            setting = plan["sources"][row["source"]]["setting"]
+            for dh in variants(BytesIO(data)) | {int(row["dhash"], 16)}:
+                views.append(dict(group=row["sha256"], pixels=row["pixels"], dhash=dh,
+                                  split=row["split"], farm=row["farm"], plant=row["plant"],
+                                  label=row["label"], setting=setting))
+    if crop:
+        _check_crop_views(views)
     return summary
 
 

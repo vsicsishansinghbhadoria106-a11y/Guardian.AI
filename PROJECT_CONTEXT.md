@@ -55,3 +55,5 @@ The [farmer submission review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-
 The [tomato partition search](training/india_partition.py) now counts field plants and preserves capacity for whole farms. Check class overlap within farms and states before interpreting any future validation score. Approval and release gates remain closed.
 
 The [Gujarat audit](INDIA_DATASET_RESEARCH.md#khetleaf-v10) verified a licensed non-tomato source for quality analysis only. The Kokrajhar field study has no verified standalone image permission. Neither adds eligible training groups.
+
+[Tomato overlap checks](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) include mirrored and rotated development photographs. Compare the camera-screened final metrics with the model-only baseline. No eligible tomato training package or new independent outcomes.

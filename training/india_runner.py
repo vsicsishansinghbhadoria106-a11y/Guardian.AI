@@ -1,4 +1,5 @@
 """Development-only offline training. No protected-test reader or release path."""
+from collections import Counter
 from dataclasses import asdict
 from hashlib import sha256
 import json
@@ -43,7 +44,7 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
     from .export import tensor
     from .fit import encoder, features, fit_head, dump
     from .india_policy import audit
-    from .india_evaluation import validation_report, check_candidates
+    from .india_evaluation import crop_validation_input, validation_report, check_candidates
 
     summary = audit(plan)
     splits = {key: [dict(r, path=r["sha256"]) for r in plan["rows"] if r["split"] == key
@@ -74,8 +75,14 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
         check_candidates([(plan, bundle)])
         ort = cpu_session(model, meta)
         logits, error = {}, 0.
+        retakes = {}
         for row in splits["validation"]:
-            batch = tensor(root, row, cfg)
+            if cfg.domain == "crop":
+                batch, reason = crop_validation_input(root/row["path"], cfg.size)
+                if reason:
+                    retakes[row["path"]] = reason
+            else:
+                batch = tensor(root, row, cfg)
             native = np.asarray(forward(batch))
             offline = run_logits(ort, batch, meta)
             if native.shape != offline.shape or not np.isfinite(native).all():
@@ -90,6 +97,12 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
                       arm=arm, history=state["history"].tolist(), best_epoch=state["best_epoch"],
                       calibration=calibration, validation=report, parity_max_abs=error,
                       parity_count=len(logits), model_bytes=len(model), independent_test="locked")
+        if cfg.domain == "crop":
+            # Preserve every parity comparison and unscreened prediction in the
+            # original aggregate. Count every retake in end-to-end denominators.
+            screened = {k: None if k in retakes else v for k, v in logits.items()}
+            result["offline_validation"] = validation_report(plan, screened, temperature=temp)
+            result["retake_reasons"] = dict(Counter(retakes.values()))
         return result, {name:(bundle/name).read_bytes() for name in ("model.onnx","manifest.json","labels.json")}
 
 
