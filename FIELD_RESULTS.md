@@ -375,3 +375,16 @@ Ran `python -m training.india_crop_copies` on the verified [Sikkim](https://doi.
 | KhetLeaf non-tomato | 2,023 | 2 | 5 | 10 |
 
 All five pairs were confined to one folder each. No pair crossed sources. Similar hashes are review prompts. They cannot establish a common plant or certify independence. No labels, groups, training eligibility or holdouts changed.
+
+## Sikkim camera stress check · 1 January 2027
+
+The [paired diagnostic](training/india_crop_focus.py) compared 82 original tomato photos from [Chettri, Yumlembam, Sen and Ghosal](https://doi.org/10.17632/4wz7zbk635.3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Processing was local and in memory only. After orientation and thumbnailing to at most 800 pixels, the control and three altered conditions used JPEG quality 80. The changes were Gaussian blur with radius 1/80 of the short side, horizontal averaging with radius about 1/40 and downsampling to 48 pixels on the long side followed by bilinear enlargement.
+
+All 82 originals, all controls and every altered version passed the runtime size, brightness and contrast checks at both resolutions. Additional flags from the historical focus heuristic (Laplacian variance below 12) were as follows.
+
+| Input | Originals | JPEG control | Gaussian | Horizontal | Enlarged |
+|---|---:|---:|---:|---:|---:|
+| 160 | 0 | 0 | 70 | 13 | 73 |
+| 224 | 0 | 0 | 82 | 18 | 82 |
+
+The heuristic missed most directional smears. These paired transformations cannot measure field sensitivity or indicate which originals are truly sharp. No change to runtime thresholds. No disease predictions in the stress check.

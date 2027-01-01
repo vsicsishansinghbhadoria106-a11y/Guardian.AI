@@ -79,7 +79,21 @@ PLOTS = """if completed:
         v = item['offline_validation'] if DOMAIN == 'crop' else model
         print(item['arm'], item['architecture'], 'best epoch', item['best_epoch'])
         if DOMAIN == 'crop':
+            print('Calibration sample', item['calibration']['camera_checks'])
             print('Before camera checks', model['final']['supported_coverage'])
+            print('Errors among high-confidence answers', v['high_confidence']['accepted_error'])
+            print('Temperature using one view per plant (diagnostic)', item['plant_sensitivity']['temperature'])
+            fig, ax = plt.subplots(figsize=(5, 4))
+            ax.plot([0,1], [0,1], '--', color='gray')
+            for stage, bins in v['reliability'].items():
+                points = [b for b in bins if b['count']]
+                ax.plot([b['mean_confidence'] for b in points], [b['accuracy'] for b in points],
+                        marker='o', label=stage)
+            ax.set(xlim=(0,1), ylim=(0,1), xlabel='Mean confidence', ylabel='Observed accuracy',
+                   title='Scored validation photos' if v['scored'] else 'No scored validation photos')
+            ax.legend()
+            plt.show()
+            plt.close(fig)
             print('Camera retakes', item['retake_reasons'], 'Scored', v['scored'], 'of', v['n'])
         print('Validation metrics', {k:v['final'][k] for k in (
             'supported_macro_f1','accepted_accuracy','supported_coverage','false_acceptance','false_rejection')})

@@ -208,3 +208,7 @@ Corrected the [validation report](ML_RESULTS.md#tomato-validation-checks--1-janu
 Pushed 405676f to codex/field-reliability. Both dependency checks passed. Python 3.12.4 and 3.13.13 each passed 251 tests with no failures or skips. Verified the four India notebook files byte for byte on GitHub and checked 280 Python cells across 13 notebooks. Updated the readiness links.
 
 The [ledger](training/india_inventory.json) now has 60 entries. Two Assam papers have identical counts in seven classes, with no verified right to the full photo collections. The new IARI lead lacks a separate verified release. The Tamil Nadu export carries conflicting terms. No new training data, no external contact, no change to the frontend or main, ₹0 spent. Next seek documented permission and anonymous plant, farm, session, parent and pathology evidence from Rajasthan and Sikkim. Reconcile source records before requesting GPU time.
+
+## Crop calibration and focus · 1 January 2027
+
+The India research runner now checks camera eligibility before calibration, tests plant burst sensitivity and plots scored validation reliability. [Synthetic calibration](ML_RESULTS.md#calibration-sensitivity--1-january-2027) and [82-photo quality checks](FIELD_RESULTS.md#sikkim-camera-stress-check--1-january-2027) revealed limitations of repeated frames and directional smear. No fitting on study photos, classifier release or independent evaluation. Rebuilt the four India notebooks and validated 280 Python cells across all 13 notebooks.

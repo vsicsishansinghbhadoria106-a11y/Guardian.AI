@@ -44,20 +44,29 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
     from .export import tensor
     from .fit import encoder, features, fit_head, dump
     from .india_policy import audit
-    from .india_evaluation import crop_validation_input, validation_report, check_candidates
+    from .india_evaluation import (check_candidates, crop_calibration_rows, crop_temperature,
+                                   crop_validation_input, validation_report)
 
     summary = audit(plan)
+    if summary["domain"] != cfg.domain or tuple(plan["labels"]) != tuple(cfg.labels):
+        raise ValueError("Wrong training domain or label order")
     splits = {key: [dict(r, path=r["sha256"]) for r in plan["rows"] if r["split"] == key
                     and (key != "train" or r["sha256"] in selected)]
               for key in ("train", "validation", "calibration")}
     if set(selected) != {r["path"] for r in splits["train"]}:
         raise ValueError("Unexpected training member")
+    if cfg.domain == "crop":
+        screened_calibration = crop_calibration_rows(plan, root, cfg.size)
+        splits["calibration"] = screened_calibration[0]
     folder.mkdir(exist_ok=True, parents=True)
     base = encoder(architecture, cfg)
     data = {k: features(base, root, rows, cfg, folder, k) for k, rows in splits.items()}
     kernel, bias, state = fit_head(data["train"], data["validation"], cfg, folder)
     x, y = data["calibration"][:2]
-    calibration = calibrate(x @ kernel + bias, y)
+    if cfg.domain == "crop":
+        calibration = crop_temperature(screened_calibration, x @ kernel + bias, y, cfg.labels)
+    else:
+        calibration = calibrate(x @ kernel + bias, y)
     temp = calibration["temperature"]
     with TemporaryDirectory(dir=folder) as tmp:
         bundle = Path(tmp)
@@ -103,6 +112,12 @@ def train_one(plan, root, cfg, selected, arm, architecture, folder):
             screened = {k: None if k in retakes else v for k, v in logits.items()}
             result["offline_validation"] = validation_report(plan, screened, temperature=temp)
             result["retake_reasons"] = dict(Counter(retakes.values()))
+            # A fixed diagnostic only. It cannot alter the candidate, threshold or primary report.
+            alternate = calibration["one_per_plant"]["temperature"]
+            shadow = (result["offline_validation"] if alternate == temp else
+                      validation_report(plan, screened, temperature=alternate))
+            result["plant_sensitivity"] = dict(temperature=alternate, final=shadow["final"],
+                confident_errors=shadow["confident_errors"], after=shadow["after"])
         return result, {name:(bundle/name).read_bytes() for name in ("model.onnx","manifest.json","labels.json")}
 
 

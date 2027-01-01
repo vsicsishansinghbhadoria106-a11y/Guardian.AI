@@ -59,3 +59,5 @@ The [Gujarat audit](INDIA_DATASET_RESEARCH.md#khetleaf-v10) verified a licensed 
 [Tomato overlap checks](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) include mirrored and rotated development photographs. Compare the camera-screened final metrics with the model-only baseline. No eligible tomato training package or new independent outcomes.
 
 The [new source checks](INDIA_DATASET_RESEARCH.md#field-source-checks--1-january-2027) found overlapping Assam study counts, seven published GTLD files and a licence discrepancy in the Tamil Nadu export. None provides a confirmed set of independent tomato plants.
+
+Camera retakes are excluded from the calibration fit and counted against final validation coverage. One-per-plant temperatures are diagnostics only. The focus stress test found weak sensitivity to directional movement.

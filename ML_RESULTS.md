@@ -260,3 +260,7 @@ Values rounded upward to nine decimal places. The four export and paired compari
 ## Tomato validation checks · 1 January 2027
 
 The India notebook previously displayed results before the offline camera checks. It now keeps all validation frames for FP32 parity and raw confusion, then applies the scanner's resolution, exposure and contrast rules to the final report. The paired study uses the same checks. In a synthetic runner test all four small images required a retake. All four still counted for parity, supported coverage was zero and accepted accuracy was undefined. The generated plot used all four entries in both matrices. This was a software test with simulated logits. No disease model was trained or evaluated.
+
+## Calibration sensitivity · 1 January 2027
+
+Repeated one synthetic error in a fixture with eight plants across four labels. Seven plants received correct logits of 4 for their class and zero elsewhere. The eighth received 4 for a wrong class. Adding 0, 1, 4 and 15 extra frames of that plant changed the photo-weighted temperature to 1.3183, 1.7378, 2.7542 and 10.0 respectively. The one-frame-per-plant check stayed at 1.3183. This illustrates the effect of bursts on calibration. It provides no evidence about the right temperature for Indian tomatoes.

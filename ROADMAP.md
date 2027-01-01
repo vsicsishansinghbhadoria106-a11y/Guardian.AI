@@ -87,3 +87,5 @@ Check the per-role overlap of field labels on the same farms before starting a f
 Resolve anonymous plant, farm, parent and session evidence with the Rajasthan and Sikkim source owners. Independently verify permitted use, original labels and overlap before considering either for development. Keep Gujarat non-target QC separate.
 
 Before a tomato run, resolve any transformed matches against the source records. Use the camera-screened report for coverage, rejection and accepted accuracy. Keep model-only metrics alongside it to isolate capture losses.
+
+Review loss of usable calibration farms and the effect of repeated plant views before comparing models. Test directional camera movement with independently reviewed real photos before proposing a new focus rule.

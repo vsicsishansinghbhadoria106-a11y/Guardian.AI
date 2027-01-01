@@ -1,6 +1,6 @@
 """Synthetic validation and generated-cell checks. No training, network or test pixels."""
 from contextlib import redirect_stdout
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,7 +14,8 @@ from guardian_ml import runtime
 from training import build_india_notebooks as nb
 from training import fit, india_runner
 from training.india_evaluation import crop_validation_input
-from test_india_policy import fixture, pin
+from training.data import fingerprint
+from test_india_policy import digest, fixture, pin
 
 
 class TomatoValidation(unittest.TestCase):
@@ -49,17 +50,38 @@ class TomatoValidation(unittest.TestCase):
         head = (np.zeros((2,4)), np.zeros(4), history)
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            plan = fixture(root=root)  # Every development image is only 40 pixels wide.
+            plan = fixture(root=root)  # Every validation frame is 40 pixels wide.
+            rng = np.random.default_rng(2026)
+            calibration = [r for r in plan["rows"] if r["split"] == "calibration"]
+            for i, row in enumerate(calibration):
+                other = dict(row, **{k:digest(k+"second"+str(i))
+                                    for k in ("plant", "session", "farm", "parent")})
+                plan["rows"].append(other)
+                for item in (row, other):
+                    frame = Image.fromarray(rng.integers(256, size=(224,224,3), dtype=np.uint8))
+                    buf = BytesIO()
+                    frame.save(buf, format="PNG")
+                    item["sha256"] = runtime.digest(buf.getvalue())
+                    item["pixels"], dh = fingerprint(buf)
+                    item["dhash"] = f"{dh:016x}"
+                    (root/item["sha256"]).write_bytes(buf.getvalue())
+
+            def features(model, root, rows, cfg, folder, split):
+                y = np.array([cfg.labels.index(r["label"]) for r in rows])
+                return np.zeros((len(y),2)), y
             cfg = fit.Experiment("crop", "synthetic", "test", tuple(plan["labels"]))
             selected = [r["sha256"] for r in plan["rows"] if r["split"] == "train"]
             with pin(plan), patch.object(fit, "encoder"), patch.object(fit, "fit_head", return_value=head), \
-                    patch.object(fit, "features", return_value=(np.zeros((4,2)), np.arange(4))), \
+                    patch.object(fit, "features", side_effect=features), \
                     patch.object(india_runner, "export_fp32", side_effect=export), \
                     patch.object(runtime, "cpu_session"), patch.object(runtime, "run_logits", return_value=logits):
                 result, _ = india_runner.train_one(plan, root, cfg, selected, "field",
                                                    "MobileNetV3Small", root/"work")
             offline = result["offline_validation"]
             self.assertEqual(result["parity_count"], 4)
+            self.assertEqual(result["calibration"]["camera_checks"]["usable"], 8)
+            self.assertEqual(result["plant_sensitivity"]["final"], offline["final"])
+            self.assertIsNone(offline["high_confidence"]["accepted_error"]["rate"])
             self.assertEqual(result["validation"]["scored"], 4)
             self.assertEqual(result["retake_reasons"], {"resolution":4})
             self.assertEqual(offline["scored"], 0)
@@ -74,7 +96,7 @@ class TomatoValidation(unittest.TestCase):
             (folder/"field-MobileNetV3Small.zip").write_bytes(b"fixture")
             pyplot, files = MagicMock(), MagicMock()
             axes = [MagicMock() for _ in range(3)]
-            pyplot.subplots.return_value = MagicMock(), axes
+            pyplot.subplots.side_effect = [(MagicMock(), MagicMock()), (MagicMock(), axes)]
             modules = {"matplotlib":MagicMock(pyplot=pyplot), "matplotlib.pyplot":pyplot,
                        "google.colab":MagicMock(files=files)}
             book = json.loads(nb.path("crop").read_bytes())
@@ -85,4 +107,5 @@ class TomatoValidation(unittest.TestCase):
                      result=dict(run=str(folder), reports=[result])))
             self.assertEqual(axes[1].imshow.call_args.args[0], result["validation"]["raw"]["confusion"])
             self.assertEqual(axes[2].imshow.call_args.args[0], offline["final"]["confusion"])
+            self.assertEqual(pyplot.show.call_count, 2)
             files.download.assert_called_once_with(str(root/"run.zip"))

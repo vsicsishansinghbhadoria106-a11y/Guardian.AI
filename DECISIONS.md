@@ -102,3 +102,7 @@ A layout can meet the counts while every farm represents just one label. Check p
 ## 1 January 2027 · Tomato leakage and retakes
 
 Horizontal flips are available during training. Screen transformed copies before fitting, including against existing outcome-free reserve hashes. Stop on conflicting groups and send candidates for review. Never assign identity from visual similarity. Keep the model-only report for comparison and include every offline retake in the end-to-end report. No change to operating thresholds.
+
+## 1 January 2027 · Camera checks before tomato calibration
+
+Fit temperature on camera-eligible field calibration photos only. Require at least two contributing farms per class after screening. Compare a deterministic single passing frame per plant as a sensitivity analysis. It cannot replace the primary temperature or alter thresholds based on validation. Report high-confidence errors per submission and per high-confidence acceptance separately.
