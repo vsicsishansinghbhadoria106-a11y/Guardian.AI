@@ -1,10 +1,10 @@
 # Indian datasets for Guardian.AI
 
-31 December 2026 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
+1 January 2027 · Research only · [Decisions in JSON](training/india_inventory.json) · [Study design](INDIA_MODEL_ROADMAP.md)
 
 No reviewed Indian study can start fitting today. We verified files for **64 reptile and 9 tomato observations**. **Zero groups are cleared for training or independent evaluation** across all four classifiers. Existing images and earlier results retain their original status. Public availability, a permissive licence or an Indian affiliation cannot establish all of the required facts.
 
-The inventory records 56 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
+The inventory records 60 sources, releases or leads, including exclusions and repeated searches of the same collection. Each entry carries the original URL or persistent identifier, publisher, location evidence, reported sample and group counts, annotations, camera, capture setting, access, integrity, review status and blockers. Null means unknown. Verified counts concern the new track alone. Licence keys resolve to the terms table in the JSON. No entry grants a role. Counts below are reported by the source unless identified as measured. Do not add site totals across possible duplicate collections.
 
 ## Tomato leaves
 
@@ -74,7 +74,7 @@ The [catalogue checker](training/india_icvdd.py) validates public record identit
 ### Additional candidates
 
 - [INDTomatoMSTD](https://doi.org/10.21227/2194-m629) lists CC BY 4.0 and real farms in Sanganer, Amer, Chomu and Bagru, Jaipur, Rajasthan. Healthy and rejected **fruit** photographs cannot establish leaf blight or healthy leaf labels. Multiple transforms also require tracing back to parents.
-- [Multi-Crop Disease Dataset](https://doi.org/10.17632/6243z8r6t6.1) lists CC BY 4.0 and more than 23,000 producer-reported images in Chengalpattu, Kanchipuram and Krishnagiri, Tamil Nadu, with 640 px bounding boxes. Banana, chilli, radish, groundnut and cauliflower could contribute to a separate unsupported-crop challenge after original and farm identity review. No tomato targets.
+- [Multi-Crop Disease Dataset](https://doi.org/10.17632/6243z8r6t6.1) lists CC BY 4.0 and more than 23,000 producer-reported images in Chengalpattu, Kanchipuram and Krishnagiri, Tamil Nadu, with 640 px bounding boxes. Banana, chilli, radish, groundnut and cauliflower remain on hold due to [conflicting metadata](#tamil-nadu-multi-crop-export). No tomato targets.
 - [Indian erythroderma nail study supplement](https://doi.org/10.6084/m9.figshare.32089777.v1) lists 50 patients and 998 examined nails. The repository offers three supplementary figure documents. There is no verified patient-separated training cohort. No clinical files downloaded.
 
 ### Reptile expansion
@@ -374,3 +374,29 @@ The [private audit](training/india_khetleaf.py) checks publisher permissions on 
 Brinjal is of particular interest for unsupported plant rejection. An image marked healthy for any of these species must never become a healthy tomato example. The single camera and possible resizing cues could let a classifier learn the source. No split is admitted for training, negative calibration, scoring or independent evaluation. Require original images with verified grouping and comparable devices before inclusion.
 
 The local download matched 344,180,673 bytes, publisher MD5 and recorded SHA-256. All 3,386 membership entries matched the archive with distinct CRC32 and byte-length pairs. In the publisher training portion, 2,023 JPEGs decoded with distinct file and RGB hashes. Four photos formed two possible near-copy families at dHash distance up to four, each confined to one class. All 2,023 passed brightness and contrast checks at 160 and 224 pixels. This cannot verify focus, condition labels, camera diversity or independent plants. No classifier was used. No publisher evaluation photographs were decoded.
+
+## Field source checks · 1 January 2027
+
+### Rajasthan classification subset
+
+The [VMamba-FCS paper](https://www.mdpi.com/2077-0472/16/8/875) describes 4,525 single-label 256 px examples across eight classes derived from [Tomato-Village](https://doi.org/10.1007/s00530-023-01158-y). The authors report a random stratified split into 3,168 training, 453 validation and 904 test files. Treat these as reported file counts only. A random image split leaves farm and plant overlap unresolved. Its three target categories make it a valuable lead, but this is still the Rajasthan collection. No separate independent farm evidence, parent mapping or new rights follow from that publication.
+
+### IARI-TomEBD
+
+[Chug et al.](https://link.springer.com/article/10.1007/s00500-022-07177-7) describe tomato early blight photographs sourced from IARI and separate comparisons on PlantVillage. The public abstract establishes the lead. We could not verify the camera, location of each capture, original counts, reference method, group identifiers, or a separate downloadable image release with reuse terms. No access beyond public metadata and the article preview. Do not infer Delhi from the affiliation or import locations from a similarly named sensor study. No use for training, validation or reserve.
+
+### Tamil Nadu multi-crop export
+
+Prem Kumar E's [Mendeley record](https://data.mendeley.com/datasets/6243z8r6t6/1) describes more than 23,000 images and lists CC BY 4.0. We verified the SHA-256 and size of [data.yaml](https://data.mendeley.com/public-files/datasets/6243z8r6t6/files/e9a1d2b9-ce3e-4933-befd-d97c22695090/file_downloaded) and [the export README](https://data.mendeley.com/public-files/datasets/6243z8r6t6/files/e2a57a4c-ff30-4ee8-b49e-fe17244d43d0/file_downloaded) against publisher metadata. The manifest lists 30 categories, six for chilli, and no tomato class. Its Roboflow licence field reads `Private`. This may describe a workspace setting. Resolve the discrepancy before using any photograph.
+
+The README reports 21,875 resized entries with EXIF orientation removed. The first listing request returned a partial response. Checking each folder's public count header yielded 15,310 training, 4,374 validation and 2,191 test image entries, with equal counts in the corresponding annotation folders. Equal counts cannot establish one-to-one matches, original counts or farm independence. No photo or annotation bodies downloaded. No source permissions inferred from file visibility. See [inventory](training/india_inventory.json) for metadata hashes.
+
+### Assam field studies and GTLD
+
+Debabrat Bharali's [GTLD v1](https://data.mendeley.com/datasets/2bdfjb99k5/1) has a CC BY 4.0 repository record. The publisher file listing contains **seven JPEGs** with seven distinct publisher SHA-256 values and a combined size of 199,275 bytes. The record describes DSLR and mobile photographs in sun and shade, expert sorting and downsizing to 256 × 256. The location of each photo is unverified. A Meghalaya institution and an author match cannot establish capture location or connect a photo to a specific paper. Only the listing was inspected.
+
+The indexed [Golaghat study](https://doi.org/10.26562/irjcs.2026.v1308.01) reports seven categories totalling 7,704 entries and data by request. We verified the citation in Crossref. The publisher PDF did not open in the browser, so the counts and request statement are provisional, from [indexed paper text](https://www.academia.edu/174210494/A_Novel_Lightweight_AlexNet_Convolutional_Neural_Network_for_Tomato_Leaf_Disease_Classification). Its generic blight category cannot establish either target disease.
+
+Table II of the [Golaghat and Sibsagar study](https://ijsrcseit.com/home/article/download/CSEIT2612515/CSEIT2612515#page=6) reports 16 rows totalling 10,000 entries. The first seven match the earlier seven counts exactly. The additional rows include 204 early and 166 late blight entries. The table distinguishes two healthy groups, 151 and 103, as well as two leaf miner groups. The paper describes resizing to 100 × 100 and augmentation. Neither the number of original plants nor the origin of each added row is established. Do not add the two tables together or transfer the GTLD licence to either collection.
+
+A DataCite creator search found the GTLD concept and version. A search for tomato catalogue descriptions mentioning Golaghat, Sibsagar or Sivasagar found no match. Keep both papers on hold pending written rights, original-resolution files, parent and site records, reviewed labels and checks for overlap with prior and quarantined collections. No photograph or restricted material was retrieved from these leads.

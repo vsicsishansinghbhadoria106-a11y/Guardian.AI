@@ -1,8 +1,9 @@
 {
   "schema": 1,
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "scope": "IN only, research only. Null means unverified. Counts are publisher reports unless marked verified. No record here authorizes ingestion.",
   "terms": {
+    "BY-review": "CC BY 4.0 on repository, private marker in bundled metadata. Resolve scope with the depositor before photo acquisition, research use, sharing or commercial use.",
     "GBIF-record": "Open occurrence metadata only. No verified media permission. No photo access, commercial use or redistribution by this project.",
     "GBIF-archive": "Linked Zenodo release CC BY 4.0 with attribution and change notice. Individual media credits unresolved. No project clearance to acquire, redistribute or use commercially.",
     "NC-OD": "CC BY-NC 4.0, restricted here to noncommercial research and publication. Cite both the original article and Zenodo split. No product, commercial, training or redistribution clearance.",
@@ -345,7 +346,19 @@
       "independent_ready": false,
       "allowed_roles": [],
       "project": "https://github.com/mamta-joshi-gehlot/Tomato-Village",
-      "mirror": "https://www.kaggle.com/datasets/mamtag/tomato-village"
+      "mirror": "https://www.kaggle.com/datasets/mamtag/tomato-village",
+      "secondary_study": {
+        "url": "https://www.mdpi.com/2077-0472/16/8/875",
+        "reported_files": 4525,
+        "reported_classes": 8,
+        "reported_split": {
+          "train": 3168,
+          "validation": 453,
+          "test": 904
+        },
+        "method": "Image-level stratification. No verified farm and plant separation or original count.",
+        "independent_ready": false
+      }
     },
     {
       "domain": "crop",
@@ -1073,9 +1086,9 @@
       "doi": "10.17632/6243z8r6t6.1",
       "country": "IN",
       "region": "Chengalpattu, Kanchipuram, Krishnagiri, Tamil Nadu",
-      "license": "BY",
-      "decision": "unsupported lead",
-      "blocker": "No tomato labels. Require original counts, farm identities and acquisition rights review for a future non-target challenge.",
+      "license": "BY-review",
+      "decision": "hold",
+      "blocker": "No tomatoes. Resolve repository and export terms, inconsistent counts and missing farm, plant, session and parent identities before considering non-target use.",
       "reported_photos": null,
       "verified_originals": 0,
       "subjects": null,
@@ -1085,13 +1098,45 @@
       "expert": null,
       "camera": "digital and mobile, stored 640x640",
       "environment": "agricultural",
-      "access": "metadata only",
-      "integrity": null,
+      "access": "Publisher DOI, file-count headers, README and class list only. No photos or annotations acquired.",
+      "integrity": {
+        "data.yaml": {
+          "bytes": 968,
+          "sha256": "3205e4f0bf9ddfc1c13fa8321cd07744347557326d5c339caa46dea8664bc674"
+        },
+        "README.roboflow.txt": {
+          "bytes": 1007,
+          "sha256": "e8688db6279d43b3bc20e8d841ed711fe9f69f20c1411030ef2db4147c0171b5"
+        }
+      },
       "group_ids": null,
       "duplicate_risk": "unresolved identity or source overlap",
       "training_ready": false,
       "independent_ready": false,
-      "allowed_roles": []
+      "allowed_roles": [],
+      "export": {
+        "license_marker": "Private",
+        "listed_images": 21875,
+        "classes": 30,
+        "classes_per_crop": {
+          "banana": 9,
+          "cauliflower": 4,
+          "chilli": 6,
+          "groundnut": 6,
+          "radish": 5
+        },
+        "image_folder_counts": {
+          "train": 15310,
+          "valid": 4374,
+          "test": 2191
+        },
+        "annotation_folder_counts": {
+          "train": 15310,
+          "valid": 4374,
+          "test": 2191
+        },
+        "geometry": "640x640 stretch, EXIF orientation removed"
+      }
     },
     {
       "domain": "skin",
@@ -2392,7 +2437,7 @@
         "md5": "6194fa758a27d3b74fd5e4f2435ba902",
         "sha256": "7b05fdaecf5702bd4bada08a15d1dd12e294d58afdb24b68d9aed6ad5d6cc612"
       },
-      "duplicate_risk": "GujPlants alias. Unknown plant overlap. Two candidate pairs in the publisher training files.",
+      "duplicate_risk": "GujPlants alias. Unknown plant overlap. Two direct candidate pairs and five including rotations and reflections in the publisher training files.",
       "split_counts": {
         "test": 692,
         "train": 2023,
@@ -2458,6 +2503,151 @@
       "access": "Publisher article preview only. No photos acquired.",
       "integrity": null,
       "duplicate_risk": "PlantVillage mixed with one farm and multiple augmentations. No parent links."
+    },
+    {
+      "domain": "crop",
+      "id": "iari-tomebd",
+      "name": "IARI-TomEBD",
+      "publisher": "Chug, Bhatia, A. P. Singh and D. Singh / Soft Computing, Springer Nature",
+      "doi": "10.1007/s00500-022-07177-7",
+      "url": "https://doi.org/10.1007/s00500-022-07177-7",
+      "country": null,
+      "region": "IARI source reported. Capture site and state unverified.",
+      "license": "unknown",
+      "decision": "hold",
+      "blocker": "No verified standalone photo release, usage rights, per-photo capture location or farm, plant, session and parent mapping.",
+      "reported_photos": null,
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "distribution": null,
+      "annotation": "Tomato early blight study. Reference procedure and class counts unverified.",
+      "expert": null,
+      "camera": null,
+      "environment": null,
+      "access": "Publisher abstract only. No images acquired.",
+      "integrity": null,
+      "group_ids": null,
+      "duplicate_risk": "Parentage and overlap unknown. Keep PlantVillage comparisons and similarly named sensor datasets separate.",
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": []
+    },
+    {
+      "domain": "crop",
+      "decision": "hold",
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "group_ids": null,
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "id": "gtld-examples",
+      "name": "GTLD: A dataset of tomato leaf diseases",
+      "doi": "10.17632/2bdfjb99k5.1",
+      "url": "https://data.mendeley.com/datasets/2bdfjb99k5/1",
+      "publisher": "Debabrat Bharali / Mendeley Data",
+      "country": null,
+      "region": "Meghalaya institution only. Capture sites unspecified.",
+      "license": "BY",
+      "blocker": "Seven thumbnail-size examples only. No verified India capture location, separate early and late blight or farm linkage.",
+      "reported_photos": null,
+      "distribution": null,
+      "expert": "Expert sorting reported",
+      "annotation": "File names only. Generic blight is ambiguous.",
+      "camera": "DSLR and mobile",
+      "environment": "Tomato fields, direct sun and shade. Resized to 256 square.",
+      "access": "Public file listing only. No photograph downloaded.",
+      "integrity": {
+        "listed_jpegs": 7,
+        "listed_bytes": 199275,
+        "distinct_publisher_sha256": 7
+      },
+      "duplicate_risk": "Do not apply this licence to related Assam studies. File overlap and original parents unknown."
+    },
+    {
+      "domain": "crop",
+      "decision": "hold",
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "group_ids": null,
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "country": "IN",
+      "license": "unknown",
+      "expert": null,
+      "integrity": null,
+      "camera": null,
+      "blocker": "No image rights, independent original counts, verified per-frame labels, plant, farm, parent or session records. Require quarantine overlap review.",
+      "duplicate_risk": "Identical first seven class counts across both Assam papers. Common parents possible. Check overlap with all Assam releases.",
+      "id": "golaghat-seven",
+      "name": "A Novel Lightweight AlexNet Convolutional Neural Network for Tomato Leaf Disease Classification",
+      "doi": "10.26562/irjcs.2026.v1308.01",
+      "url": "https://doi.org/10.26562/irjcs.2026.v1308.01",
+      "publisher": "Bharali et al. / IRJCS",
+      "region": "Golaghat district, Assam",
+      "reported_photos": null,
+      "distribution": {
+        "Alternaria": 584,
+        "Blight": 1541,
+        "Cutworm": 735,
+        "Healthy Leaf (I)": 151,
+        "Leaf Curl": 1676,
+        "Leaf Miner (I)": 2155,
+        "Leaf Spot": 862
+      },
+      "annotation": "Aggregate class counts only. Generic blight and Alternaria cannot establish early and late blight.",
+      "environment": "Field photography and augmentation",
+      "access": "Study data reported available by request. No images acquired."
+    },
+    {
+      "domain": "crop",
+      "decision": "hold",
+      "verified_originals": 0,
+      "subjects": null,
+      "verified_independent_groups": 0,
+      "group_ids": null,
+      "training_ready": false,
+      "independent_ready": false,
+      "allowed_roles": [],
+      "country": "IN",
+      "license": "unknown",
+      "expert": null,
+      "integrity": null,
+      "camera": null,
+      "blocker": "No image rights, independent original counts, verified per-frame labels, plant, farm, parent or session records. Require quarantine overlap review.",
+      "duplicate_risk": "Identical first seven class counts across both Assam papers. Common parents possible. Check overlap with all Assam releases.",
+      "id": "golaghat-sibsagar",
+      "name": "AI Based Tomato Leaf Disease Detection Using a Hybrid Modified AlexNet for Food Security Application",
+      "doi": "10.32628/CSEIT2612515",
+      "url": "https://doi.org/10.32628/CSEIT2612515",
+      "publisher": "Bharali et al. / IJSRCSEIT",
+      "region": "Golaghat and Sibsagar, Assam",
+      "reported_photos": null,
+      "distribution": {
+        "Alternaria": 584,
+        "Blight": 1541,
+        "Cutworm": 735,
+        "Healthy Leaf (I)": 151,
+        "Leaf Curl": 1676,
+        "Leaf Miner (I)": 2155,
+        "Leaf Spot": 862,
+        "Cercospora Leaf Mold": 156,
+        "Early Blight": 204,
+        "Healthy Leaf (II)": 103,
+        "Insect Damage": 336,
+        "Late Blight": 166,
+        "Spider Mites": 307,
+        "Tomato Leaf Curl Virus": 394,
+        "Leaf Mold": 66,
+        "Leaf Miner (II)": 564
+      },
+      "annotation": "Agricultural specialist assisted sorting. Two healthy and two miner groups. Generic blight is a separate label.",
+      "environment": "Fields. Resizing to 100 square reported, augmentation in study.",
+      "access": "Article only. No separate image permission identified. No photos acquired."
     }
   ]
 }

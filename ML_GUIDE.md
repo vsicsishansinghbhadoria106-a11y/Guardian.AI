@@ -165,18 +165,24 @@ All notebook links above are historical research references. No India-only GPU r
 
 ## Run All notebooks for the India track · 25 December 2026
 
-Updated 31 December 2026. All four links use revision `8e862be`, verified against the GitHub files.
+Updated 1 January 2027. All four links use revision `405676f`, verified against the GitHub files.
 
 These four pinned notebooks are executable **eligibility checks** right now. No approved Indian study is registered. Running them today prints the specific missing evidence before installing packages or fetching any images. No need to select a GPU. A newer reviewed revision is required to train, never edit the approval list yourself.
 
 | Scanner | Pinned Colab notebook | What prevents training today |
 |---|---|---|
-| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8e862bef955a4427b8f77dbb401b5b8aa61ed948/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
-| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8e862bef955a4427b8f77dbb401b5b8aa61ed948/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
-| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8e862bef955a4427b8f77dbb401b5b8aa61ed948/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
-| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/8e862bef955a4427b8f77dbb401b5b8aa61ed948/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
+| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
+| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
+| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
+| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
 
 After a source and split are approved, the intended public research workflow is **open the reviewed link → select a free T4 if available → Run all**. An approved study checks the archive, verifies content and assignment, and uses the automatically available device. CPU runs take longer. Do not purchase compute. Public nonclinical jobs can resume from feature chunks and per-epoch optimizer checkpoints in a surviving runtime. A discarded runtime loses temporary files. There is no Drive mount. The local clinical engine retains aggregate results only and disallows even a reviewed clinical job in Colab in this revision. Never put patient images into these notebooks.
+
+### Tomato validation reports
+
+The [package verifier](training/india_policy.py) checks crop originals for reflections and rotations after checking the approved plan and individual file digests. A potential cross-split copy blocks training. The separate `python -m training.india_crop_copies` command checks the two already verified local catalogues for [possible copies](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) without downloading or assigning training data.
+
+For an approved crop run, `validation` reports the raw confusion matrix and model-only metrics across all validation images. Individual logits stay out of the results package. Use `offline_validation.final` for the end-to-end matrix, coverage, false rejection and unsupported acceptance. `retake_reasons` breaks down image size, exposure and contrast failures. Inspect the per-class denominators. When no predictions are accepted, accepted accuracy is undefined.
 
 ### Automation contract for maintainers
 

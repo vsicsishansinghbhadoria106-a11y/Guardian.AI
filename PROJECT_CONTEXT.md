@@ -32,7 +32,7 @@ New task-specific inputs must be verified Indian originals with permissions, cap
 
 ## India automation status
 
-Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) use explicit source permissions and deterministic grouped splits. All currently stop at preflight. No clinical cloud run is authorized. The [source ledger](training/india_inventory.json) contains 56 review entries. The 64 wildlife and 9 tomato observations are quality-review material only. New model training and the independent lock remain closed.
+Four additional [Run All notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) use explicit source permissions and deterministic grouped splits. All currently stop at preflight. No clinical cloud run is authorized. The [source ledger](training/india_inventory.json) contains 60 review entries. The 64 wildlife and 9 tomato observations are quality-review material only. New model training and the independent lock remain closed.
 
 The [28 December review](INDIA_DATASET_RESEARCH.md#india-source-review--28-december-2026) identifies DermaCon-IN and the CODE collection site. Both remain on hold. The clinical linkage tests used synthetic records. The restricted Rajasthan archive passed its checksum and annotation audit but lacks verified plant groups and three-class coverage. The capture bias diagnostic has been tested with synthetic training images. No new Indian disease or species classifier was fitted.
 
@@ -57,3 +57,5 @@ The [tomato partition search](training/india_partition.py) now counts field plan
 The [Gujarat audit](INDIA_DATASET_RESEARCH.md#khetleaf-v10) verified a licensed non-tomato source for quality analysis only. The Kokrajhar field study has no verified standalone image permission. Neither adds eligible training groups.
 
 [Tomato overlap checks](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) include mirrored and rotated development photographs. Compare the camera-screened final metrics with the model-only baseline. No eligible tomato training package or new independent outcomes.
+
+The [new source checks](INDIA_DATASET_RESEARCH.md#field-source-checks--1-january-2027) found overlapping Assam study counts, seven published GTLD files and a licence discrepancy in the Tamil Nadu export. None provides a confirmed set of independent tomato plants.

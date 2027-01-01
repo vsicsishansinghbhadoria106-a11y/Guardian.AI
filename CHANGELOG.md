@@ -114,3 +114,4 @@
 
 - Added orientation-aware overlap checks to Indian tomato development intake and tested them against two permitted catalogues.
 - Fixed the India crop notebook's final confusion matrix and coverage estimates to include offline camera retakes. Preserved the original model-only measurements.
+- Verified four India readiness notebook links and recorded additional tomato field sources, overlapping study counts and conflicting export metadata.
