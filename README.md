@@ -12,11 +12,17 @@ Guardian.AI is a local Streamlit preview for health, agriculture and wildlife ed
 |---|---|
 | Oral Health Scanner | Upload or camera, photo quality checks |
 | Skin Disease Scanner | Upload or camera, photo quality checks |
-| Crop Disease Scanner | Upload or camera, photo quality checks |
+| Crop Disease Scanner | Offline Sikkim tomato comparisons for 82 exact dataset images, photo quality checks for everything else |
 | Reptile Scanner | Upload or camera, photo quality checks |
 | Guardian Chatbot | English, Hindi and Hinglish offline replies, topic follow-up and photo checks |
 
-**Classification is unavailable in all four scanners.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant retrieves short educational answers from a local knowledge base. It cannot interpret images. Seek qualified professional help for health or safety concerns.
+**No scanner classifies new photos.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant retrieves short educational answers from a local knowledge base. It cannot interpret images. Seek qualified professional help for health or safety concerns.
+
+## Try the crop dataset
+
+Open **Crop Disease Scanner → Dataset examples**, select a photo and click **Check image**. You can also upload an unchanged original tomato JPEG from [Sikkim v3](https://doi.org/10.17632/4wz7zbk635.3). The scanner displays the dataset label next to a prediction from a different image. Photo 01 shows agreement and Photo 02 shows a mistake. Labels agreed on [48 of 82 examples](ML_RESULTS.md#sikkim-tomato-comparison--1-january-2027). This cannot establish a field diagnosis.
+
+The examples are installed locally in the original development workspace. Fresh clones contain code only. See [one-time setup](ML_GUIDE.md#sikkim-examples) to prepare the licensed examples. The running app makes no downloads.
 
 ## Run locally
 
@@ -55,6 +61,6 @@ Designed with purpose. Built for protection.
 
 ## Current India research
 
-Work on the four classifiers is limited to verified Indian task data. [Source evidence](INDIA_DATASET_RESEARCH.md), [experimental design](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md) describe what is missing. Earlier notebooks remain available for reproducibility. No scanner currently returns a classification.
+Work on the four classifiers is limited to verified Indian task data. [Source evidence](INDIA_DATASET_RESEARCH.md), [experimental design](INDIA_MODEL_ROADMAP.md) and [proposed acceptance criteria](MODEL_ACCEPTANCE_CRITERIA.md) describe what is missing. Earlier notebooks remain available for reproducibility. Only the closed Sikkim example comparison returns an estimated label.
 
 The [India notebooks](ML_GUIDE.md#run-all-notebooks-for-the-india-track--25-december-2026) currently run eligibility checks. No training, GPU, private upload or application activation is required for these checks.

@@ -89,3 +89,5 @@ Resolve anonymous plant, farm, parent and session evidence with the Rajasthan an
 Before a tomato run, resolve any transformed matches against the source records. Use the camera-screened report for coverage, rejection and accepted accuracy. Keep model-only metrics alongside it to isolate capture losses.
 
 Review loss of usable calibration farms and the effect of repeated plant views before comparing models. Test directional camera movement with independently reviewed real photos before proposing a new focus rule.
+
+The dataset-only comparison is available locally. Keep the [Sikkim demonstration](ML_GUIDE.md#sikkim-examples) reproducible with published material. Further crop work should use public releases with explicit reuse terms. No permission requests or outreach. The general scanner still requires independent field and plant evidence.

@@ -117,3 +117,5 @@
 - Verified four India readiness notebook links and recorded additional tomato field sources, overlapping study counts and conflicting export metadata.
 
 - Screened calibration inputs using camera checks, added a one-frame-per-plant sensitivity comparison, high-confidence error denominators and reliability plots. Measured the existing focus heuristic against simulated image degradation.
+
+- Enabled an offline dataset-only tomato comparison in the crop module. The Sikkim gallery and exact original uploads show published and nearest-neighbour labels separately. All other inputs retain photo checks.

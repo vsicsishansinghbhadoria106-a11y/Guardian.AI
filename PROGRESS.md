@@ -212,3 +212,11 @@ The [ledger](training/india_inventory.json) now has 60 entries. Two Assam papers
 ## Crop calibration and focus · 1 January 2027
 
 The India research runner now checks camera eligibility before calibration, tests plant burst sensitivity and plots scored validation reliability. [Synthetic calibration](ML_RESULTS.md#calibration-sensitivity--1-january-2027) and [82-photo quality checks](FIELD_RESULTS.md#sikkim-camera-stress-check--1-january-2027) revealed limitations of repeated frames and directional smear. No fitting on study photos, classifier release or independent evaluation. Rebuilt the four India notebooks and validated 280 Python cells across all 13 notebooks.
+
+## Offline Sikkim example mode · 1 January 2027
+
+Pushed e06d578 and verified four notebook pins against GitHub. Switched the immediate crop task to the owner's requested public dataset only. Rechecked the public record and 170,561,971-byte archive. No requests sent. Prepared 82 originals, a 188,960-byte feature file and verified comparison index locally. No external inference or downloaded substitute labels.
+
+The [comparison](ML_RESULTS.md#sikkim-tomato-comparison--1-january-2027) agreed with 48 of 82 published labels. Tested exact membership, 82 modified copies, reference labels and all 82 query exclusions offline. Corrected a sample-selector type mismatch in the Streamlit test and verified both an agreement and a mismatch after changing photos. The user-facing change is limited to functional access and scope text. Medical, wildlife and chatbot functionality, the app design and all release permissions are unchanged.
+
+Final regression passed 263 tests on Python 3.12.4 and 263 on 3.13.13 with no skips or failures. Both dependency checks passed. Verified 364 local Markdown references and the updated GitHub notebook files. Both runtimes reproduced all 82 comparisons. A browser smoke test opened the local crop scanner, selected Dataset examples and checked Photo 01. Project expenditure remains ₹0. Keep this bounded demonstration separate from evaluation of new leaf photos.

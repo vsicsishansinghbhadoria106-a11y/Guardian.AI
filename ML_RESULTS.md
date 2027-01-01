@@ -264,3 +264,25 @@ The India notebook previously displayed results before the offline camera checks
 ## Calibration sensitivity · 1 January 2027
 
 Repeated one synthetic error in a fixture with eight plants across four labels. Seven plants received correct logits of 4 for their class and zero elsewhere. The eighth received 4 for a wrong class. Adding 0, 1, 4 and 15 extra frames of that plant changed the photo-weighted temperature to 1.3183, 1.7378, 2.7542 and 10.0 respectively. The one-frame-per-plant check stayed at 1.3183. This illustrates the effect of bursts on calibration. It provides no evidence about the right temperature for Indian tomatoes.
+
+## Sikkim tomato comparison · 1 January 2027
+
+The crop scanner has an offline, closed demonstration on **82 original tomato JPEGs** from [Kishor Chettri, Rupert Anand Yumlembam, Biswaraj Sen and Palash Ghosal, Sikkim Solanaceae Leaf Image Dataset v3](https://doi.org/10.17632/4wz7zbk635.3), Mendeley Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We confirmed the public record and local archive against the publisher SHA-256. The research licence allows this attributed comparison. No request or payment was needed. Images remain local. Resized previews and feature vectors are derived from the originals.
+
+**Method.** A frozen ImageNet MobileNetV3Small produced 576-dimensional features from 224-pixel RGB inputs. No task-specific fitting. Each query is excluded along with any linked orientation variants and known same-camera, same-day photos. Seventeen timestamped photos form one exclusion group. The other 65 lack usable camera and date evidence. Unknown links between plants, sessions and farms can persist. These 66 comparison groups are **not** verified independent groups. There was no protected test, calibration or threshold tuning. Do not reuse these 82 images as independent evidence.
+
+The app checks exact file membership by SHA-256, computes a cosine nearest neighbour from local features and verifies the result against the pinned comparison index. Only the other photo supplies the estimated label. The actual folder label appears separately, including disagreements. All 82 queries returned a comparison. The two labels agreed on **48/82** images (58.54%, seven-class macro F1 0.5471). Of 41 queries bearing the three original target labels, 28 agreed. These are descriptive within-collection results. The labels lack verified plant-level pathology review. Real-world accuracy is unknown.
+
+Rows are publisher labels. Columns are predicted labels in the same order. Each value is a photo count.
+
+| Label | Early | Late | Healthy | Mosaic | Target | Septoria | Bacterial | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Early blight | 12 | 0 | 0 | 1 | 1 | 0 | 0 | .857 | .857 | .857 |
+| Late blight | 0 | 9 | 1 | 6 | 0 | 0 | 1 | .750 | .529 | .621 |
+| Healthy | 0 | 1 | 7 | 1 | 0 | 0 | 1 | .538 | .700 | .609 |
+| Mosaic virus | 0 | 1 | 3 | 14 | 4 | 0 | 0 | .483 | .636 | .549 |
+| Target spot | 1 | 0 | 0 | 6 | 2 | 0 | 0 | .286 | .222 | .250 |
+| Septoria leaf spot | 1 | 0 | 1 | 1 | 0 | 2 | 1 | 1.000 | .333 | .500 |
+| Bacterial spot | 0 | 1 | 1 | 0 | 0 | 0 | 2 | .400 | .500 | .444 |
+
+All 82 original byte sequences matched and 82 altered copies were rejected by the membership check. These are software checks only. General unknown-image performance is unmeasured. In particular, six photographs with other published labels had a healthy nearest neighbour. The demo cannot advise a grower or diagnose a new leaf. The release registry and study approvals remain empty.

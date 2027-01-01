@@ -106,3 +106,9 @@ Horizontal flips are available during training. Screen transformed copies before
 ## 1 January 2027 · Camera checks before tomato calibration
 
 Fit temperature on camera-eligible field calibration photos only. Require at least two contributing farms per class after screening. Compare a deterministic single passing frame per plant as a sensitivity analysis. It cannot replace the primary temperature or alter thresholds based on validation. Report high-confidence errors per submission and per high-confidence acceptance separately.
+
+## 1 January 2027 · Public dataset demonstration
+
+The owner requested a working crop module restricted to available online data, without outreach. Use the publicly licensed Sikkim tomato subset only. Require exact membership before local visual comparison. Show the reference label, the estimated label and discrepancies together. The seven published folder names are for this exercise only. Preserve the three target classes and rejection policy in the separate research track.
+
+The comparison uses a generic frozen image encoder and an excluded-query neighbour search. The index pins all reviewed comparisons. No training on unverified plants, release, cloud service or opening of independent tests follows. Personal photos remain outside this mode.

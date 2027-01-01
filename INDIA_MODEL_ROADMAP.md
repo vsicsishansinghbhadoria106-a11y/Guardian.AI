@@ -96,3 +96,5 @@ Review the new [split comparison](FIELD_RESULTS.md#sparse-tomato-farm-partitions
 ### Verify image overlap and camera losses
 
 Run the [orientation check](training/india_crop_copies.py) on the two pinned catalogues for repeatable QC. A reviewed tomato package must also pass development verification after unpacking. Inspect the raw and camera-screened reports together and break down resolution, exposure and contrast losses before comparing sources. The [current checks](FIELD_RESULTS.md#tomato-photo-overlap-and-camera-checks--1-january-2027) found no new verified plant groups.
+
+The [Sikkim-only demonstration](ML_RESULTS.md#sikkim-tomato-comparison--1-january-2027) is a separate educational use of public material. It has no bearing on production acceptance. Keep all 82 examples outside the independent reserve and do not infer plant identity from a missing timestamp.

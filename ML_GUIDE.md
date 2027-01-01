@@ -165,16 +165,16 @@ All notebook links above are historical research references. No India-only GPU r
 
 ## Run All notebooks for the India track · 25 December 2026
 
-Updated 1 January 2027. All four links use revision `405676f`, verified against the GitHub files.
+Updated 1 January 2027. All four links use revision `e06d578`, verified against the GitHub files.
 
 These four pinned notebooks are executable **eligibility checks** right now. No approved Indian study is registered. Running them today prints the specific missing evidence before installing packages or fetching any images. No need to select a GPU. A newer reviewed revision is required to train, never edit the approval list yourself.
 
 | Scanner | Pinned Colab notebook | What prevents training today |
 |---|---|---|
-| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
-| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
-| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
-| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/405676fe37555eedcc7ac6afe0dabf015e3f33c4/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
+| Tomato | [Open crop](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/e06d578213a9acb44e7b0b97a021ef1fd7f226ac/notebooks/india/Guardian_AI_IN_Crop.ipynb) | No reviewed Indian field cohort for all three classes and independent farms |
+| Reptile | [Open reptile](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/e06d578213a9acb44e7b0b97a021ef1fd7f226ac/notebooks/india/Guardian_AI_IN_Reptile.ipynb) | Insufficient contributors and expert-confirmed lookalikes |
+| Skin | [Open skin](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/e06d578213a9acb44e7b0b97a021ef1fd7f226ac/notebooks/india/Guardian_AI_IN_Skin.ipynb) | No eligible Indian patient-linked source or clinical cloud authorization |
+| Oral | [Open oral](https://colab.research.google.com/github/vsicsishansinghbhadoria106-a11y/Guardian.AI/blob/e06d578213a9acb44e7b0b97a021ef1fd7f226ac/notebooks/india/Guardian_AI_IN_Oral.ipynb) | No new approved independent clinical source or cloud authorization |
 
 After a source and split are approved, the intended public research workflow is **open the reviewed link → select a free T4 if available → Run all**. An approved study checks the archive, verifies content and assignment, and uses the automatically available device. CPU runs take longer. Do not purchase compute. Public nonclinical jobs can resume from feature chunks and per-epoch optimizer checkpoints in a surviving runtime. A discarded runtime loses temporary files. There is no Drive mount. The local clinical engine retains aggregate results only and disallows even a reviewed clinical job in Colab in this revision. Never put patient images into these notebooks.
 
@@ -273,3 +273,18 @@ The crop preflight reports `field_overlap` for training, validation and calibrat
 Run `python -m training.india_khetleaf --fetch` for [the pinned non-target collection](INDIA_DATASET_RESEARCH.md#khetleaf-v10). Allow 345 MB plus the downloader's 2 GB free-space margin. The licence permits research with attribution. The downloader rechecks the record and resumes from completed ranges. Omit `--fetch` for a fully local check. Only publisher training entries reach the JPEG reader after the manifest and archive checks. No source scripts run. Keep the original archive, aggregate QC files and incomplete downloads in ignored storage.
 
 An optional CPU integration test uses the research environment with `KERAS_HOME` pointing to the verified local ImageNet cache. Run `python -m unittest discover -s tests -p smoke_india_tomato.py -v`. This exercise blocks network connections, packages generated JPEG textures, tests archive intake with a temporary synthetic pin, fits the field arm for two epochs per configuration, calibrates and checks both FP32 exports at each of two resolutions. It deletes temporary fixtures on exit and leaves all real studies closed. It is separate from fast test discovery.
+
+## Sikkim examples
+
+The [offline example comparison](ML_RESULTS.md#sikkim-tomato-comparison--1-january-2027) is separate from the training notebooks. Use **Dataset examples → Check image** in the crop module. Camera photos and unmatched uploads receive a quality check only. No GPU, internet connection or account is required for a prepared installation.
+
+For maintainers on a fresh clone, run the following once from the repository root in a separate Python 3.12 research environment. Keep the ordinary Streamlit environment unchanged.
+
+```powershell
+python -m pip install -r training/requirements.txt
+python -m training.prepare_sikkim_examples --fetch
+```
+
+This verifies the public Sikkim v3 DOI, rights, publisher ZIP (170,561,971 bytes) and generic Keras ImageNet weights. The offline rebuild can omit `--fetch` with both sources already cached. Only original tomato files enter this example collection. ImageNet has no India-only provenance. The [builder](training/prepare_sikkim_examples.py) uses checksum-pinned assets and an immutable comparison index. If results differ, stop and investigate the source or feature extractor. Do not replace the pin to hide a mismatch.
+
+The 82 JPEGs, feature matrix and index stay in the ignored `.local/sikkim-examples-v3` folder. The Streamlit process does not import TensorFlow or research code. It verifies example identities, performs the comparison on CPU and rejects an altered index, damaged vector file or mismatched neighbour. No new model or dataset is registered.

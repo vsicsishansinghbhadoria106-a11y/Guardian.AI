@@ -1,10 +1,12 @@
 """Guardian.AI · Streamlit entry point."""
 import base64
 from html import escape
+from io import BytesIO
 
 import streamlit as st
 from PIL import Image
 
+import guardian_crop
 from guardian_local import image_check, offline_chat_reply, preview
 from ui import INFO, MODULES, REPO, asset, icon, landing
 
@@ -65,12 +67,56 @@ def sidebar(current):
             information("How It Works")
 
 
+def crop_comparison(examples, index):
+    if index is None:
+        st.info("No exact dataset match. Only the 82 original Sikkim tomato files are supported. "
+                "Try Dataset examples. New or edited photos receive a quality check only.")
+        return
+    current = examples[index]
+    try:
+        near = guardian_crop.predict(examples, index)
+        other, _ = preview(BytesIO(guardian_crop.image_bytes(near)))
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        st.warning("The comparison photo could not be verified. Dataset result withheld.")
+        return
+    st.subheader("Dataset comparison")
+    st.write("Published label", current.label)
+    st.write("Dataset-only prediction (nearest neighbour)", near.label)
+    st.caption("Labels agree." if current.label == near.label else "Labels differ.")
+    st.image(other, caption=f"Closest other example · Photo {current.neighbor+1:02d}", width=220)
+    st.caption("The scanner compares this image with other dataset photos. "
+               "The visual comparison agreed with 48 of 82 published labels. Neither label confirms plant health.")
+
+
 def scanner(key):
-    st.html('<div class="notice"><strong>Awaiting model validation</strong>'
-            '<p>Check a photo’s size and lighting here. Classification is unavailable.</p></div>')
-    source = st.radio("Image source", ["Upload image", "Camera"], horizontal=True,
+    examples = guardian_crop.catalogue() if key == "crop" else ()
+    sources = ["Upload image", "Camera"]
+    if examples:
+        sources.append("Dataset examples")
+        st.html('<div class="notice"><strong>Sikkim tomato dataset only</strong>'
+                '<p>Works only with the 82 original tomato photos from Sikkim v3. '
+                'Choose Dataset examples or upload an unchanged original. '
+                'Other photos receive a quality check only. No field diagnosis.</p></div>')
+        st.caption(guardian_crop.CREDIT)
+    elif key == "crop":
+        st.info("Sikkim tomato dataset only. The local examples are missing or could not be verified. "
+                "Only photo quality checks are available.")
+    else:
+        st.html('<div class="notice"><strong>Awaiting model validation</strong>'
+                '<p>Check a photo’s size and lighting here. Classification is unavailable.</p></div>')
+    source = st.radio("Image source", sources, horizontal=True,
                       label_visibility="collapsed", key=f"source_{key}")
-    if source == "Camera":
+    if source == "Dataset examples":
+        names = [f"Photo {i+1:02d}" for i in range(len(examples))]
+        chosen = st.selectbox("Sikkim tomato photo", names, key="crop_example")
+        index = names.index(chosen)
+        try:
+            upload = BytesIO(guardian_crop.image_bytes(examples[index]))
+        except (OSError, ValueError):
+            st.session_state.pop("check", None)
+            st.warning("This example could not be verified. Choose another photo.")
+            return
+    elif source == "Camera":
         upload = st.camera_input("Capture image", key="camera_" + key)
     else:
         upload = st.file_uploader(
@@ -89,6 +135,9 @@ def scanner(key):
         st.error("Cannot preview this file. Choose a readable, single-frame photo up to 12 MB and 16 megapixels.")
         return
 
+    identity = ("example", index) if source == "Dataset examples" else (source, upload.file_id)
+    if st.session_state.get("check", ())[:2] != (key, identity):
+        st.session_state.pop("check", None)
     left, right = st.columns([1.05, 1])
     with left:
         st.image(image, width="stretch")
@@ -97,14 +146,17 @@ def scanner(key):
             busy = st.empty()
             busy.html('<div class="checking" role="status">Checking image properties…</div>')
             try:
-                st.session_state.check = (key, upload.file_id, image_check(image, original_size))
+                st.session_state.check = (key, identity, image_check(image, original_size))
             finally:
                 busy.empty()
         result = st.session_state.get("check")
-        if result and result[:2] == (key, upload.file_id):
+        if result and result[:2] == (key, identity):
             report = result[2]
+            if examples:
+                crop_comparison(examples, guardian_crop.match(examples, upload.getbuffer()))
+            note = "Photo quality only." if examples else "No classification or risk score."
             st.html(f'<div class="report"><strong>Image check</strong><p>{report}</p>'
-                    '<small>No classification or risk score.</small></div>')
+                    f'<small>{note}</small></div>')
             st.button("Discuss in Guardian Chatbot", icon=":material/forum:",
                       on_click=discuss, args=(key, report), width="stretch")
 
