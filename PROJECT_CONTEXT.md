@@ -1,6 +1,10 @@
 # Guardian.AI
 
-## Current crop prototype · 2 January 2027
+## Crop Phase 2 · 2 January 2027
+
+[Decision and results](CROP_PHASE_2_RESULTS.md) on `codex/crop-functional-v1`. The experimental scanner uses local checks, optional multiple Gemini readings on consented public crop photos and a local evidence review. All other modules and releases unchanged. False concerns decreased but both cohorts yielded only one named pest each. No general diagnostic, offline crop naming or new-farm reliability claim. Keep the studies separate and pause after this review.
+
+## Original crop prototype · 2 January 2027
 
 The [crop-only branch](CROP_MODULE_STATUS.md) supersedes the Sikkim-only UI restriction for new photos. The owner authorized crop controls and optional Gemini and confirmed unbilled free access for public crop photos only. Local-first processing, explicit consent, no original classifier release, no paid fallback. Preserve historical studies and the optional gallery. No further module development before owner review. Earlier entries below describe the previous scopes.
 

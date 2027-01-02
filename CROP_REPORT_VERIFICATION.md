@@ -1,5 +1,7 @@
 # Report verification
 
+The [Phase 2 study](CROP_PHASE_2_RESULTS.md) verified 130 real reports plus 17 blocked inputs. The [new ledger](CROP_DISEASE_EVALUATION.csv) joins baseline outcomes after inference. Earlier checks below remain the v1 record.
+
 The [case ledger](CROP_EXTERNAL_TEST_RESULTS.csv) records source, credit, licence, photo identity, publisher crop and condition, provider and model, elapsed times, observation labels, crop, cause, severity, urgency, actions, nutrient guidance, prevention, follow-up, links and review disposition. Empty output fields on rejected images mean no assessment was issued.
 
 ## Checks performed

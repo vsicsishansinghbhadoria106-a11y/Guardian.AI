@@ -6,6 +6,8 @@ Intelligence That Protects.
 
 Guardian.AI is a local Streamlit preview for health, agriculture and wildlife education. It runs on CPU with no external API key. The landing page, original SVG artwork, animations, image checks and offline assistant work without an internet connection after installation.
 
+See the [Crop Phase 2 results](CROP_PHASE_2_RESULTS.md) before a demo. Crop names and possible causes remain experimental. The optional online mode is limited to consented public crop photos on a verified free project.
+
 ## What works
 
 | Module | Available in this branch |

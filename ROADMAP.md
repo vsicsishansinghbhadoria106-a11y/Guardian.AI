@@ -95,3 +95,7 @@ Before a tomato run, resolve any transformed matches against the source records.
 Review loss of usable calibration farms and the effect of repeated plant views before comparing models. Test directional camera movement with independently reviewed real photos before proposing a new focus rule.
 
 The dataset-only comparison is available locally. Keep the [Sikkim demonstration](ML_GUIDE.md#sikkim-examples) reproducible with published material. Further crop work should use public releases with explicit reuse terms. No permission requests or outreach. The general scanner still requires independent field and plant evidence.
+
+## Crop Phase 2 review gate · 2 January 2027
+
+Read [current limitations](CROP_REMAINING_LIMITATIONS.md) and review the two false reassurance cases before further development. Preserve the current samples as examined benchmarks. Next proposed task is a separately sourced, plant-grouped Indian field study with paired views and expert labels for one narrowly defined visual problem. No tuning on the new 56, general release, module switch or training request.

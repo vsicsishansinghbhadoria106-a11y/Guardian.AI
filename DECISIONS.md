@@ -116,3 +116,7 @@ The comparison uses a generic frozen image encoder and an excluded-query neighbo
 ## 2 January 2027 · Crop prototype scope
 
 The owner explicitly authorized new-photo analysis, crop controls, PDF, report follow-ups and optional external crop vision. Use only a verified unbilled Gemini project with opt-in for public crop images. Local CLIP screens subjects and supports limited visual comparisons. Keep provider output separate from the [reference-based guidance](CROP_REPORT_VERIFICATION.md). Retain the gallery as an optional lesson. Do not populate model releases, repurpose protected data, activate billing or start other modules. No retraining without a distinct research benefit.
+
+## 2 January 2027 · Verification before naming
+
+Use opt-in structured observations and a separate blind detail reading. Retain the previous reader for weak host identity or primary unavailability. Local rules verify host, tissue and distinguishing morphology. Explanations, references, management and treatment limits remain local. Preserve unresolved and minor cases explicitly. [Model comparison](CROP_MODEL_COMPARISON.md) rules out a simple margin cut or forced four-host CPU classifier. The new 56 share sources with development and are examined evidence only.

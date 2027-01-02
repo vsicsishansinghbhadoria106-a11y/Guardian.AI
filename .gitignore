@@ -28,5 +28,6 @@ artifacts/
 *.partzip
 *.csv
 !CROP_EXTERNAL_TEST_RESULTS.csv
+!CROP_DISEASE_EVALUATION.csv
 *.npy
 *.parquet

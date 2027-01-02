@@ -4,6 +4,10 @@
 
 **Working with limitations.** A presenter can upload new photographs, opt in to live analysis of public crop images, inspect evidence and uncertainty, download a matching PDF and ask Guardian follow-ups. Specific disease recognition is experimental. Do not present the prototype as a field diagnosis service.
 
+See [Phase 2 results](CROP_PHASE_2_RESULTS.md) and [limitations](CROP_REMAINING_LIMITATIONS.md) for the current study. The table below preserves the v1 baseline.
+
+## Phase 1 benchmark
+
 | Capability | Status | Evidence |
 |---|---|---|
 | New-photo inference | WORKING WITH LIMITATIONS | 74 Indian crop files across eight crops, 73 hybrid reports and one local fallback |

@@ -124,3 +124,9 @@
 
 - Added the [crop prototype](CROP_MODULE_STATUS.md) for new uploads and camera views, local plant checks, optional Gemini, report downloads and contextual Guardian follow-up.
 - Verified 74 real crop cases and 17 controls. Added the failure ledger and reproducible checks. Corrected static file delivery and cleared report bytes on navigation. The Sikkim gallery remains available.
+
+## 2 January 2027 · Crop Phase 2
+
+- Added structured ranked evidence, a separate morphology reading, crop and sign compatibility checks, bean view requirements and source-backed follow-up checks.
+- Clarified contradictory and missing evidence in the shared PDF, chat and screen report. Updated consent disclosure. No redesign.
+- Added the [147-row comparison](CROP_DISEASE_EVALUATION.csv), [results](CROP_PHASE_2_RESULTS.md), [model benchmarks](CROP_MODEL_COMPARISON.md) and [limitations](CROP_REMAINING_LIMITATIONS.md). The scanner remains experimental.

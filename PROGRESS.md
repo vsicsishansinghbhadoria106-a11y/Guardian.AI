@@ -226,3 +226,7 @@ Final regression passed 263 tests on Python 3.12.4 and 263 on 3.13.13 with no sk
 Verified all remote branches. Continued from fde1721 on codex/crop-functional-v1. Tested ONNX CLIP and Gemini 3.1 Flash-Lite on 74 public Indian crop photographs with 17 rejection controls. Correct crop 60, wrong 1, withheld 13. Two possible leaf miner matches. The visual condition comparison flagged nine source-healthy images. No claim of independent disease accuracy.
 
 [Verification](CROP_MODULE_STATUS.md) covers the isolated preview, both Python suites, report and chat checks, desktop and mobile browser emulation. The owner confirmed the free project. No credentials, photos, binary weights or logs committed. Stop after crop review.
+
+## 2 January 2027 · Crop Phase 2 review
+
+Completed the structured provider, evidence checks, knowledge references and uncertainty handling. [Results](CROP_PHASE_2_RESULTS.md) cover the original 74 plus 17 challenges, 56 fresh photos, the paired Gemini pilot, offline probes and live desktop and emulated mobile checks. Crop matching was 60/74 and 44/56. Named matches were 1/24 and 1/18. Two new affected cases received no obvious damage. Zero offline crop names. Both Python versions passed 285 regression tests and the final 23 crop tests. No skipped or failing tests. No new training, deployment or model activation. ₹0. Await owner review.
