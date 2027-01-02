@@ -128,8 +128,9 @@ def scan(source, navigate, discuss, examples, compare):
     if state.get("crop_options")!=options:
         forget()
         state.crop_options = options
-    if st.button("Analyse Crop",type="primary",icon=":material/document_scanner:",
-                 width="stretch", disabled="crop_outcome" in state):
+    run = st.button("Analyse Crop",type="primary",icon=":material/document_scanner:",
+                    width="stretch",disabled="crop_outcome" in state)
+    if run and "crop_outcome" not in state:
         busy = st.empty()
         try:
             state.crop_outcome = assessment.assess(photos,key,consent,spreading,busy.info)

@@ -17,6 +17,9 @@ def svg_uri(svg):
 
 
 def navigate(page):
+    if st.session_state.get("page") == "crop" and page != "crop":
+        for key in ("crop_pdf", "crop_outcome", "crop_signature", "crop_slots", "crop_options"):
+            st.session_state.pop(key, None)
     st.session_state.page = page
     st.session_state.pop("check", None)
 

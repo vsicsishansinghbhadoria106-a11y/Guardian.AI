@@ -14,6 +14,10 @@ def reply(prompt, report):
         return hi if hindi else roman if mixed else en
     summary = (f"{report.name}. {report.health}. {', '.join(report.signs)}. "
                f"{report.condition}. Urgency: {report.risk}").replace(". .", ".")
+    if tokens & words("privacy upload private shared गोपनीयता निजी"):
+        return local("Crop chat uses report text only. Opting in sends photos to Google. Free inputs may be reviewed.",
+                     "चैट केवल रिपोर्ट पढ़ती है। सहमति देने पर फोटो Google को भेजी जाती हैं।",
+                     "Chat sirf report padhti hai. Opt in karne par photos Google ko jaati hain.")
     if tokens & words("fertiliser fertilizer nutrient khad khaad khaad खाद उर्वरक nutrients"):
         return local(SOIL, "सिर्फ फोटो के आधार पर खाद न डालें। पहले मिट्टी की जाँच और मृदा स्वास्थ्य कार्ड देखें।",
                      "Sirf photo dekh kar khaad na daalein. Pehle soil test aur Soil Health Card dekhein.")

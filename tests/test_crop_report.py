@@ -85,6 +85,7 @@ class AssessmentTests(TestCase):
         r = self.result().report
         self.assertIn(r.condition,chat.reply("What disease is affecting my crop?",r))
         self.assertIn("phailna",chat.reply("Kya ye bimari dusre plants mein fail sakti hai?",r))
+        self.assertIn("Google",chat.reply("privacy",r))
         self.assertIn("मिट्टी",chat.reply("खाद कितनी चाहिए?",r))
         self.assertIn(r.action,chat.reply("What should I do immediately?",r))
         self.assertIn(r.prevention,chat.reply("How can I prevent this?",r))
