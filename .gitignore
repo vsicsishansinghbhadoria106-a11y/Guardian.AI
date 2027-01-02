@@ -1,6 +1,7 @@
 .streamlit/secrets.toml
 .env
 .env.*
+!.env.example
 .local/
 .venv/
 venv/
@@ -26,5 +27,6 @@ artifacts/
 *.zip
 *.partzip
 *.csv
+!CROP_EXTERNAL_TEST_RESULTS.csv
 *.npy
 *.parquet
