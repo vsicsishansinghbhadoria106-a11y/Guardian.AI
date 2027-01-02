@@ -7,6 +7,7 @@ import streamlit as st
 from PIL import Image
 
 import guardian_crop
+from crop_scan import page as crop_page, chat as crop_chat
 from guardian_local import image_check, offline_chat_reply, preview
 from ui import INFO, MODULES, REPO, asset, icon, landing
 
@@ -22,11 +23,13 @@ def navigate(page):
 
 def clear_chat():
     st.session_state.history = []
+    st.session_state.pop('crop_context',None)
     st.session_state.pop("context", None)
 
 
 def discuss(key, report):
     # Starting a follow-up must not discard the user's earlier questions.
+    st.session_state.pop('crop_context',None)
     st.session_state.context = (key, report)
     navigate("chat")
 
@@ -62,15 +65,14 @@ def sidebar(current):
                       type="primary" if key == current else "secondary",
                       on_click=navigate, args=(key,), disabled=key == current)
         st.divider()
-        st.caption("Offline mode · On this device")
+        st.caption('Local by default · Optional crop cloud analysis' if current=='crop' else 'Offline mode · On this device')
         if st.button("How It Works", key="help", width="stretch"):
             information("How It Works")
 
 
 def crop_comparison(examples, index):
     if index is None:
-        st.info("No exact dataset match. Only the 82 original Sikkim tomato files are supported. "
-                "Try Dataset examples. New or edited photos receive a quality check only.")
+        st.info("No exact dataset match for this optional comparison. Analyse Crop accepts new photos.")
         return
     current = examples[index]
     try:
@@ -93,20 +95,18 @@ def scanner(key):
     sources = ["Upload image", "Camera"]
     if examples:
         sources.append("Dataset examples")
-        st.html('<div class="notice"><strong>Sikkim tomato dataset only</strong>'
-                '<p>Works only with the 82 original tomato photos from Sikkim v3. '
-                'Choose Dataset examples or upload an unchanged original. '
-                'Other photos receive a quality check only. No field diagnosis.</p></div>')
-        st.caption(guardian_crop.CREDIT)
-    elif key == "crop":
-        st.info("Sikkim tomato dataset only. The local examples are missing or could not be verified. "
-                "Only photo quality checks are available.")
-    else:
+    if key != "crop":
         st.html('<div class="notice"><strong>Awaiting model validation</strong>'
                 '<p>Check a photo’s size and lighting here. Classification is unavailable.</p></div>')
     source = st.radio("Image source", sources, horizontal=True,
                       label_visibility="collapsed", key=f"source_{key}")
+    if key == "crop" and source != "Dataset examples":
+        return crop_page.scan(source, navigate, discuss, examples, crop_comparison)
     if source == "Dataset examples":
+        if st.session_state.pop("crop_signature", None):
+            crop_page.restart()
+        st.info("Dataset comparison only. Choose Upload image or Camera to analyse a new plant.")
+        st.caption(guardian_crop.CREDIT)
         names = [f"Photo {i+1:02d}" for i in range(len(examples))]
         chosen = st.selectbox("Sikkim tomato photo", names, key="crop_example")
         index = names.index(chosen)
@@ -170,8 +170,13 @@ def chatbot():
     st.caption("Offline · Keyword-based replies for education. No diagnosis or image interpretation.")
     context = st.session_state.get("context")
     history = st.session_state.setdefault("history", [])
-    if context or history:
+    crop = st.session_state.get("crop_context")
+    if context or history or crop:
         st.button("Clear chat", icon=":material/delete_outline:", on_click=clear_chat)
+    if crop:
+        st.info(f"Crop report {crop.uid} · {crop.name} · {crop.condition} · Urgency {crop.risk}")
+        st.caption("Only the report is shared here. Start a new crop scan to replace it.")
+        st.button("Revise crop assessment", on_click=navigate, args=("crop",))
     if context:
         st.html(f'<div class="notice"><strong>{MODULES[context[0]][0]}</strong>'
                 f'<p>{context[1]}</p>Only the image check is shared here.</div>')
@@ -186,7 +191,9 @@ def chatbot():
         typing = st.empty()
         typing.html('<div class="typing" role="status">Guardian.AI <i></i><i></i><i></i></div>')
         try:
-            answer = offline_chat_reply(prompt, context, history=history[-2:-1])
+            answer = crop_chat.reply(prompt, crop) if crop else None
+            if not answer:
+                answer = offline_chat_reply(prompt, context, history=history[-2:-1])
             history.append(("assistant", answer))
         finally:
             typing.empty()

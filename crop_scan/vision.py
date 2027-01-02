@@ -1,11 +1,12 @@
 """Frozen CLIP image/text comparisons. No user image, label or file identifier cached."""
 from functools import lru_cache
+from hashlib import sha256
 from threading import Lock
 
 import numpy as np
 from PIL import Image, ImageOps
 
-from .assets import REV, verified
+from .assets import REV, ROOT, verified
 
 MODEL = "CLIP ViT-B/32 int8 "+REV[:8]
 CROPS = {
@@ -131,7 +132,23 @@ def scores(v):
 
 @lru_cache(maxsize=1)
 def engine():
-    bank = text_bank()
+    path = ROOT/"bank.f32"
+    # Only reuse exact vectors for these prompts. Recompute on other hardware.
+    digest = "d04d316eceb8161c81ef2d63de57a3665f631550e262ed8057428ca92ad75e75"
+    identity = "649f22b21619ed662e7c660be793c7077728783234ecaf0657d859d2c8db0223"
+    raw = b""
+    if not path.is_symlink() and path.is_file() and path.stat().st_size == len(prompts())*512*4:
+        raw = path.read_bytes()
+    if sha256(raw).hexdigest()==digest and sha256(repr(prompts()).encode()).hexdigest()==identity:
+        bank = np.frombuffer(raw, dtype="<f4").reshape(-1,512)
+    else:
+        bank = text_bank()
+        if not path.exists() and sha256(bank.astype("<f4").tobytes()).hexdigest()==digest:
+            try:
+                with path.open("xb") as out:
+                    out.write(bank.astype("<f4").tobytes())
+            except OSError:
+                pass
     model = session("vision")
     lock = Lock()
 

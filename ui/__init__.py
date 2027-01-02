@@ -13,7 +13,7 @@ MODULES = {
              '<path d="M15 6C9 1 2 6 5 14c2 4 1 13 5 14 3 1 2-10 6-10s3 11 6 10c4-1 3-10 5-14C30 5 23 2 18 5l-3 1 4 2M9 12q-1-3 2-3"/>'),
     "skin": ("Skin Disease Scanner", "Skin Health", "Review skin photos for lighting and detail.",
              '<path d="M3 10q4-5 9-2t8 0 9 0v5q-5-3-9 0t-8 0-9 2zM3 19q4-5 9-2t8 0 9 0M3 23q4-5 9-2t8 0 9 0v5q-5-3-9 0t-8 0-9 2z"/><circle cx="9" cy="4" r="1"/><circle cx="20" cy="3" r="1"/>'),
-    "crop": ("Crop Disease Scanner", "Crop Health", "Compare examples from the Sikkim tomato dataset.",
+    "crop": ("Crop Disease Scanner", "Crop Health", "Review visible crop symptoms and next steps.",
              '<path d="M7 23C1 7 19 9 27 3c1 15-4 26-20 20ZM4 28l17-17M12 20v-6m5 1h5"/>'),
     "reptile": ("Reptile Scanner", "Reptile Identification", "Explore reptile identification from a safe distance.",
                 '<path d="M21 10q-4 0-5-2C7 7 7 14 15 14h6c11 0 10 14-1 14H7q-5 0-5-5t5-5h2M8 18C-2 9 10 1 17 4q7-3 10 3 1 4-6 3Zm-10 9h10q4 0 3 3t-6 1H8m19-14 3 1m-3-1 3-2"/><circle cx="22" cy="6.5" r=".6"/>'),
@@ -25,14 +25,14 @@ INFO = {
     "How It Works": (
         "Choose a scanner or open Guardian Chatbot. Each card shows what’s available.",
         "Upload a photo or use your camera. Check its size, exposure and contrast on this device.",
-        "The crop module compares original Sikkim tomato examples only. New photos get a quality check.",
+        "Analyse new plant photos or explore the separate Sikkim example collection.",
     ),
     "About": (
         "ज्ञानेन रक्षणम् · Protection Through Knowledge",
         "Guardian.AI brings health, agriculture and wildlife education together in one local workspace. This preview includes image checks and a keyword-based assistant.",
     ),
     "Privacy": (
-        "When run locally, images and chats stay on this computer. No external AI service receives them.",
+        "Chats stay local. Crop photos go to Google only if you opt in for an assessment. Free-tier inputs may be reviewed and used to improve products.",
         "The app keeps conversation history in session memory. Clear the chat to remove that history. GitHub opens an external site only when selected.",
     ),
     "Disclaimer": (
@@ -59,7 +59,7 @@ def home_markup():
     for i, (key, (title, caption, text, _)) in enumerate(MODULES.items()):
         status = "Offline · Available" if key == "chat" else "Awaiting model validation"
         if key == "crop":
-            status = "Sikkim dataset only"
+            status = "Experimental · Photo analysis"
         action = "Start chat" if key == "chat" else "Open scanner"
         cards.append(f"""
           <button class="tile {key}" data-open="{key}">
