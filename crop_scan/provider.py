@@ -6,8 +6,10 @@ import os
 import re
 
 from .vision import CROPS, PARTS, SIGNS
+from . import observations
 
 MODEL = "gemini-3.1-flash-lite"
+ACTIVE = "gemini-3.5-flash-lite"
 ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 UNKNOWN = "unclear"
 FIELDS = {
@@ -59,7 +61,7 @@ def unique(pairs):
     return result
 
 
-def parse(payload):
+def parse(payload, phase2_model=None):
     candidates = payload["candidates"]
     if len(candidates) != 1 or candidates[0]["finishReason"] != "STOP":
         raise ValueError("Incomplete answer")
@@ -67,6 +69,12 @@ def parse(payload):
     if len(parts) != 1 or set(parts[0]) - {"text","thoughtSignature"}:
         raise ValueError("Invalid parts")
     row = json.loads(parts[0]["text"], object_pairs_hook=unique)
+    if phase2_model:
+        version = payload.get("modelVersion", phase2_model)
+        if (phase2_model not in observations.MODELS or not isinstance(version,str)
+                or not re.fullmatch(re.escape(phase2_model)+r"(-[0-9]{3})?",version)):
+            raise ValueError("Unexpected model")
+        return dict(observations.validate(row),model=version)
     if not isinstance(row,dict) or set(row) != set(FIELDS)|{"signs"}:
         raise ValueError("Invalid fields")
     if any(row[k] not in choices for k,choices in FIELDS.items()):
@@ -84,17 +92,19 @@ def parse(payload):
     return dict(row, model=version)
 
 
-def analyze(images, key, consent):
+def analyze(images, key, consent, *, model=None):
+    if model is not None and model not in observations.MODELS:
+        return None, "Unsupported model"
     if not key or consent is not True:
         return None, "Cloud analysis disabled"
     import requests
-    parts = [{"text":INSTRUCTION}]
+    parts = [{"text":observations.INSTRUCTION if model else INSTRUCTION}]
     for im in images:
         parts.append({"inlineData":{"mimeType":"image/jpeg","data":b64encode(jpeg(im)).decode("ascii")}})
     body = {"contents":[{"role":"user","parts":parts}],
-            "generationConfig":{"responseMimeType":"application/json","responseSchema":SCHEMA}}
+            "generationConfig":{"responseMimeType":"application/json","responseSchema":observations.SCHEMA if model else SCHEMA}}
     try:
-        with requests.post(ENDPOINT, headers={"x-goog-api-key":key}, json=body,
+        with requests.post(ENDPOINT.replace(MODEL,model or MODEL), headers={"x-goog-api-key":key}, json=body,
                            timeout=(5,35), allow_redirects=False, stream=True) as response:
             if response.status_code != 200:
                 return None, {400:"Cloud request rejected",401:"Invalid credentials",403:"Access denied",
@@ -102,7 +112,7 @@ def analyze(images, key, consent):
             data = response.raw.read(65537, decode_content=True)
             if len(data) > 65536:
                 raise ValueError("Oversize answer")
-            return parse(json.loads(data,object_pairs_hook=unique)), ""
+            return parse(json.loads(data,object_pairs_hook=unique),model), ""
     except requests.Timeout:
         return None, "Cloud timeout"
     except requests.RequestException:
