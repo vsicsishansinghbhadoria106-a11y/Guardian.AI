@@ -9,7 +9,6 @@ import requests
 
 from .crop3_models import ROOT
 from .plantvillage import Window
-from .crop_demo_maize import prepare
 
 PLDD = {
     "EB": ("5717ac85-cf61-461d-bf70-e1e5af2f2c53",2766326616,4803,
@@ -40,7 +39,7 @@ def bounded(url,start,end,total):
             time.sleep(3*(retry+1))
 
 
-def potato(folder):
+def potato(folder,indices=None):
     uid,size,n,pin,label=PLDD[folder]
     url=URL.format("3j4nfkvp2n",uid)
     index=ROOT/(folder+".zip.index")
@@ -61,6 +60,8 @@ def potato(folder):
                        x.filename.lower().endswith((".jpg",".png",".jpeg"))),
                       key=lambda x:sha256(("external-3:"+x.filename).encode()).digest())[:18]
         for index,info in enumerate(chosen):
+            if indices is not None and index not in indices:
+                continue
             a=info.header_offset
             b=min(size-1,a+info.compress_size+4096)
             if b-a>6000000 or not info.filename.startswith(folder+"/"):
@@ -98,6 +99,7 @@ def rice():
 
 
 def acquire():
+    from .crop_demo_maize import prepare
     ROOT.mkdir(exist_ok=True,parents=True)
     with ThreadPoolExecutor(3) as pool:
         for count in pool.map(lambda x:sum(1 for _ in potato(x)),PLDD):
