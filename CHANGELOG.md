@@ -119,3 +119,8 @@
 - Screened calibration inputs using camera checks, added a one-frame-per-plant sensitivity comparison, high-confidence error denominators and reliability plots. Measured the existing focus heuristic against simulated image degradation.
 
 - Enabled an offline dataset-only tomato comparison in the crop module. The Sikkim gallery and exact original uploads show published and nearest-neighbour labels separately. All other inputs retain photo checks.
+
+## 2 January 2027
+
+- Added the [crop prototype](CROP_MODULE_STATUS.md) for new uploads and camera views, local plant checks, optional Gemini, report downloads and contextual Guardian follow-up.
+- Verified 74 real crop cases and 17 controls. Added the failure ledger and reproducible checks. Corrected static file delivery and cleared report bytes on navigation. The Sikkim gallery remains available.

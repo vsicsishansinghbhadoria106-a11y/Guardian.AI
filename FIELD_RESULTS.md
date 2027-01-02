@@ -388,3 +388,7 @@ All 82 originals, all controls and every altered version passed the runtime size
 | 224 | 0 | 0 | 82 | 18 | 82 |
 
 The heuristic missed most directional smears. These paired transformations cannot measure field sensitivity or indicate which originals are truly sharp. No change to runtime thresholds. No disease predictions in the stress check.
+
+## Public crop prototype checks · 2 January 2027
+
+The [external report](CROP_REAL_WORLD_TEST_REPORT.md) concerns an educational provider workflow separate from the supervised field benchmarks. The 74 crop photos include Gujarat, Maharashtra and the Maharashtra–Karnataka border. None qualifies as a new protected reserve. No opening of locked tests or change to any historical result.

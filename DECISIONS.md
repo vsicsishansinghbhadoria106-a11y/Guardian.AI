@@ -112,3 +112,7 @@ Fit temperature on camera-eligible field calibration photos only. Require at lea
 The owner requested a working crop module restricted to available online data, without outreach. Use the publicly licensed Sikkim tomato subset only. Require exact membership before local visual comparison. Show the reference label, the estimated label and discrepancies together. The seven published folder names are for this exercise only. Preserve the three target classes and rejection policy in the separate research track.
 
 The comparison uses a generic frozen image encoder and an excluded-query neighbour search. The index pins all reviewed comparisons. No training on unverified plants, release, cloud service or opening of independent tests follows. Personal photos remain outside this mode.
+
+## 2 January 2027 · Crop prototype scope
+
+The owner explicitly authorized new-photo analysis, crop controls, PDF, report follow-ups and optional external crop vision. Use only a verified unbilled Gemini project with opt-in for public crop images. Local CLIP screens subjects and supports limited visual comparisons. Keep provider output separate from the [reference-based guidance](CROP_REPORT_VERIFICATION.md). Retain the gallery as an optional lesson. Do not populate model releases, repurpose protected data, activate billing or start other modules. No retraining without a distinct research benefit.

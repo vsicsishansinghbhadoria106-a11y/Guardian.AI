@@ -286,3 +286,7 @@ Rows are publisher labels. Columns are predicted labels in the same order. Each 
 | Bacterial spot | 0 | 1 | 1 | 0 | 0 | 0 | 2 | .400 | .500 | .444 |
 
 All 82 original byte sequences matched and 82 altered copies were rejected by the membership check. These are software checks only. General unknown-image performance is unmeasured. In particular, six photographs with other published labels had a healthy nearest neighbour. The demo cannot advise a grower or diagnose a new leaf. The release registry and study approvals remain empty.
+
+## New crop photos · 2 January 2027
+
+See [prototype results](CROP_REAL_WORLD_TEST_REPORT.md) and the [per-case ledger](CROP_EXTERNAL_TEST_RESULTS.csv). The CLIP-only crop filter withheld 74/74 names. The optional hybrid workflow matched 60 of 74, made one incorrect identification and withheld 13. A broad visible concern and a supported cause are separate outcomes. No supervised training, release or general disease accuracy claim.

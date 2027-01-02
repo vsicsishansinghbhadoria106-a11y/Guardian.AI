@@ -1,5 +1,9 @@
 # Guardian.AI
 
+## Current crop prototype · 2 January 2027
+
+The [crop-only branch](CROP_MODULE_STATUS.md) supersedes the Sikkim-only UI restriction for new photos. The owner authorized crop controls and optional Gemini and confirmed unbilled free access for public crop photos only. Local-first processing, explicit consent, no original classifier release, no paid fallback. Preserve historical studies and the optional gallery. No further module development before owner review. Earlier entries below describe the previous scopes.
+
 ज्ञानेन रक्षणम् — Protection Through Knowledge
 
 [Repository](https://github.com/vsicsishansinghbhadoria106-a11y/Guardian.AI) · Original commit f3ab8d029b109806f0236d387425ea3afa1ec13c

@@ -1,6 +1,10 @@
 # Guardian.AI · Engineering roadmap
 
-Target 31 December 2026 · ₹0 · Local educational demo · Last reviewed 25 December
+Original target 31 December 2026 · ₹0 · Local educational demo · Reviewed 2 January 2027
+
+## Current milestone
+
+The [crop prototype](CROP_MODULE_STATUS.md) is available for owner review. Next crop work needs independent agronomist checks on visible features, source disagreements and urgency. Collect distinct farm and plant groups before changing release status. Validate a stronger offline crop identifier separately. Keep the other modules and public deployment on hold. Earlier milestones follow.
 
 [Field results](FIELD_RESULTS.md) · [Original results](ML_RESULTS.md) · [Dataset research](DATASET_RESEARCH.md) · [Training guide](ML_GUIDE.md) · [Status](PROGRESS.md)
 

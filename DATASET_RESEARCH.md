@@ -243,3 +243,7 @@ Both [Indian tomato archives](INDIA_DATASET_RESEARCH.md#verified-indian-tomato-a
 The [30 December review](INDIA_DATASET_RESEARCH.md#farmer-submissions-and-archive-reuse--30-december-2026) distinguishes farmer registration from capture location, separates raw and enhanced files and flags reused tomato catalogue entries.
 
 The [Gujarat and Kokrajhar review](INDIA_DATASET_RESEARCH.md#gujarat-non-target-leaves-and-kokrajhar-tomato-evidence--30-december-2026) covers one verified non-target archive and one single-farm study without a verified image grant. Keep KhetLeaf and GujPlants together as one source.
+
+## Public photo challenge · 2 January 2027
+
+The [source table](CROP_REAL_WORLD_TEST_REPORT.md) records sample selection, attribution and rights. For the new maize source, Vishnu Khade's [version 1](https://doi.org/10.17632/34gb2gr7p2.1) identifies Mangsuli and Bedag and a Redmi Note 13s. DataCite and publisher metadata indicated CC BY 4.0. The listing returned 463 entries across five folders. Ten unique JPEGs matched publisher file digests. Signs and folder names do not prove a laboratory deficiency. No training approval, subject grouping or reserve assignment.

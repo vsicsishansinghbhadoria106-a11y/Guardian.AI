@@ -12,11 +12,15 @@ Guardian.AI is a local Streamlit preview for health, agriculture and wildlife ed
 |---|---|
 | Oral Health Scanner | Upload or camera, photo quality checks |
 | Skin Disease Scanner | Upload or camera, photo quality checks |
-| Crop Disease Scanner | Offline Sikkim tomato comparisons for 82 exact dataset images, photo quality checks for everything else |
+| Crop Disease Scanner | Experimental new-photo assessments, optional Gemini for public images, PDF, report chat and separate Sikkim gallery |
 | Reptile Scanner | Upload or camera, photo quality checks |
 | Guardian Chatbot | English, Hindi and Hinglish offline replies, topic follow-up and photo checks |
 
-**No scanner classifies new photos.** The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant retrieves short educational answers from a local knowledge base. It cannot interpret images. Seek qualified professional help for health or safety concerns.
+**Crop is the only scanner with experimental new-photo inference.** See the [status and measurements](CROP_MODULE_STATUS.md) and [setup](CROP_API_SETUP.md). The [original audit](TECHNICAL_AUDIT.md) found identical two-output weights across the four model files. They are preserved for reference and never loaded by this interface. Image dimensions, brightness and contrast do not establish disease, species or safety. The assistant retrieves short educational answers from a local knowledge base. It cannot interpret images. Seek qualified professional help for health or safety concerns.
+
+## Analyse a crop
+
+Choose **Crop Disease Scanner**, upload a new view or use the camera, then select **Analyse Crop**. Local-only identification is limited. Opt-in Gemini analysis requires an unbilled project and eligible public crop images. The [user guide](CROP_USER_GUIDE.md) covers multiple views, reports and follow-up. No specific disease accuracy has been established.
 
 ## Try the crop dataset
 
@@ -31,6 +35,7 @@ From the project root with Python 3.12 on Windows, use PowerShell.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m crop_scan.assets
 .\.venv\Scripts\python.exe -m streamlit run Main.py
 ```
 
@@ -40,7 +45,7 @@ Select **Explore Guardian** to choose a module. The introduction plays once per 
 
 ## Data handling
 
-Use synthetic or non-sensitive demonstration images. The app processes uploads on the local Streamlit server, limits uploads to 12 MB and checks for a single frame and a maximum of 16 megapixels. It does not write scans to an application database or send them to a cloud model. Discuss shares the text of the photo check in the local conversation. Clear chat removes the session conversation and context. The GitHub link opens an external site.
+Use synthetic or non-sensitive demonstration images. The app processes uploads on the local Streamlit server, limits uploads to 12 MB and checks for a single frame and a maximum of 16 megapixels. The app does not write scans to a database. Optional Gemini analysis sends the displayed re-encoded crop photos to Google only with consent. Free inputs may be reviewed and used to improve products. Discuss and Ask Guardian share text with local chat. Clear chat removes the session conversation and context. The GitHub link opens an external site.
 
 ## Development
 

@@ -1,6 +1,6 @@
 # Reproducible ML research
 
-The UI is frozen. It does not import training code or accept research candidates. All directories containing data and models are ignored. Run commands from the repository root. Never load unknown graphs or checkpoints. Use synthetic fixtures in tests.
+The approved crop prototype has a separate [runtime guide](CROP_API_SETUP.md). The UI does not import training code or accept research candidates. All directories containing data and models are ignored. Run commands from the repository root. Never load unknown graphs or checkpoints. Use synthetic fixtures in tests.
 
 [Start with Skin Expanded](#additional-standalone-studies--25-december-2026) for the next new fit. The earlier field T4 experiment is complete. Keep its original artifacts.
 
