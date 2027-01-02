@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from . import provider, vision, verification
+from . import provider, vision, verification, routing
 from .advice import NEXT, REFERRAL, SOIL, UNSURE, LIMIT, review
 
 
@@ -32,6 +32,7 @@ class Report:
     ranked: tuple = ()
     reasoning: str = ""
     requests: str = ""
+    scope: str = ""
 
     @property
     def name(self):
@@ -42,7 +43,7 @@ class Report:
 
     def sections(self):
         return (
-            ("Crop identification", f"{self.name}. View: {self.part}. Stage: {self.stage}. Evidence: {self.evidence}."),
+            ("Crop identification", f"{self.name}. View: {self.part}. Stage: {self.stage}. Evidence: {self.evidence}. {self.scope}".strip()),
             ("Health summary", f"{self.health}. Visible severity: {self.severity}. Urgency: {self.risk}. {self.reason}."),
             ("Visible features", ", ".join(self.signs) or "No specific sign resolved. Add a closer view."),
             ("Possible cause", f"{self.condition}. {self.differential}"),
@@ -77,7 +78,7 @@ def local_features(rows):
     return crop, signs, next(iter(parts)) if len(parts)==1 else UNSURE
 
 
-def assess(photos, key="", consent=False, spreading=False, progress=lambda stage: None):
+def assess(photos, key="", consent=False, spreading=False, progress=lambda stage: None, *, crop_hint=None, phase3=True):
     if not 1 <= len(photos) <= 3:
         return Outcome("Use one to three views of the same plant.")
     for i,photo in enumerate(photos,1):
@@ -130,7 +131,8 @@ def assess(photos, key="", consent=False, spreading=False, progress=lambda stage
         return Outcome(" ".join(notes)+" No assessment available. "+photos[0].check)
     v2 = cloud and "appearance" in cloud
     detail = None
-    if v2 and cloud["domain"]=="plant" and not skip_detail:
+    if (v2 and cloud["domain"]=="plant" and not skip_detail
+            and (not phase3 or routing.needs_detail(cloud))):
         progress("Checking foreground detail separately")
         detail, failure = provider.analyze(images,key,consent,model=provider.MODEL,detail=True)
         if detail:
@@ -196,10 +198,22 @@ def assess(photos, key="", consent=False, spreading=False, progress=lambda stage
         elif health == verification.MINOR:
             severity = "Limited marks"
         checked_crop = UNSURE if identity_conflict else crop
+        if phase3:
+            cloud = verification.reconcile_mines(checked_crop,cloud,detail)
         advice, extra = verification.verify(checked_crop, cloud, detail, spreading, health, extensive)
     else:
         advice = review(crop, signs, spreading, severity=="Severe")
+    if crop_hint is not None and crop_hint not in vision.CROPS:
+        raise ValueError("Unsupported crop hint")
+    if crop_hint and crop in vision.CROPS and crop != crop_hint:
+        advice = (UNSURE,"Check the host before comparing possible causes.",
+                  "Ask a local adviser to check the whole plant and affected part.",
+                  "Track changes with dated photographs.",advice[4],advice[5],("expert","soil"))
+        extra = ((),"The entered crop differs from the visual identification.",
+                 "Include the whole plant, flowers or fruit.")
+        health, severity = verification.UNCLEAR, UNSURE
     report = Report(uuid4().hex[:12].upper(), datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     mode, model, crop, part, stage, signs, health, severity, evidence, *advice,
-                    " ".join(notes) or "Single visual assessment.",tuple(p.check for p in photos),*extra)
+                    " ".join(notes) or "Single visual assessment.",tuple(p.check for p in photos),*extra,
+                    scope=routing.coverage(crop,crop_hint) if phase3 else "")
     return Outcome(" ".join(notes),report,mode,model)

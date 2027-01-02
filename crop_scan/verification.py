@@ -255,6 +255,25 @@ def comparison(crop, signs, keys):
     return ""
 
 
+def reconcile_mines(crop,row,detail):
+    """A negative reading remains visible. Resolve only independently detailed mines."""
+    if not (crop in VEG and row["part"]=="leaf" and row["uncertainty"]=="limited"
+            and {"winding trails on leaves","silvery mines"} <= set(row["signs"])
+            and detail and detail["surface"]=="injured" and detail["focus"]=="well resolved"
+            and detail["pest"]=="serpentine tunnels within leaf"):
+        return row
+    candidates=[]
+    for item in row["candidates"]:
+        if (item["cause"]=="leaf miner" and "no clear mines" in item["against"]
+                and set(item["against"]) <= {"no clear mines","insect not visible","no leaf age context",
+                                              "no corroborating view"}
+                and {"winding trails on leaves","silvery mines"} <= set(item["support"])):
+            item=dict(item,against=[a for a in item["against"] if a!="no clear mines"])
+            row=dict(row,disputed_mine=True)
+        candidates.append(item)
+    return dict(row,candidates=candidates)
+
+
 def verify(crop, row, detail, spreading, health, severe):
     alternative, manage, prevent, sources = guidance(crop,row["signs"],health)
     refs = ["expert","soil",*sources]
@@ -268,6 +287,9 @@ def verify(crop, row, detail, spreading, health, severe):
         if against:
             line += " Limits include " + ", ".join(against) + "."
         reasons.append(line+" "+rule.check)
+    if row.get("disputed_mine"):
+        reasons.append("The first reading questioned whether mines were clear. A separate reading found "
+                       "internal tunnels. Confirm the trail with backlighting before acting.")
     if not matches:
         if health == UNCLEAR:
             reasons.append("Foreground injury is unresolved. Retake before drawing conclusions.")

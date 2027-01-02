@@ -116,7 +116,7 @@ def score(base,case,study,folder=None,solo=False,model=None):
         context = patch("crop_scan.provider.needs_identity",return_value=False) if solo else nullcontext()
         with context, patch("crop_scan.vision.engine") as engine, patch("crop_scan.provider.analyze",side_effect=responses) as api:
             engine.return_value.return_value=local.get("response")
-            out=assessment.assess([photo],"replay" if eligible else "",eligible)
+            out=assessment.assess([photo],"replay" if eligible else "",eligible,phase3=False)
             rejected = identity.get("response") and identity["response"]["domain"]!="plant"
             assert api.call_count==(2 if rejected else len(responses) if first else 0)
     report=out.report

@@ -14,6 +14,8 @@ def reply(prompt, report):
         return hi if hindi else roman if mixed else en
     summary = (f"{report.name}. {report.health}. {', '.join(report.signs)}. "
                f"{report.condition}. Urgency: {report.risk}").replace(". .", ".")
+    if report.scope and tokens & words("specialist coverage scope पहचान"):
+        return report.scope
     if tokens & words("privacy upload private shared गोपनीयता निजी"):
         return local("Crop chat uses report text only. Opting in sends photos to Google. Free inputs may be reviewed.",
                      "चैट केवल रिपोर्ट पढ़ती है। सहमति देने पर फोटो Google को भेजी जाती हैं।",

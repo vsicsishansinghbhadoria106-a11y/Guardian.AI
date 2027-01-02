@@ -10,7 +10,9 @@ MAIZE = "Gopina/maize-disease-classifier", "812be29a9806d94f2d9a2cb84bc09b69b797
 FILES = {
     "fasal": ("ai-journey-india/fasal-doctor-efficientnet-b0", "ccb74e85c733a5a1c1c199c4a4a9afc0f8006060",
               "model.onnx", 8157371, "b891d59b1777eff8ac290aaa6bd1db16f3beb1c027e527c76a1c60f922c75d33"),
-    "dino": (*DINO, "onnx/model_with_features_quantized.onnx",24231170,
+    "dino": (*DINO,"onnx/model_with_features.onnx",88529932,
+             "3bb0a1ce3ccc13d34ac17fc04e631765252419ac8377f966970765f473f6cb00"),
+    "dino8": (*DINO, "onnx/model_with_features_quantized.onnx",24231170,
              "907fe4ed9d5f3fa6f6f6a9321a4564766e5136a2f316a2b23c930c3bfa13d72b"),
     "labels": (*DINO,"config.json",3943,"d25b5b7e0d596e35cde57d24f82f0c041b0c4568cc90ec281d92cba56f78a1fd"),
     "maize": (*MAIZE,"model.onnx",3784748,"f193ad03d26b0075edf796e753e92a20a93d9732ee1253f00a9cc9cd2f5279dc"),
@@ -20,7 +22,9 @@ FILES = {
 
 def asset(key, fetch=False):
     repo, rev, name, size, digest = FILES[key]
-    path = ROOT/(key+Path(name).suffix)
+    # Preserve the original quantized cache. FP32 has a separate identity.
+    filename = {"dino":"dino-float", "dino8":"dino"}.get(key,key)
+    path = ROOT/(filename+Path(name).suffix)
     if key=="fasal" and (ROOT.parent/"crop-phase2/fasal.onnx").exists():
         path=ROOT.parent/"crop-phase2/fasal.onnx"
     if fetch and not path.exists():

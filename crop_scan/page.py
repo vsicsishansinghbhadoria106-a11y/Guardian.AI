@@ -4,6 +4,7 @@ import streamlit as st
 
 from . import assessment, pdf, provider, quality
 from .advice import SOURCES
+from .vision import CROPS
 
 FORMATS = ["jpg","jpeg","png","webp","bmp","gif","tiff","tif","jfif","heic","heif"]
 
@@ -124,7 +125,11 @@ def scan(source, navigate, discuss, examples, compare):
     else:
         st.caption("Local mode · Gemini requires a configured, unbilled free project.")
     spreading = st.checkbox("I have seen rapid spread to other plants (optional)", key="spread_"+str(epoch)+"_".join(f.file_id for f in files))
-    options = (consent,spreading)
+    hint = st.selectbox("Known crop (optional)", sorted(CROPS),index=None,
+                        placeholder="Identify automatically",
+                        key="crop_hint_"+str(epoch)+"_".join(f.file_id for f in files),
+                        help="Used locally to flag disagreements. A crop name cannot establish disease.")
+    options = (consent,spreading,hint)
     if state.get("crop_options")!=options:
         forget()
         state.crop_options = options
@@ -133,7 +138,7 @@ def scan(source, navigate, discuss, examples, compare):
     if run and "crop_outcome" not in state:
         busy = st.empty()
         try:
-            state.crop_outcome = assessment.assess(photos,key,consent,spreading,busy.info)
+            state.crop_outcome = assessment.assess(photos,key,consent,spreading,busy.info,crop_hint=hint)
         finally:
             busy.empty()
     if "crop_outcome" in state:
