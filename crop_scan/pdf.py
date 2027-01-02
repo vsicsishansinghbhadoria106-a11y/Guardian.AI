@@ -74,7 +74,7 @@ def render(report, images):
         doc.image(BytesIO(jpeg(im)),x=x+(width-w)/2,y=y+(52-h)/2,w=w,h=h)
     doc.set_y(y+57)
     for i,(heading, value) in enumerate(report.sections()):
-        if i==6 or doc.will_page_break(26):
+        if (i==6 and not report.requests) or doc.will_page_break(26):
             doc.add_page()
         line(heading,12,True)
         line(value)

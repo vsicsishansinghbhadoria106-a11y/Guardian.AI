@@ -18,8 +18,7 @@ def listing(endpoint):
     return r.json()
 
 
-def prepare():
-    base = ROOT/"maize"
+def prepare(base=ROOT/"maize", *, salt='', limit=2):
     base.mkdir(exist_ok=True)
     doi = "10.17632/"+KEY+".1"
     data = requests.get("https://api.datacite.org/dois/"+doi,timeout=30).json()["data"]["attributes"]
@@ -32,7 +31,7 @@ def prepare():
             continue
         files = listing("files?folder_id="+folder["id"]+"&version=1")
         count = 0
-        for item in sorted(files,key=lambda r:sha256(r["id"].encode()).digest()):
+        for item in sorted(files,key=lambda r:sha256((salt+r["id"]).encode()).digest()):
             if not item["filename"].lower().endswith((".jpg",".jpeg")) or item["size"]>12*1024*1024:
                 continue
             meta = item["content_details"]
@@ -58,9 +57,9 @@ def prepare():
                              reference_condition=LABELS[folder["name"]],source="https://doi.org/"+doi,
                              credit="Vishnu Khade",license=BY))
             count += 1
-            if count==2:
+            if count==limit:
                 break
-    if len(rows)!=10:
+    if len(rows)!=limit*len(LABELS):
         raise ValueError("Incomplete maize sample")
     target = base/"cases.json"
     if target.exists():

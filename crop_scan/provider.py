@@ -1,4 +1,4 @@
-"""One explicit-consent request to Google's API. Return only bounded visual attributes."""
+"""Explicit-consent observations to Google's API. Return only bounded visual attributes."""
 from base64 import b64encode
 from io import BytesIO
 import json
@@ -34,6 +34,13 @@ Choose none obvious only for clear undamaged tissue. Assess damage only in the p
 Do not supply advice, disease names, probabilities, or additional fields."""
 
 
+def needs_identity(row, failure):
+    """Retain the baseline identity reader when a richer observation is weak."""
+    return (failure=="Cloud unavailable" if not row else
+            row.get("uncertainty")=="substantial" and row["domain"]=="plant"
+            and row["crop"] in CROPS and row["crop"] not in {"long bean","Indian flat bean"})
+
+
 def configured(secrets=None):
     def setting(key):
         if key in os.environ:
@@ -61,7 +68,7 @@ def unique(pairs):
     return result
 
 
-def parse(payload, phase2_model=None):
+def parse(payload, phase2_model=None, *, detail=False):
     candidates = payload["candidates"]
     if len(candidates) != 1 or candidates[0]["finishReason"] != "STOP":
         raise ValueError("Incomplete answer")
@@ -74,7 +81,8 @@ def parse(payload, phase2_model=None):
         if (phase2_model not in observations.MODELS or not isinstance(version,str)
                 or not re.fullmatch(re.escape(phase2_model)+r"(-[0-9]{3})?",version)):
             raise ValueError("Unexpected model")
-        return dict(observations.validate(row),model=version)
+        validated = observations.detail(row) if detail else observations.validate(row)
+        return dict(validated,model=version)
     if not isinstance(row,dict) or set(row) != set(FIELDS)|{"signs"}:
         raise ValueError("Invalid fields")
     if any(row[k] not in choices for k,choices in FIELDS.items()):
@@ -92,17 +100,22 @@ def parse(payload, phase2_model=None):
     return dict(row, model=version)
 
 
-def analyze(images, key, consent, *, model=None):
+def analyze(images, key, consent, *, model=None, detail=False):
+    if detail and model != MODEL:
+        return None, "Unsupported model"
     if model is not None and model not in observations.MODELS:
         return None, "Unsupported model"
     if not key or consent is not True:
         return None, "Cloud analysis disabled"
     import requests
-    parts = [{"text":observations.INSTRUCTION if model else INSTRUCTION}]
+    instruction, schema = (observations.INSTRUCTION, observations.SCHEMA) if model else (INSTRUCTION, SCHEMA)
+    if detail:
+        instruction, schema = observations.DETAIL_PROMPT, observations.DETAIL_SCHEMA
+    parts = [{"text":instruction}]
     for im in images:
         parts.append({"inlineData":{"mimeType":"image/jpeg","data":b64encode(jpeg(im)).decode("ascii")}})
     body = {"contents":[{"role":"user","parts":parts}],
-            "generationConfig":{"responseMimeType":"application/json","responseSchema":observations.SCHEMA if model else SCHEMA}}
+            "generationConfig":{"responseMimeType":"application/json","responseSchema":schema}}
     try:
         with requests.post(ENDPOINT.replace(MODEL,model or MODEL), headers={"x-goog-api-key":key}, json=body,
                            timeout=(5,35), allow_redirects=False, stream=True) as response:
@@ -112,7 +125,7 @@ def analyze(images, key, consent, *, model=None):
             data = response.raw.read(65537, decode_content=True)
             if len(data) > 65536:
                 raise ValueError("Oversize answer")
-            return parse(json.loads(data,object_pairs_hook=unique),model), ""
+            return parse(json.loads(data,object_pairs_hook=unique),model,detail=detail), ""
     except requests.Timeout:
         return None, "Cloud timeout"
     except requests.RequestException:

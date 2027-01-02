@@ -21,6 +21,10 @@ def reply(prompt, report):
     if tokens & words("fertiliser fertilizer nutrient khad khaad khaad खाद उर्वरक nutrients"):
         return local(SOIL, "सिर्फ फोटो के आधार पर खाद न डालें। पहले मिट्टी की जाँच और मृदा स्वास्थ्य कार्ड देखें।",
                      "Sirf photo dekh kar khaad na daalein. Pehle soil test aur Soil Health Card dekhein.")
+    if report.requests and tokens & words("views photos photo picture angle missing तस्वीर फोटो tasveer"):
+        return report.requests
+    if report.reasoning and tokens & words("why reason evidence alternatives alternative kyu kyun क्यों सबूत"):
+        return report.reasoning+" "+report.requests
     if tokens & words("source sources evidence links reference references proof स्रोत जानकारी"):
         return "\n".join(SOURCES[k].publisher+" - "+SOURCES[k].url for k in report.sources)
     if tokens & words("spread spreading contagious fail phail phel failti phailti फैल फैलती फैलेगी"):
@@ -38,5 +42,5 @@ def reply(prompt, report):
                      "Photo se dawa ya dose decide na karein. ")+report.action+" "+NEXT
     if tokens & words("report result results risk urgent severity disease diagnosis plant crop symptoms problem healthy condition bimari rog fasal paudha kya खतरा रोग बीमारी फसल रिपोर्ट"):
         return local("From this report only. ", "यह केवल तस्वीर का अनुमान है। ",
-                     "Yeh sirf photo ka andaza hai. ")+summary+". "+report.reason+". "+report.differential
+                     "Yeh sirf photo ka andaza hai. ")+summary+". "+report.reason+". "+report.differential+(" "+report.reasoning if report.reasoning else "")
     return None

@@ -17,6 +17,20 @@ US = "US extension. Visual clues and non-chemical principles only."
 TNAU = "https://agritech.tnau.ac.in/crop_protection/"
 INDIA = "India. Symptom comparison only. Consult local extension for management."
 SOURCES = {
+    "rust": Source("Maize rust", "Tamil Nadu Agricultural University", TNAU+"maize_disease_new/maize_4.html", INDIA),
+    "mg": Source("Magnesium deficiency in maize", "Tamil Nadu Agricultural University",
+        "https://agritech.tnau.ac.in/agriculture/plant_nutri/maize/maiz_magnesium.html", INDIA),
+    "npk": Source("Potassium deficiency symptoms in corn", "Iowa State University Extension",
+        "https://crops.extension.iastate.edu/encyclopedia/potassium-deficiency-symptoms-corn", US),
+    "stress": Source("Scouting for nutrient deficiencies", "University of Minnesota Extension",
+        "https://blog-crop-news.extension.umn.edu/2021/06/scouting-for-nutrient-deficiencies-in.html", US),
+    "cut": Source("Cutworms", "University of Minnesota Extension",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/cutworms", US),
+    "mites": Source("Web-spinning mites", "Utah State University Extension",
+        "https://extension.usu.edu/planthealth/research/web-spinning-mites", US),
+    "mildew": Source("Powdery mildew of cucurbits", "University of Minnesota Extension",
+        UMN.replace("disease-management/","disease-and-insect-management/")+"powdery-mildew-of-cucurbits", US),
+    "virus": Source("Cucurbit viruses", "University of Minnesota Extension", UMN+"cucurbit-viruses", US),
     "cotton": Source("Cotton Alternaria leaf blight", "Tamil Nadu Agricultural University",
         TNAU+"cotton_diseases/cotton_d6.html", INDIA),
     "castor bean": Source("Castor Alternaria leaf spot", "Tamil Nadu Agricultural University",

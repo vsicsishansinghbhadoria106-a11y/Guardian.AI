@@ -116,7 +116,7 @@ def scan(source, navigate, discuss, examples, compare):
     key = provider.configured(st.secrets)
     consent = False
     if key:
-        st.caption("Optional Gemini analysis sends all displayed photos, resized without metadata, to Google. "
+        st.caption("Optional Gemini analysis sends the displayed photos to Google for up to three readings, resized without metadata. "
                    "Free-tier inputs may be retained, reviewed or used to improve products. "
                    "Adults only. Use public crop photos you can share. No faces or private data.")
         consent = st.checkbox("Send these public crop photos to Gemini for this assessment",

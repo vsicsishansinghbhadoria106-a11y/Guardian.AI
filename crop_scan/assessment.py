@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from . import provider, vision
+from . import provider, vision, verification
 from .advice import NEXT, REFERRAL, SOIL, UNSURE, LIMIT, review
 
 
@@ -29,6 +29,9 @@ class Report:
     sources: tuple
     limitation: str
     checks: tuple
+    ranked: tuple = ()
+    reasoning: str = ""
+    requests: str = ""
 
     @property
     def name(self):
@@ -43,6 +46,7 @@ class Report:
             ("Health summary", f"{self.health}. Visible severity: {self.severity}. Urgency: {self.risk}. {self.reason}."),
             ("Visible features", ", ".join(self.signs) or "No specific sign resolved. Add a closer view."),
             ("Possible cause", f"{self.condition}. {self.differential}"),
+            *((("Evidence review", self.reasoning), ("Additional views and checks", self.requests)) if self.requests else ()),
             ("Immediate steps", NEXT),
             ("Management", self.action),
             ("Fertilizer and nutrients", SOIL),
@@ -93,15 +97,47 @@ def assess(photos, key="", consent=False, spreading=False, progress=lambda stage
         return Outcome("A suitable plant is unclear in at least one photo. Center the plant, "
                        "remove unrelated views and avoid screen captures.",mode="Local AI analysis",model=vision.MODEL)
     cloud = None
+    skip_detail = identity_conflict = False
     if consent and key:
         progress("Analysing plant features with Gemini")
-        cloud, failure = provider.analyze(images,key,consent)
+        cloud, failure = provider.analyze(images,key,consent,model=provider.ACTIVE)
+        if provider.needs_identity(cloud,failure):
+            progress("Checking crop identity separately")
+            baseline, problem = provider.analyze(images,key,consent)
+            if baseline and baseline["domain"]!="plant":
+                return Outcome("Plant subject unclear. Add a clear view of one plant.",model=baseline["model"])
+            if not cloud and baseline:
+                notes.append("Detailed reading unavailable. Using the original visual checks.")
+                cloud, failure = baseline, ""
+            elif cloud:
+                if baseline:
+                    models.append(baseline["model"])
+                    if cloud["crop"]!=baseline["crop"]:
+                        notes.append("Crop readings differ. Using the original crop check. Verify identity before action.")
+                        identity_conflict = True
+                        cloud = dict(cloud,candidates=[],cues=[])
+                    cloud = dict(cloud,crop=baseline["crop"])
+                else:
+                    notes.append(problem+". Crop identity could not be checked.")
+                    cloud = dict(cloud,crop="unclear")
+                    if problem in {"Quota or rate limit reached","Access denied","Invalid credentials"}:
+                        skip_detail = True
         if failure:
             notes.append(failure+". No cloud conclusion used.")
         if cloud:
             models.append(cloud["model"])
     if not cloud and not rows:
         return Outcome(" ".join(notes)+" No assessment available. "+photos[0].check)
+    v2 = cloud and "appearance" in cloud
+    detail = None
+    if v2 and cloud["domain"]=="plant" and not skip_detail:
+        progress("Checking foreground detail separately")
+        detail, failure = provider.analyze(images,key,consent,model=provider.MODEL,detail=True)
+        if detail:
+            if detail["model"] not in models:
+                models.append(detail["model"])
+        else:
+            notes.append(failure+". Second reading unavailable.")
     mode = ("Hybrid AI analysis" if rows else "Cloud AI analysis") if cloud else "Local AI analysis"
     model = " + ".join(models)
     if cloud and cloud["domain"] != "plant":
@@ -119,9 +155,15 @@ def assess(photos, key="", consent=False, spreading=False, progress=lambda stage
             if crop == other and crop != UNSURE:
                 evidence = "Moderate, matching crop candidates"
             crop = other
-        if crop in {"long bean","Indian flat bean"} and cloud["part"] == "leaf":
+        if crop in verification.BEANS and (not verification.bean_identified(crop,cloud) if v2 else cloud["part"]=="leaf"):
             crop = UNSURE
             notes.append("Bean leaves are difficult to separate. Include the pods to check the crop.")
+        if v2:
+            if cloud["uncertainty"] == "insufficient":
+                crop = UNSURE
+            if cloud["cues"] and crop != UNSURE:
+                evidence += " ("+", ".join(cloud["cues"])+")"
+            notes.append("Visual uncertainty is "+cloud["uncertainty"]+".")
         stage = cloud["stage"] if cloud["stage"]!="unclear" else UNSURE
         part = cloud["part"] if cloud["part"]!="unclear" else UNSURE
         signs = tuple(cloud["signs"])
@@ -145,8 +187,19 @@ def assess(photos, key="", consent=False, spreading=False, progress=lambda stage
         health = "No obvious damage in this view"
     if spreading:
         notes.append("User reports rapid spread. This was not inferred from the image.")
-    advice = review(crop, signs, spreading, severity=="Severe")
+    extra = ()
+    if v2:
+        health = verification.interpret(cloud,detail)
+        extensive = severity == "Severe"
+        if health == verification.UNCLEAR:
+            severity = UNSURE
+        elif health == verification.MINOR:
+            severity = "Limited marks"
+        checked_crop = UNSURE if identity_conflict else crop
+        advice, extra = verification.verify(checked_crop, cloud, detail, spreading, health, extensive)
+    else:
+        advice = review(crop, signs, spreading, severity=="Severe")
     report = Report(uuid4().hex[:12].upper(), datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     mode, model, crop, part, stage, signs, health, severity, evidence, *advice,
-                    " ".join(notes) or "Single visual assessment.",tuple(p.check for p in photos))
+                    " ".join(notes) or "Single visual assessment.",tuple(p.check for p in photos),*extra)
     return Outcome(" ".join(notes),report,mode,model)

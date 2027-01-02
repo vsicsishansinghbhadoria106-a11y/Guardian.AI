@@ -17,7 +17,7 @@ ROOT = Path(".local/crop-challenge")
 BY = "https://creativecommons.org/licenses/by/4.0/"
 
 
-def gujarat():
+def gujarat(limit=3, salt=''):
     archive = khet.ROOT/khet.SPEC[1]
     with archive.open("rb") as stream:
         if file_digest(stream,"sha256").hexdigest() != khet.ARCHIVE_SHA:
@@ -25,9 +25,9 @@ def gujarat():
     with ZipFile(archive) as z:
         rows, _ = khet.assignments(z, khet._metadata(z))
         counts = Counter()
-        for key in sorted(rows, key=lambda k: sha256(k.encode()).digest()):
+        for key in sorted(rows, key=lambda k: sha256((salt+k).encode()).digest()):
             label = rows[key]
-            if counts[label] >= 3:
+            if counts[label] >= limit:
                 continue
             counts[label] += 1
             crop = next(x for x in ("Indian_Flat_Beans","Long_Bean","Castor_Bean",
@@ -37,7 +37,7 @@ def gujarat():
                 "https://doi.org/10.5281/zenodo.22937994"), "Chaudhari and Jani", BY
 
 
-def maharashtra():
+def maharashtra(limit=3, salt=""):
     import py7zr
     from py7zr.io import BytesIOFactory
     spec = RELEASES["dapoli"]
@@ -48,9 +48,9 @@ def maharashtra():
         counts = Counter()
         factory = BytesIOFactory(11_000_000)
         files = []
-        for name in sorted(expected, key=lambda n: sha256(str(n).encode()).digest()):
+        for name in sorted(expected, key=lambda n: sha256((salt+str(n)).encode()).digest()):
             category = name.parent.name
-            if counts[category] < 3:
+            if counts[category] < limit:
                 files.append(str(name))
                 counts[category] += 1
         archive.extract(targets=files, factory=factory)

@@ -19,7 +19,7 @@ def eligible():
             yield row["id"],base/(row["id"]+".jpg"),row["sha256"]
 
 
-def collect(entries,models,folder="development"):
+def collect(entries,models,folder="development",*,detail=False,baseline=False):
     path = Path(".streamlit/secrets.toml")
     secrets = tomllib.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
     key = provider.configured(secrets)
@@ -39,7 +39,7 @@ def collect(entries,models,folder="development"):
                 continue
             dest.parent.mkdir(exist_ok=True,parents=True)
             start=time.monotonic()
-            result,reason=provider.analyze([photo.image],key,True,model=model)
+            result,reason=provider.analyze([photo.image],key,True,model=None if baseline else model,detail=detail)
             seconds=time.monotonic()-start
             print(name,model,round(seconds,2),reason or "parsed",flush=True)
             if reason in ("Quota or rate limit reached","Access denied","Invalid credentials","Cloud request rejected"):
@@ -49,12 +49,27 @@ def collect(entries,models,folder="development"):
             time.sleep(max(.4,4-seconds))
 
 
+def second(entries,folder="development",*,identity=False):
+    for name,path,digest in entries:
+        first = ROOT/folder/provider.ACTIVE/(name+".json")
+        if not first.exists():
+            continue
+        record = json.loads(first.read_text())
+        if record["sha256"]!=digest:
+            raise ValueError("Wrong assessment")
+        row=record["response"]
+        if (provider.needs_identity(row,record["reason"]) if identity else row and row["domain"]=="plant"):
+            yield name,path,digest
+
+
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("study",choices=["compare","development"])
+    cli.add_argument("study",choices=["compare","development","detail"])
     args=cli.parse_args()
     if args.study=="compare":
         collect((r for r in eligible() if r[0] in PANEL),observations.MODELS,"comparison")
+    elif args.study=="detail":
+        collect(second(eligible()),[provider.MODEL],"development-detail",detail=True)
     else:
         collect(eligible(),[provider.ACTIVE])
