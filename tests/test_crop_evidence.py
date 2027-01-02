@@ -99,6 +99,18 @@ class ReviewTests(TestCase):
                                                 appearance="minor cosmetic")).health,v.MINOR)
         self.assertEqual(self.evaluate(observed(),reading(surface="clear",spot="absent")).severity,advice.UNSURE)
 
+    def test_unknown_does_not_imply_mixed_damage(self):
+        row=observed("brinjal","other or unknown",["healthy central tissue"],
+                     ["normal tissue"],appearance="normal",damage="none obvious")
+        report=self.evaluate(row,reading(surface="clear",spot="absent"))
+        self.assertEqual(report.health,v.UNCLEAR)
+        self.assertNotIn("More than one",report.differential)
+        self.assertIn("No distinctive injury",report.differential)
+        row=observed("tomato","leaf miner",["winding trails on leaves"],["no clear mines"])
+        report=self.evaluate(row,reading(spot="absent",pest="serpentine tunnels within leaf"))
+        self.assertFalse(report.ranked)
+        self.assertIn("disagree",report.reasoning)
+
     def test_bean_identity(self):
         for name,pod in v.BEANS.items():
             row=observed(name,None,["holes in leaves"],cues=["trifoliate leaves"])

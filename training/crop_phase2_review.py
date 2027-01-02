@@ -92,7 +92,9 @@ def score(base,case,study,folder=None,solo=False,model=None):
         if not photo.issue:
             local=load(base/"local-v1",case)
         if eligible and local and local["response"]["domain"]>=.005:
-            directory=ROOT/model if model else ROOT/study/provider.ACTIVE
+            directory=ROOT/"comparison"/model if model else ROOT/study/provider.ACTIVE
+            if model and not (ROOT/"comparison").exists():
+                directory=ROOT/model  # Original paired pilot archive.
             first=load(directory,case)
             primary=validate(first,model or provider.ACTIVE)
             if primary and primary["domain"]=="plant" and not solo:
@@ -100,14 +102,13 @@ def score(base,case,study,folder=None,solo=False,model=None):
                 detail=validate(second,provider.MODEL,True)
         responses=[(primary,first.get("reason",""))]
         if first and not solo and provider.needs_identity(*responses[0]):
-            if study in {"fresh","development"}:
-                directory = base/"remote-v1" if study=="development" else ROOT/"fresh-identity"/provider.MODEL
-                identity=load(directory,case)
-                if identity["response"]:
-                    entry=identity["response"]
-                    fields={k:x for k,x in entry.items() if k!="model"}
-                    assert entry==provider.parse(dict(modelVersion=entry["model"],candidates=[
-                        dict(finishReason="STOP",content=dict(parts=[dict(text=json.dumps(fields))]))]))
+            directory = base/"remote-v1" if study=="development" else ROOT/"fresh-identity"/provider.MODEL
+            identity=load(directory,case)
+            if identity["response"]:
+                entry=identity["response"]
+                fields={k:x for k,x in entry.items() if k!="model"}
+                assert entry==provider.parse(dict(modelVersion=entry["model"],candidates=[
+                    dict(finishReason="STOP",content=dict(parts=[dict(text=json.dumps(fields))]))]))
             responses.append((identity["response"],identity.get("reason","")))
         if (primary and primary["domain"]=="plant" and identity.get("reason") not in
                 {"Quota or rate limit reached","Access denied","Invalid credentials"}):
@@ -116,7 +117,8 @@ def score(base,case,study,folder=None,solo=False,model=None):
         with context, patch("crop_scan.vision.engine") as engine, patch("crop_scan.provider.analyze",side_effect=responses) as api:
             engine.return_value.return_value=local.get("response")
             out=assessment.assess([photo],"replay" if eligible else "",eligible)
-            assert api.call_count==(len(responses) if first else 0)
+            rejected = identity.get("response") and identity["response"]["domain"]!="plant"
+            assert api.call_count==(2 if rejected else len(responses) if first else 0)
     report=out.report
     if not eligible and report:
         raise AssertionError("Rejection regression")
@@ -190,7 +192,7 @@ if __name__=="__main__":
     elif args.study=="solo":
         run("development",solo=True)
     else:
-        folder=ROOT/"reports" if args.reports else None
+        folder=ROOT/"verified-reports" if args.reports else None
         if folder:
             folder.mkdir(exist_ok=True)
         run(args.study,folder)

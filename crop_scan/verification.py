@@ -189,6 +189,10 @@ def guidance(crop, signs, health):
         return ("This view cannot exclude early or hidden injury. Check new growth and leaf undersides.",
                 "Compare the same leaf in even light tomorrow. Avoid preventive spraying on this evidence.",
                 "Keep a dated view of new growth for comparison.", ())
+    if health == UNCLEAR and not signs - CONTEXT:
+        return ("No distinctive injury resolved. This view cannot rule out a problem elsewhere.",
+                "Inspect the whole plant and compare both surfaces in even daylight before acting.",
+                "Check again for new marks or changes in colour.", ())
     if health == MINOR:
         return ("Small marks may reflect physical wear or limited feeding.",
                 "Recheck the same marks in daylight for fresh edges or enlargement.",
@@ -271,12 +275,17 @@ def verify(crop, row, detail, spreading, health, severe):
             reasons.append("The visible pattern does not distinguish a specific cause for this crop.")
         conflicts = list(dict.fromkeys(s for c in row["candidates"] for s in c["against"]))
         if conflicts and health != NORMAL:
-            reasons.append("Limits include "+", ".join(conflicts[:3])+".")
+            reasons.append("The first reading flagged "+", ".join(conflicts[:3])+".")
     if detail:
         extra = [detail[k] for k in ("spot","pest","pattern") if detail[k] not in {"absent","unclear","other"}]
+        conflicts = {a for c in row["candidates"] for a in c["against"]}
+        if (("no clear mines" in conflicts and detail["pest"]=="serpentine tunnels within leaf")
+                or ("no diagnostic rings" in conflicts and detail["spot"]=="target rings inside brown lesions")
+                or ("no visible colonies" in conflicts and detail["pest"]=="soft bodied colonies on shoots")):
+            reasons.append("The readings disagree on a defining feature. Check a sharp close-up.")
         reasons.append("Second reading of the same tissue: "+detail["surface"]+", "+detail["focus"]+
                        (", "+", ".join(extra) if extra else "")+".")
-    if any(c["cause"]=="other or unknown" for c in row["candidates"]) or len(keys)>1:
+    if len(keys)>1 and "mixed signs" in {a for c in row["candidates"] for a in c["against"]}:
         alternative += " More than one process may be present."
     risk = UNSURE
     basis = "A photo alone does not establish urgency"
